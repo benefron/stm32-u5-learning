@@ -129,6 +129,30 @@ restore a trailer-born one. Mark it `SUPERSEDED` instead.
 <!-- newest first; ledger-sync.sh inserts directly below this marker -->
 <!-- ENTRIES_START -->
 
+## D-556365b · CLOSED · decision · plan · 2026-12-04
+the course is twelve lessons, L00 (install) to L11 (low power), one per session at about 15 hours a week, planned in plan/PLAN.md
+→ commit 9de15d3
+
+## D-75fbefd · CLOSED · decision · plan · 2026-12-04
+VS Code with ST's extension from day one, with an install lesson L00 and no CubeIDE lesson
+→ commit 9de15d3
+
+## D-3e54a22 · CLOSED · decision · plan · 2026-12-04
+the Mac build lesson (L09, write the CMake yourself) comes before the ring buffer lesson (L10)
+→ commit 9de15d3
+
+## D-3db6180 · CLOSED · decision · plan · 2026-12-04
+HAL first and no RTOS; interrupts, DMA and a main loop that sleeps
+→ commit 9de15d3
+
+## D-78e9cef · CLOSED · decision · plan · 2026-12-04
+the guide shows videos as cards with timestamp links, not as embedded players
+→ commit 9de15d3
+
+## F-7f78936 · STANDING · finding · plan · 2026-12-04
+a YouTube player frame inside an artifact page fails with Error 153; whether a plain link opens YouTube is not confirmed
+→ commit 9de15d3
+
 ## F-2d7c810 · OPEN · finding · - · 2026-12-04
 should this repo carry its own CMake presets before lesson L09, where the learner writes them
 → commit 95709af

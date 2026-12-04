@@ -67,4 +67,9 @@ Do not hand-edit between the markers.
 |---|---|---|---|
 <!-- DECISIONS_LOG_START -->
 | 2026-12-04 | D-380e8c5 | this repo keeps a living ledger at LEDGER.md; every commit carries a ledger trailer | `975b674` |
+| 2026-12-04 | D-556365b | the course is twelve lessons, L00 (install) to L11 (low power), one per session at about 15 hours a week, planned in plan/PLAN.md | `9de15d3` |
+| 2026-12-04 | D-75fbefd | VS Code with ST's extension from day one, with an install lesson L00 and no CubeIDE lesson | `9de15d3` |
+| 2026-12-04 | D-3e54a22 | the Mac build lesson (L09, write the CMake yourself) comes before the ring buffer lesson (L10) | `9de15d3` |
+| 2026-12-04 | D-3db6180 | HAL first and no RTOS; interrupts, DMA and a main loop that sleeps | `9de15d3` |
+| 2026-12-04 | D-78e9cef | the guide shows videos as cards with timestamp links, not as embedded players | `9de15d3` |
 <!-- DECISIONS_LOG_END -->
