@@ -129,6 +129,10 @@ restore a trailer-born one. Mark it `SUPERSEDED` instead.
 <!-- newest first; ledger-sync.sh inserts directly below this marker -->
 <!-- ENTRIES_START -->
 
+## F-2d7c810 · OPEN · finding · - · 2026-12-04
+should this repo carry its own CMake presets before lesson L09, where the learner writes them
+→ commit 95709af
+
 ## D-380e8c5 · CLOSED · decision · - · 2026-12-04
 this repo keeps a living ledger at LEDGER.md; every commit carries a ledger trailer
 → commit 975b674
