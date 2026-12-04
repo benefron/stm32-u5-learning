@@ -1,0 +1,157 @@
+<title>STM32 U5 Lessons Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one reading column; lab-notebook look, graphite neutrals, one teal accent. */
+:root { --bg:#f5f7f7; --surface:#fff; --fg:#14201f; --muted:#51605e; --line:#d5dddc;
+  --accent:#0b6e69; --soft:#dcefee; --open:#9a5b00; --open-soft:#fbeccf;
+  --body:'Inter',system-ui,sans-serif; --head:'Space Grotesk','Inter',system-ui,sans-serif; --mono:ui-monospace,'SF Mono',Menlo,monospace; }
+@media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) { --bg:#0f1717; --surface:#162120; --fg:#e4eeed; --muted:#9db0ae; --line:#2a3a39;
+  --accent:#4fc1ba; --soft:#15403e; --open:#f0b25a; --open-soft:#3d2c10; color-scheme:dark; } }
+:root[data-theme="dark"] { --bg:#0f1717; --surface:#162120; --fg:#e4eeed; --muted:#9db0ae; --line:#2a3a39;
+  --accent:#4fc1ba; --soft:#15403e; --open:#f0b25a; --open-soft:#3d2c10; color-scheme:dark; }
+* { box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font:15px/1.55 var(--body); margin:0; padding-block:28px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); }
+main { max-width:900px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1fr); gap:32px; }
+h1,h2,h3 { font-family:var(--head); margin:0; text-wrap:balance; }
+h1 { font-size:2rem; line-height:1.15; } h2 { font-size:1.25rem; border-bottom:1px solid var(--line); padding-bottom:8px; margin-bottom:14px; }
+h3 { font-size:1rem; margin-bottom:8px; } p { margin:0 0 8px; max-width:68ch; } .muted { color:var(--muted); font-size:13px; }
+.box { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px 18px; min-width:0; }
+.scroll { overflow-x:auto; background:var(--surface); border:1px solid var(--line); border-radius:10px; }
+table { border-collapse:collapse; width:100%; min-width:560px; font-size:14px; }
+th,td { text-align:left; vertical-align:top; padding:8px 12px; border-bottom:1px solid var(--line); }
+th { font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+tr:last-child td { border-bottom:0; } td.id { font:600 13px var(--mono); }
+.tag { display:inline-block; font:600 11px var(--body); text-transform:uppercase; letter-spacing:.05em; padding:2px 8px; border-radius:99px; background:var(--line); color:var(--muted); white-space:nowrap; }
+.tag.doing,.tag.done { background:var(--soft); color:var(--accent); } .tag.review { background:var(--open-soft); color:var(--open); }
+.questions { display:grid; gap:12px; }
+.choices { display:flex; flex-wrap:wrap; gap:8px; }
+button { font:600 13px var(--body); background:var(--surface); color:var(--accent); border:1px solid var(--accent); border-radius:8px; padding:7px 14px; cursor:pointer; }
+button[aria-pressed="true"] { background:var(--accent); color:var(--bg); }
+button:disabled { opacity:.5; cursor:default; }
+button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+pre { margin:0 0 10px; font:13px/1.5 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; }
+</style>
+<main>
+<header>
+  <h1>STM32 U5 Lessons Plan</h1>
+  <p class="muted">Public repository stm32-u5-learning · board NUCLEO-U575ZI-Q · source: plan/PLAN.md, which wins when they disagree</p>
+</header>
+
+<section class="box">
+  <p><strong>Why.</strong> Learn embedded development on an STM32U575 microcontroller, from a blinking LED to low-power modes, and keep the work as a public portfolio.</p>
+  <p><strong>What we build.</strong> Twelve lessons (L00 install to L11 low power), a learning-guide page, and a check that GitHub runs on every push.</p>
+  <p><strong>How we know it worked.</strong> Each lesson ends with something observable on the board or the Mac, written down in the lesson's README.</p>
+  <p><strong>Decided.</strong> VS Code with ST's extension from day one. ST's ready-made driver library (HAL) first. No task scheduler (RTOS). Videos appear as cards with links. About 15 hours a week.</p>
+</section>
+
+<section>
+  <h2>Your decisions</h2>
+  <p id="state" class="muted" role="status">Connecting. Buttons work once the page can save.</p>
+  <div id="questions" class="questions"></div>
+</section>
+
+<section>
+  <h2>Tasks</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>id</th><th>what</th><th>who</th><th>status</th></tr></thead>
+    <tbody id="tasks"></tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Restart prompt</h2>
+  <div class="box">
+    <pre id="prompt">Continue the stm32-u5-learning plan. Read /Users/benefron/stm32-u5-learning/plan/PLAN.md, then do the first task that is not done. Read only that task's file. Record any decisions saved on the plan page first. Follow PLAN.md for model, context budget and close-out.</pre>
+    <button id="copy" type="button">Copy prompt</button> <span id="copied" class="muted" role="status"></span>
+  </div>
+</section>
+</main>
+<script>
+const TASKS = [
+  ['R1', 'Create the repo: ledger, lesson folders, README, licence, file checks, CI, plan', 'Sonnet', 'review'],
+  ['G2', 'Guide page with video cards; modules L00 and L01', 'Sonnet', 'todo'],
+  ['L00', 'Install and check the tools', 'you', 'todo'],
+  ['L01', 'First project, blinking LED, debugger', 'Sonnet builds, you do', 'todo'],
+  ['T00', 'Checked list of learning sources, also in the notebook', 'Opus', 'todo'],
+  ['L02', 'Button and external interrupt', 'Sonnet builds, you do', 'todo'],
+  ['L03', 'Clock tree and timing', 'Sonnet builds, you do', 'todo'],
+  ['L04', 'Serial port (UART)', 'Sonnet builds, you do', 'todo'],
+  ['L05', 'Timers', 'Sonnet builds, you do', 'todo'],
+  ['RV0', 'Review of your code and the pace', 'Opus', 'todo'],
+  ['L06', 'Reading a voltage (ADC)', 'Sonnet builds, you do', 'todo'],
+  ['L07', 'DMA: hardware copies data without the processor', 'Sonnet builds, you do', 'todo'],
+  ['L08', 'Timer-triggered voltage readings', 'Sonnet builds, you do', 'todo'],
+  ['L09', 'Write the build files (CMake) yourself, add a Mac test', 'Sonnet builds, you do', 'todo'],
+  ['L10', 'Ring buffer and fast serial output', 'Sonnet builds, you do', 'todo'],
+  ['L11', 'Low-power modes and current measurement', 'Sonnet builds, you do', 'todo'],
+  ['RV1', 'Final review: README, CI, tags', 'Opus', 'todo'],
+];
+const QUESTIONS = [
+  ['D1', 'Create the public GitHub repository and push what is built?', ['Yes, push', 'Not yet']],
+  ['D2', 'The repo has no CMake files of its own yet, because writing them is your lesson L09. Until then CI builds each lesson with the files CubeMX generates. Keep it so?', ['Keep it so', 'Add a minimal setup now']],
+  ['D3', 'What do you own besides a multimeter? (Check in the week of 7 December.)', ['Logic analyser', 'Current meter', 'Both', 'Neither']],
+];
+
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const n = document.createElement(tag); n.textContent = text || ''; if (cls) n.className = cls; return n; };
+let db = null, statuses = {}, chosen = {};
+
+function drawTasks() {
+  $('tasks').replaceChildren(...TASKS.map(([id, what, who, status]) => {
+    const s = String(statuses[id] || status), tr = el('tr'), cell = el('td');
+    cell.append(el('span', s, 'tag ' + (['todo', 'doing', 'review', 'done', 'dropped'].includes(s) ? s : '')));
+    tr.append(el('td', id, 'id'), el('td', what), el('td', who), cell);
+    return tr;
+  }));
+}
+
+function drawQuestions() {
+  $('questions').replaceChildren(...QUESTIONS.map(([id, text, options]) => {
+    const box = el('div', '', 'box'), row = el('div', '', 'choices');
+    box.append(el('h3', text));
+    for (const option of options) {
+      const b = el('button', option);
+      b.type = 'button';
+      b.disabled = !db;
+      b.setAttribute('aria-pressed', String(chosen[id] === option));
+      b.addEventListener('click', () => save(id, option));
+      row.append(b);
+    }
+    box.append(row);
+    return box;
+  }));
+}
+
+async function save(id, option) {
+  try {
+    await db.doc('decisions/' + id).set({ chosen: option, saved_at: new Date().toISOString() });
+    $('state').textContent = 'Saved. The next session records it.';
+  } catch (e) {
+    $('state').textContent = 'Not saved. Say your choice in the chat instead.';
+  }
+}
+
+function watch(name, apply) {
+  db.collection(name).onSnapshot(
+    snap => apply(Object.fromEntries(snap.docs.map(d => [d.id, d.data()]))),
+    () => { $('state').textContent = 'Saved choices could not be loaded.'; });
+}
+
+$('copy').addEventListener('click', () => {
+  const fallback = () => { const r = document.createRange(); r.selectNodeContents($('prompt')); getSelection().removeAllRanges(); getSelection().addRange(r); $('copied').textContent = 'Press Cmd+C to copy.'; };
+  try { navigator.clipboard.writeText($('prompt').textContent).then(() => { $('copied').textContent = 'Copied.'; }, fallback); } catch (e) { fallback(); }
+});
+
+drawTasks();
+drawQuestions();
+(async () => {
+  db = window.claude && window.claude.use ? await window.claude.use('db') : null;
+  if (!db) { $('state').textContent = 'This view cannot save. Say your choice in the chat instead.'; return; }
+  $('state').textContent = 'A saved choice is recorded by the next session.';
+  watch('tasks', rows => { statuses = Object.fromEntries(Object.entries(rows).map(([k, v]) => [k, v.status])); drawTasks(); });
+  watch('decisions', rows => { chosen = Object.fromEntries(Object.entries(rows).map(([k, v]) => [k, v.chosen])); drawQuestions(); });
+  drawQuestions();
+})();
+</script>
