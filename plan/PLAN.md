@@ -48,7 +48,7 @@ disagree. ArtifactData collections: `tasks` (`{status}`, id = task id) and `deci
 | id | what (one line) | model | status |
 |---|---|---|---|
 | R1 | Create this repo: ledger, lesson folders, README, licence, file checks, CI, plan and page | Sonnet | done |
-| G2 | Guide skeleton with video cards; modules L00 and L01; read the video lengths | Sonnet | review |
+| G2 | Guide skeleton with video cards; modules L00 and L01; read the video lengths | Sonnet | done |
 | L00 | Install and check the toolchain (learner does it; learner OKs the module) | learner | todo |
 | L01 | CubeMX project in VS Code, blink, debug | Sonnet builds, learner does | todo |
 | T00 | `guide/resources.json` and the notebook sources; correct the notebook's ADC4 answer | Opus | todo |
