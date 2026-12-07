@@ -25,6 +25,10 @@ https://claude.ai/artifact/Ksk2psizQSYXjAzaiHZHKy (private; source `plan/index.h
 disagree. ArtifactData collections: `tasks` (`{status}`, id = task id) and `decisions`
 (`{chosen, saved_at}`, id `D1`...).
 
+**Learning guide:** https://claude.ai/artifact/P5nTmSkb5rxGHdraRyF8i9 (private; source `guide/`, one data file per lesson in
+`guide/modules/`, listed in `modules/index.json`). To republish, publish `guide/index.html` with `url` set to that link and
+`files` = `app.js` and `modules/*.json`; copy them into the scratchpad first when the session is in another repository.
+
 ## Rules
 
 - **Context:** ~150k per session; do not start a task above ~110k. One task per session.
@@ -44,7 +48,7 @@ disagree. ArtifactData collections: `tasks` (`{status}`, id = task id) and `deci
 | id | what (one line) | model | status |
 |---|---|---|---|
 | R1 | Create this repo: ledger, lesson folders, README, licence, file checks, CI, plan and page | Sonnet | done |
-| G2 | Guide skeleton with video cards; modules L00 and L01; read the video lengths | Sonnet | todo |
+| G2 | Guide skeleton with video cards; modules L00 and L01; read the video lengths | Sonnet | review |
 | L00 | Install and check the toolchain (learner does it; learner OKs the module) | learner | todo |
 | L01 | CubeMX project in VS Code, blink, debug | Sonnet builds, learner does | todo |
 | T00 | `guide/resources.json` and the notebook sources; correct the notebook's ADC4 answer | Opus | todo |
@@ -69,8 +73,8 @@ observable), **ask the notebook** (stored questions). A tag marks each finished 
 
 | L | Topic and build (done when) | Watch / read | C++ |
 |---|---|---|---|
-| L00 | **Install:** STM32CubeCLT (ST's command-line compiler and debugger), CubeMX, VS Code + ST extension, Cortex-Debug; ST-LINK firmware update; board tour (manual UM2839). Done: VS Code sees the board; an empty CubeMX → CMake project builds and flashes | [ST U5 workshop 02](https://www.youtube.com/watch?v=bmXRWJN1LVM); ST community posts "CMake integration in STM32CubeMX" and "VS Code extension v2.0.0 or newer"; [TechnikWeber/stm32-workflow](https://github.com/TechnikWeber/stm32-workflow) | none |
-| L01 | **Blink:** CubeMX → CMake project, SWD (the programming link) debug with breakpoints. Done: LED blinks; step through `main`; edits only inside `USER CODE` | [Hymel Pt 1](https://www.youtube.com/watch?v=hyZS2p1tW-g) (2019, other board and tool: watch for the ideas); notebook "Migrating from Arduino to STM32" | fixed-width integers (Kormányos 3.2) |
+| L00 | **Install:** STM32CubeCLT (ST's command-line compiler and debugger), CubeMX, VS Code + ST extension, Cortex-Debug; ST-LINK firmware update; board tour (manual UM2861). Done: VS Code sees the board; an empty CubeMX → CMake project builds and flashes | [ST U5 workshop 02](https://www.youtube.com/watch?v=bmXRWJN1LVM); ST community posts "CMake integration in STM32CubeMX" and "VS Code extension v2.0.0 or newer"; [TechnikWeber/stm32-workflow](https://github.com/TechnikWeber/stm32-workflow) | none |
+| L01 | **Blink:** CubeMX → CMake project, SWD (the programming link) debug with breakpoints. Done: LED blinks; step through `main`; edits only inside `USER CODE` | [Hymel Pt 1](https://www.youtube.com/watch?v=hyZS2p1tW-g) (2019, other board and tool: watch for the ideas); notebook "Migrating from Arduino to STM32" | fixed-width integers (cppreference; Kormányos 3.2 not checked) |
 | L02 | **Button + EXTI** (external interrupt), debouncing. Done: button toggles the LED through a flag set in the interrupt | notebook "STM32 Embedded C HAL Development Skill Guide" | struct vs class (Learn C++ 14.2; Core Guidelines C.2) |
 | L03 | **Clock tree**, SysTick, timing without `HAL_Delay`. Done: toggle period measured | [ST "Cube Tools in practice"](https://www.youtube.com/playlist?list=PLnMKNibPkDnE3c_Ja734geXtlifXE5oaN) (clock chapter); U5 clock-controller presentation | references vs pointers (Learn C++ 12.3) |
 | L04 | **UART printf** over the debug probe's serial port; non-blocking send; DMA receive with idle line. Done: numbers in a Mac terminal and a Python reader | [MaJerle UART + DMA](https://github.com/MaJerle/stm32-usart-uart-dma-rx-tx) (pattern; older HAL names) | `constexpr` basics |
@@ -95,8 +99,9 @@ modes.
 **Pace (a guess until tried):** one lesson per 2-3 hour session; 4-5 weeks at 15 hours a week.
 Re-pace after L03 from how long it really took.
 
-**Not yet verified:** the YouTube links were confirmed to exist by one search pass and not by a
-second; most ST PDFs were seen only in a search index. Open each before relying on it.
+**Not yet verified:** every link in L00 and L01 was opened in G2 (2026-12-07). The links in L02 to L11 were
+confirmed by one search pass only, and most ST PDFs were seen only in a search index. Open each before it enters the guide.
+The L00 and L01 steps themselves are untested on the board until the learner runs them.
 
 ## Close-out (every session)
 

@@ -26,7 +26,7 @@ and is measured.
 | Path | What it holds |
 |---|---|
 | `lessons/` | One folder per lesson: goal, wiring, measurements, notes, and from L01 the CubeMX project |
-| `guide/` | Source of the learning guide: videos, reading, concepts, files to fill in |
+| `guide/` | Source of the [learning guide](https://claude.ai/artifact/P5nTmSkb5rxGHdraRyF8i9) (a private page, opened by its owner): videos, reading, concepts, files to fill in |
 | `tools/` | Small scripts, such as the one that builds every lesson |
 | `plan/` | The plan this repo follows |
 

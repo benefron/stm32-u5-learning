@@ -18,5 +18,9 @@ A public course repo: embedded C and C++ on the NUCLEO-U575ZI-Q, one lesson at a
 
 ```bash
 tools/build_lessons.sh     # build every lesson project
-pre-commit run -a          # before every commit
+pre-commit run -a          # before every commit (includes the guide module check)
+python3 -m unittest discover -s tools   # tests of the guide module check
 ```
+
+The learning guide is published at https://claude.ai/artifact/P5nTmSkb5rxGHdraRyF8i9; its source is `guide/`.
+Each lesson is one file in `guide/modules/`; `tools/check_guide.py` checks that every field is present.

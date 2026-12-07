@@ -13,6 +13,8 @@ jobs:
         with:
           python-version: '3.12'
       - uses: pre-commit/action@v3.0.1
+      - name: Test the guide module check
+        run: python3 -m unittest discover -s tools
 
   firmware:
     runs-on: ubuntu-latest
