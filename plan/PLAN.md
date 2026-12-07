@@ -17,7 +17,7 @@ written down in that lesson's README.
 **Decided.** VS Code with ST's extension from day one; HAL (ST's ready-made driver library) first;
 no RTOS (a task scheduler); videos appear as cards with links; about 15 hours a week.
 
-**Still to decide.** The three questions on the plan page.
+**Still to decide.** D3 on the plan page: which measuring tools you own (a logic analyser, a current meter). D1 (push) and D2 (no top-level CMake yet) are decided.
 
 ## Page
 
@@ -43,7 +43,7 @@ disagree. ArtifactData collections: `tasks` (`{status}`, id = task id) and `deci
 
 | id | what (one line) | model | status |
 |---|---|---|---|
-| R1 | Create this repo: ledger, lesson folders, README, licence, file checks, CI, plan and page | Sonnet | review (waits for the first push and a green CI) |
+| R1 | Create this repo: ledger, lesson folders, README, licence, file checks, CI, plan and page | Sonnet | done |
 | G2 | Guide skeleton with video cards; modules L00 and L01; read the video lengths | Sonnet | todo |
 | L00 | Install and check the toolchain (learner does it; learner OKs the module) | learner | todo |
 | L01 | CubeMX project in VS Code, blink, debug | Sonnet builds, learner does | todo |
