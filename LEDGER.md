@@ -129,6 +129,18 @@ restore a trailer-born one. Mark it `SUPERSEDED` instead.
 <!-- newest first; ledger-sync.sh inserts directly below this marker -->
 <!-- ENTRIES_START -->
 
+## D-0d72fc7 · CLOSED · decision · - · 2026-12-07
+the guide is a static page that reads one JSON file per lesson, with no embedded player and no outside images
+→ commit 1e68c11
+
+## F-37add6c · STANDING · finding · - · 2026-12-07
+PLAN.md named UM2839 for the board tour, but UM2839 is the manual of the B-U585I-IOT02A Discovery kit; the NUCLEO-U575ZI-Q manual is UM2861 (Rev 10, March 2025)
+→ commit 1e68c11
+
+## F-720842c · OPEN · finding · - · 2026-12-07
+the L00 and L01 steps are untested on the board; whether CubeMX accepts a lesson folder that already holds a README, and whether it names its presets Debug and Release, are still unchecked
+→ commit 1e68c11
+
 ## F-ab01e79 · STANDING · finding · plan · 2026-12-07
 the first CI run on GitHub passed both jobs (lint and firmware); the only warning is that the v4/v5 actions run on Node 20, which GitHub is retiring
 → commit 40f3e4c
