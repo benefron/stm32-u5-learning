@@ -129,6 +129,10 @@ restore a trailer-born one. Mark it `SUPERSEDED` instead.
 <!-- newest first; ledger-sync.sh inserts directly below this marker -->
 <!-- ENTRIES_START -->
 
+## F-ab01e79 · STANDING · finding · plan · 2026-12-07
+the first CI run on GitHub passed both jobs (lint and firmware); the only warning is that the v4/v5 actions run on Node 20, which GitHub is retiring
+→ commit 40f3e4c
+
 ## D-a544e43 · CLOSED · decision · - · 2026-12-07
 create the public GitHub repo stm32-u5-learning and push what is built (plan page D1)
 → commit c7d7052
