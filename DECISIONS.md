@@ -75,4 +75,5 @@ Do not hand-edit between the markers.
 | 2026-12-07 | D-a544e43 | create the public GitHub repo stm32-u5-learning and push what is built (plan page D1) | `c7d7052` |
 | 2026-12-07 | D-c0559b0 | keep no top-level CMake files until lesson L09; CI builds each lesson with CubeMX's own files (plan page D2) | `c7d7052` |
 | 2026-12-07 | D-0d72fc7 | the guide is a static page that reads one JSON file per lesson, with no embedded player and no outside images | `1e68c11` |
+| 2026-12-07 | D-580e31c | the L00 module is approved as written; G2 is done | `69008e9` |
 <!-- DECISIONS_LOG_END -->

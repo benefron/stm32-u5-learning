@@ -129,6 +129,10 @@ restore a trailer-born one. Mark it `SUPERSEDED` instead.
 <!-- newest first; ledger-sync.sh inserts directly below this marker -->
 <!-- ENTRIES_START -->
 
+## D-580e31c · CLOSED · decision · plan · 2026-12-07
+the L00 module is approved as written; G2 is done
+→ commit 69008e9
+
 ## D-0d72fc7 · CLOSED · decision · - · 2026-12-07
 the guide is a static page that reads one JSON file per lesson, with no embedded player and no outside images
 → commit 1e68c11
