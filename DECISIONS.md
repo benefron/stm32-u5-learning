@@ -72,4 +72,6 @@ Do not hand-edit between the markers.
 | 2026-12-04 | D-3e54a22 | the Mac build lesson (L09, write the CMake yourself) comes before the ring buffer lesson (L10) | `9de15d3` |
 | 2026-12-04 | D-3db6180 | HAL first and no RTOS; interrupts, DMA and a main loop that sleeps | `9de15d3` |
 | 2026-12-04 | D-78e9cef | the guide shows videos as cards with timestamp links, not as embedded players | `9de15d3` |
+| 2026-12-07 | D-a544e43 | create the public GitHub repo stm32-u5-learning and push what is built (plan page D1) | `c7d7052` |
+| 2026-12-07 | D-c0559b0 | keep no top-level CMake files until lesson L09; CI builds each lesson with CubeMX's own files (plan page D2) | `c7d7052` |
 <!-- DECISIONS_LOG_END -->

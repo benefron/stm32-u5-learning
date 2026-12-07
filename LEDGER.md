@@ -129,6 +129,14 @@ restore a trailer-born one. Mark it `SUPERSEDED` instead.
 <!-- newest first; ledger-sync.sh inserts directly below this marker -->
 <!-- ENTRIES_START -->
 
+## D-a544e43 · CLOSED · decision · - · 2026-12-07
+create the public GitHub repo stm32-u5-learning and push what is built (plan page D1)
+→ commit c7d7052
+
+## D-c0559b0 · CLOSED · decision · - · 2026-12-07
+keep no top-level CMake files until lesson L09; CI builds each lesson with CubeMX's own files (plan page D2)
+→ commit c7d7052
+
 ## D-556365b · CLOSED · decision · plan · 2026-12-04
 the course is twelve lessons, L00 (install) to L11 (low power), one per session at about 15 hours a week, planned in plan/PLAN.md
 → commit 9de15d3
