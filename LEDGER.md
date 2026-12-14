@@ -129,6 +129,18 @@ restore a trailer-born one. Mark it `SUPERSEDED` instead.
 <!-- newest first; ledger-sync.sh inserts directly below this marker -->
 <!-- ENTRIES_START -->
 
+## D-a520e6b · CLOSED · decision · - · 2026-12-14
+the install uses VS Code, ST's extension (with its own compiler, CMake, Ninja, programmer and GDB server) and CubeMX; STM32CubeCLT is not installed
+→ commit f4314f5
+
+## F-5361044 · STANDING · finding · - · 2026-12-14
+on the learner's Mac the extension keeps its compiler, CMake, Ninja, programmer, GDB server and ST-LINK upgrader under ~/Library/Application Support/stm32cube/bundles, and none of them is on the shell PATH
+→ commit f4314f5
+
+## F-c819f6a · OPEN · finding · - · 2026-12-14
+whether STM32CubeCLT is needed by any later lesson, and how to run the extension's stlink-upgrader bundle
+→ commit f4314f5
+
 ## D-5e489a7 · CLOSED · decision · - · 2026-12-14
 a lesson is one ordered flow; a reading that holds instructions is replaced by the module's own steps or told exactly what to follow
 → commit 647e624
