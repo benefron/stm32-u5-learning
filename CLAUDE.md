@@ -11,6 +11,13 @@ A public course repo: embedded C and C++ on the NUCLEO-U575ZI-Q, one lesson at a
   writes the body the lesson asks the learner to write. Hints on request.
 - **Teach every file before the task:** each file, command and new piece of syntax is explained
   before the learner is asked to use it. No jumps over basics.
+- **A lesson is one ordered flow** (Ben, 2026-12-14). Module JSON uses `flow`: numbered steps, with
+  explain boxes just before the step that needs them and videos and readings ("Extra", marked needed
+  or optional, with when to open them) at the step where they help. A reading that holds instructions
+  is never left for the learner to follow alone: the module says exactly what to follow and what to
+  ignore, or carries its own local version of the steps. Every step has "you should see" and, where it
+  can fail, "if not". Write the steps from what the tools really produced (read the learner's
+  generated project and logs), not from memory.
 - CubeMX output is edited only inside `USER CODE` blocks.
 - Do not invent board facts, pin numbers or timings: take them from ST's documents and name the one.
 

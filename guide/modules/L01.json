@@ -7,17 +7,179 @@
     "You stopped the program on a breakpoint, stepped over lines, and watched a counter variable grow.",
     "All your edits sit between USER CODE markers, and the blink still works after you generate the code again in CubeMX."
   ],
-  "videos": [
+  "flow": [
     {
+      "type": "explain",
+      "title": "How this lesson works",
+      "body": [
+        "Do the **numbered steps**, in order. They are complete: you do not need to follow any other guide for them. Each step says what you should see and what to try if you do not see it.",
+        "The other boxes are not steps. **Explain** boxes are short and come right before the step that needs them. **Extra** boxes are a video or a reading. Each one says whether it is *needed* or *optional*, and when to open it.",
+        "ST's own how-to for creating a project (the one the first version of this lesson sent you to) is replaced by steps 2 to 5 below. It uses another board (NUCLEO-G071), so its names do not match yours. You do not have to read it."
+      ]
+    },
+    {
+      "type": "step",
+      "do": "Plug the board into the Mac with a USB cable on the connector named CN1.",
+      "expect": "LD5 (power) and LD4 (communication) light up, and the green LED LD1 blinks. That is a demo program from the factory (UM2861, section 6.1).",
+      "if_fails": "Try another USB cable or another port on the Mac. Some cables carry power only."
+    },
+    {
+      "type": "explain",
+      "title": "What CubeMX offers when you pick a board, and why we say No",
+      "body": [
+        "CubeMX is the window where you click which pins and clocks you want. It then writes the C files that set them up.",
+        "When you start a project from a board, CubeMX asks whether to initialize all peripherals with their default mode. Yes sets up the board's LEDs, button and serial port for you, through ST's board library (the **BSP**, a set of ready-made functions with names like `BSP_LED_Init`). I read your first attempt, `LED_start`, and that is what it contains: its `main.c` calls `BSP_LED_Init` and switches all three LEDs on.",
+        "That hides what this lesson is about: a pin, a port and a level. So we answer **No** and set up the one pin ourselves.",
+        "Your `LED_start` folder is not needed any more. It is outside `lessons/` and not committed, so delete it yourself when step 6 works."
+      ]
+    },
+    {
+      "type": "read",
+      "required": true,
+      "title": "UM2861, section 7.5: LEDs",
+      "url": "https://www.st.com/resource/en/user_manual/um2861-stm32u5-nucleo144-board-mb1549-stmicroelectronics.pdf",
+      "source": "ST user manual for your board, Rev 10",
+      "note": "Needed, before step 2. Half a page: which pin each LED sits on, and whether a high or a low level lights it."
+    },
+    {
+      "type": "explain",
+      "title": "A pin, an LED and a level",
+      "body": [
+        "The chip's legs are grouped in ports named by letters, and each port has numbered pins. `PC7` means port C, pin 7. UM2861 section 7.5 says the green user LED (LD1) is wired to PC7, the blue LD2 to PB7 and the red LD3 to PG2.",
+        "A pin set as an **output** can be driven to a high or a low voltage. The same section says these LEDs are ON when the pin is high and OFF when it is low. A transistor sits between the pin and the LED, so the pin does not have to carry the LED's current.",
+        "A **user label** is a name you give a pin in CubeMX. When a pin has a label, CubeMX writes two names into `main.h`: `LD1_Pin` and `LD1_GPIO_Port`. Your code uses those names, not `GPIO_PIN_7` and `GPIOC`, so if the LED ever moves you change one place.",
+        "Reminder from L00: the pins work at 3.3 V only. Do not wire anything to them yet."
+      ]
+    },
+    {
+      "type": "step",
+      "do": "Open CubeMX (from VS Code: STM32Cube Key Actions, then Launch STM32CubeMX, or open it like any app). Choose Access to Board Selector, type `NUCLEO-U575ZI-Q` in the field Commercial Part Number, select the board and press Start Project. When CubeMX asks whether to initialize all peripherals with their default mode, answer **No**.",
+      "expect": "The Pinout view opens with a drawing of the chip. PC7 should still be unset.",
+      "if_fails": "CubeMX may offer to download the STM32U5 firmware package. Allow it; it needs it to write the code. If PC7 is already set to something and named, you answered Yes: close the project without saving and start again. I have not run this step with No myself, so if `main.c` still has `BSP_` lines later, tell me."
+    },
+    {
+      "type": "step",
+      "do": "Click PC7 on the drawing and choose `GPIO_Output`. Then right-click PC7, choose Enter User Label, type `LD1` and confirm.",
+      "expect": "The pin turns green and shows the name LD1."
+    },
+    {
+      "type": "explain",
+      "title": "What CubeMX writes when you choose CMake",
+      "body": [
+        "In CubeMX's Project Manager tab you pick the toolchain (the set of build tools). Choose **CMake**. Do not use spaces or accented letters in the project name or folder, because build tools trip on them.",
+        "You get these files. I checked the list against a project CubeMX made on your Mac. `L01_blink.ioc` holds CubeMX's saved settings: open it to change pins later. `Core/Src/main.c` and `Core/Inc/main.h` are your program. `Drivers/` is ST's HAL library (ready-made functions for the chip) and the chip's definitions: never edit it. `startup_stm32u575xx.s` is the first code that runs after a reset: it sets things up and then calls `main`.",
+        "`STM32U575xx_FLASH.ld` is the **linker script**, a file that tells the build tools which memory addresses hold the program and which hold variables. `STM32U575xx_RAM.ld` is a variant for running from RAM, which we do not use.",
+        "`CMakeLists.txt`, `CMakePresets.json` and the folder `cmake/` are the build recipe. A **preset** is a saved set of build options. CubeMX writes two, named `Debug` and `Release`. Debug keeps every line of your code visible to the debugger, so you use it."
+      ]
+    },
+    {
+      "type": "step",
+      "do": "In CubeMX open the Project Manager tab. Set Project Name to `L01_blink`, Project Location to the `lessons` folder of this repository, and Toolchain / IDE to `CMake`. Press Generate Code.",
+      "expect": "A folder `lessons/L01_blink` with the files from the box above. Open `Core/Inc/main.h` and find `LD1_Pin` and `LD1_GPIO_Port`.",
+      "if_fails": "The folder `lessons/L01_blink` already holds a `README.md`. If CubeMX refuses, move the README out, generate, and move it back (I could not test this). If `LD1_Pin` is missing from `main.h`, the label of step 3 was not saved: open `L01_blink.ioc` in CubeMX, check PC7, and generate again."
+    },
+    {
+      "type": "explain",
+      "title": "Why VS Code must be told it is an STM32Cube project",
+      "body": [
+        "The compiler `arm-none-eabi-gcc` (it turns C into machine code for the Arm chip, not for your Mac) lives in a folder that ST's extension manages. CMake only finds it if the extension has registered the project.",
+        "I read the log of your `LED_start` attempt. CMake ran once, did not find `arm-none-eabi-gcc`, and stopped. VS Code then said `Cannot find project build information yet`. When I added the compiler's folder to the search path and built a copy by hand, the whole project compiled. So the project is fine and the compiler was not found. That the missing registration is the cause is my best reading, not proven."
+      ]
+    },
+    {
+      "type": "step",
+      "do": "In VS Code choose File, then Open Folder, and open `lessons/L01_blink` (the folder with `CMakeLists.txt` directly inside). A pop-up at the bottom right asks whether to configure the CMake project as an STM32Cube project: choose Yes. (If it does not appear, use Setup STM32Cube project(s) under STM32Cube Key Actions.) In the Project Setup tab that opens, type `NUCLEO-U575ZI-Q` under Board/Device and press Configure. When a pop-up asks for a launch configuration, choose Debug.",
+      "expect": "No error pop-up. VS Code has a Build button at the bottom left and a Debug launch configuration.",
+      "if_fails": "If the launch dropdown does not appear, open the CMake tab, find Configure Preset and choose Debug. If the output says `arm-none-eabi-gcc` was not found, or `Cannot find project build information yet` stays: close the window, open the folder again with File, Open Folder (not from a terminal), then run the command `CMake: Delete Cache and Reconfigure` from the command palette (Shift+Cmd+P) and pick Debug. Still stuck: use the terminal commands in the box below and tell me what the CMake output panel says.",
+      "code": "B=\"$HOME/Library/Application Support/stm32cube/bundles\"\nls \"$B/gnu-tools-for-stm32\"    # note the version folder name\nexport PATH=\"$B/gnu-tools-for-stm32/15.3.1+st.1/bin:$B/cmake/4.4.3+st.1/CMake.app/Contents/bin:$B/ninja/1.13.2+st.1/bin:$PATH\"\ncmake --preset Debug && cmake --build --preset Debug"
+    },
+    {
+      "type": "explain",
+      "title": "Git, in four lines",
+      "body": [
+        "Git is the program that keeps the history of this repository. `git status` lists what changed since the last commit. `git diff` shows the changed lines. `git commit` writes the change into the history with a message.",
+        "Before you type any code, commit the freshly generated project on its own. Later `git diff` shows only what you wrote, and after you generate again it shows only what CubeMX touched.",
+        "Every commit in this repository ends with a ledger line. For generated files only, `Ledger: none — generated code, nothing decided` is allowed. The `build/` folder is ignored on purpose."
+      ]
+    },
+    {
+      "type": "step",
+      "do": "Build the untouched project with the Build button (or the last line of the code box in step 5). Then, in a terminal in the repository, run `git status`, `git add lessons/L01_blink` and `git commit`. Use the message `chore(L01): generated blink project, untouched` and the ledger line from the box above.",
+      "expect": "The build ends with a table of FLASH and RAM use and no error. The commit succeeds."
+    },
+    {
+      "type": "explain",
+      "title": "What main.c looks like, and the only place you type",
+      "body": [
+        "Open `Core/Src/main.c`. This is where your program starts. `main()` calls `HAL_Init()` (starts ST's HAL library), then `SystemClock_Config()` (the chip's clocks), then `MX_GPIO_Init()` (the pins you chose), and ends in `while (1)`, a loop that never ends. On a chip there is nothing to return to, so a program does its work in a loop for as long as the power is on.",
+        "Every time you press Generate Code, CubeMX writes `main.c` again from scratch. It keeps what sits between a pair of comment markers and deletes everything else without warning. **Only type between a BEGIN and an END marker.**",
+        "Two places matter today. `USER CODE BEGIN 1` is at the start of `main()`, before the set-up calls: declare variables there. `USER CODE BEGIN 3` is inside the loop, **right after the marker and before the closing brace** of the loop. The line `USER CODE END 3` comes after that brace, so text placed next to it would run once after the loop, which never ends. Put your repeated work directly under `USER CODE BEGIN 3`."
+      ],
+      "code": "/* USER CODE BEGIN 3 */\n  ... your repeated work goes here ...\n}\n/* USER CODE END 3 */"
+    },
+    {
+      "type": "step",
+      "do": "In `main.c` find `USER CODE BEGIN 1` and `USER CODE BEGIN 3`. Do not type anything yet.",
+      "expect": "You found both. In the lines above `while (1)` there is no `BSP_` call.",
+      "if_fails": "If `BSP_LED_Init` is there, the project was generated with the default mode answered Yes. Go back to step 2."
+    },
+    {
+      "type": "explain",
+      "title": "The two HAL functions you need, and fixed-size integers",
+      "body": [
+        "`HAL_GPIO_TogglePin` flips an output pin: high becomes low, low becomes high. It takes which port and which pin: that is `LD1_GPIO_Port` and `LD1_Pin` from `main.h`.",
+        "`HAL_Delay` waits for a number of milliseconds. It counts ticks of SysTick, a timer in the Arm core that interrupts 1000 times a second. While it waits, the processor does nothing else. That is fine for a first blink and wrong for most real programs, so L03 replaces it.",
+        "These are the signatures, as I know them from ST's HAL. Open `Drivers/STM32U5xx_HAL_Driver/Inc/stm32u5xx_hal_gpio.h` and read the real one.",
+        "In C the type `int` can be 16, 32 or 64 bits, depending on the machine. The header `stdint.h` gives types whose size is in the name: `uint32_t` is an unsigned (never negative) 32-bit integer, which counts to about 4.29 billion. `HAL_Delay` takes one. You will declare a `uint32_t` counter called `blink_count` and add 1 to it every time round the loop, so the debugger has something to show you."
+      ],
+      "code": "void HAL_GPIO_TogglePin(GPIO_TypeDef *GPIOx, uint16_t GPIO_Pin);\nvoid HAL_Delay(uint32_t Delay);"
+    },
+    {
+      "type": "read",
+      "required": false,
+      "title": "Fixed width integer types",
+      "url": "https://en.cppreference.com/w/cpp/types/integer",
+      "source": "cppreference.com",
+      "note": "Optional, any time. Read the first table only: the names `uint8_t` to `uint64_t`. The page is about C++ but the types are the same in C."
+    },
+    {
+      "type": "video",
+      "required": false,
+      "when": "Optional. Watch now or after step 9, to see the same ideas on another board.",
       "id": "hyZS2p1tW-g",
       "title": "Getting Started with STM32 and Nucleo Part 1: Introduction to STM32CubeIDE and Blinky",
       "channel": "DigiKey",
       "published": "2019-08-26",
       "length_s": 887,
-      "why": "A friendly walk through a first blink. It is from 2019 and uses ST's older editor (CubeIDE), so the clicks differ from yours. Watch it for the ideas: what a project contains, what a pin set to output means, how stepping works. The video has no chapters, so there are no timestamps. I have not watched it myself and did not check which board it uses.",
+      "why": "A walk through a first blink. It is from 2019 and uses ST's older editor (CubeIDE), so the clicks differ from yours. Watch it for the ideas: what a project contains, what a pin set to output means, how stepping works. It has no chapters. I have not watched it myself and did not check which board it uses.",
       "chapters": []
     },
     {
+      "type": "step",
+      "do": "Write the blink yourself. In block 1 declare `blink_count`. Under `USER CODE BEGIN 3` toggle the LED, wait about half a second, and add 1 to `blink_count`. Build again.",
+      "expect": "Only text between the markers has changed. The build has no errors and no warnings from your lines.",
+      "if_fails": "Ask for a hint and I will give one, not the answer. The usual slips: a missing `;`, a call placed after the closing brace, a counter declared in the wrong block."
+    },
+    {
+      "type": "step",
+      "do": "Start a debug session: open Run and Debug on the left toolbar, choose the debugger `STM32Cube: STLink GDB Server`, and start it. The program stops at its first line. Press Continue.",
+      "expect": "The green LED blinks. Change the delay to 100 and run again: it blinks about five times as fast. Put a value you can count back in the file before you move on.",
+      "if_fails": "If VS Code does not list the board, check the cable and that CN1 is the connector in use. If it reports it cannot connect, unplug the board, wait a few seconds and plug it in again."
+    },
+    {
+      "type": "explain",
+      "title": "The debugger: stop, look, step",
+      "body": [
+        "A **breakpoint** is a marker on a line. When the chip reaches that line, it stops, and you see the values of variables and can run one line at a time. The debugger on your Mac talks to the ST-LINK, which talks to the chip over SWD.",
+        "**Continue** runs until the next breakpoint. **Step over** runs the current line (including any function it calls) and stops on the next. **Step into** goes inside the function the line calls. VS Code shows the key for each in the Run menu.",
+        "While the chip is stopped, the LED stays as it was. That is a useful check that you really stopped the processor.",
+        "If a variable shows as `optimized out`, the build was Release: the compiler removed the line. Debug builds keep them."
+      ]
+    },
+    {
+      "type": "video",
+      "required": false,
+      "when": "Optional, before step 10. Only the debugging chapter.",
       "id": "bmXRWJN1LVM",
       "title": "STM32U5 workshop - 02 Homework and installation verification",
       "channel": "STMicroelectronics",
@@ -27,128 +189,35 @@
       "chapters": [
         { "t": 942, "label": "Debugging the project", "watch": true }
       ]
-    }
-  ],
-  "read": [
-    {
-      "title": "UM2861, section 7.5: LEDs",
-      "url": "https://www.st.com/resource/en/user_manual/um2861-stm32u5-nucleo144-board-mb1549-stmicroelectronics.pdf",
-      "source": "ST user manual for your board, Rev 10",
-      "kind": "read",
-      "note": "Half a page. Which pin each LED sits on, and whether a high or a low level lights it."
     },
     {
-      "title": "Fixed width integer types",
-      "url": "https://en.cppreference.com/w/cpp/types/integer",
-      "source": "cppreference.com",
-      "kind": "read",
-      "note": "Read the first table only: the names uint8_t to uint64_t. The page is about C++ but the types are the same in C."
-    },
-    {
+      "type": "read",
+      "required": false,
       "title": "stm32-workflow, part 3: the daily work cycle, and the Debug versus Release box in part 2.2",
       "url": "https://github.com/TechnikWeber/stm32-workflow",
       "source": "GitHub, a private person's guide",
-      "kind": "read",
-      "note": "Its key table lists F7 to build, F5 to debug, F10 to step over, F11 to step into. Those are for Linux and Windows machines. On a Mac some keys differ, and your VS Code shows the real ones next to each command in the Run menu."
-    }
-  ],
-  "concepts": [
-    {
-      "title": "What CubeMX wrote, and what main.c looks like",
-      "body": [
-        "You generate the project the same way as in L00, with project name L01_blink. Open `Core/Src/main.c`. This is the file where your program starts.",
-        "From my knowledge of how CubeMX has laid this file out for years (yours may differ in detail, so check it against your file): near the top come the `#include` lines. Then the function `SystemClock_Config` sets up the chip's clocks. Then `MX_GPIO_Init` sets up the pins you chose. Then `main()` calls `HAL_Init()` (starts ST's HAL library), calls those two set-up functions, and ends in `while (1)`, a loop that never ends. On a chip there is nothing to return to, so a program does its work in a loop for as long as the power is on.",
-        "A **function** is a named block of code you can run by writing its name with brackets. `HAL_Init()` is one: you call it, it does its work, and you continue.",
-        "`Core/Inc/main.h` is the header file for main.c. A header lists names that other files may use. CubeMX puts the pin names you gave in the Pinout view there as macros (a macro is a name that the compiler replaces with its value before compiling), for example `LD1_Pin` and `LD1_GPIO_Port`. Open it and look for them."
-      ]
+      "note": "Optional, before step 10. Its key table lists F7 to build, F5 to debug, F10 to step over, F11 to step into. Those are for Linux and Windows. On a Mac some keys differ: your VS Code shows the real ones next to each command in the Run menu."
     },
     {
-      "title": "USER CODE blocks: the only place you type",
-      "body": [
-        "Every time you press Generate Code, CubeMX writes `main.c` again from scratch. It keeps what sits between a pair of comment markers and deletes everything else without warning.",
-        "The markers look like the two lines below. The words after BEGIN and END, here `3`, name the place. Everything between the markers is yours.",
-        "The place named `1` is at the start of `main()`, before the set-up calls, which is where you declare variables. The place named `3` is inside the `while (1)` loop, which is where the repeated work goes. Find both in your file before you type anything."
-      ],
-      "code": "/* USER CODE BEGIN 3 */\n  ... your code ...\n/* USER CODE END 3 */"
+      "type": "step",
+      "do": "Set a breakpoint on the line that toggles the LED (click in the margin left of the line number). Run, press Continue several times, then use Step over. Open the Variables view and watch `blink_count`.",
+      "expect": "Each Continue stops at the breakpoint, the LED changes state once per pass, and `blink_count` rises by 1 each time."
     },
     {
-      "title": "A pin, an LED and a level",
-      "body": [
-        "The chip's legs are grouped in ports named by letters, and each port has numbered pins. `PC7` means port C, pin 7. UM2861 section 7.5 says the green user LED (LD1) is wired to PC7, the blue LD2 to PB7 and the red LD3 to PG2.",
-        "A pin set as an **output** can be driven to a high or a low voltage. The same section says these LEDs are ON when the pin is high and OFF when it is low. A transistor sits between the pin and the LED, so the pin does not have to carry the LED's current.",
-        "In CubeMX's Pinout view, click PC7 and check that it is set to `GPIO_Output`. If you started from the board selector it may be set already and labelled LD1. If not, set it yourself. The label is what makes CubeMX write the `LD1_Pin` names in main.h.",
-        "Reminder from L00: the pins are 3.3 V only. Do not wire anything to them yet."
-      ]
-    },
-    {
-      "title": "The two HAL functions you need",
-      "body": [
-        "HAL is ST's library: ready-made C functions that set and read the chip's registers (the memory-mapped switches that control peripherals) so you do not have to. Two of its functions make a blink.",
-        "`HAL_GPIO_TogglePin` flips an output pin: high becomes low, low becomes high. It takes two arguments: which port, and which pin of that port. The port is a name such as `GPIOC`, and the pin is a number-mask such as `GPIO_PIN_7`. Your main.h may already give you both as `LD1_GPIO_Port` and `LD1_Pin`. Prefer those, so that if you move the LED later you change one place.",
-        "`HAL_Delay` waits for a number of milliseconds and takes one argument. It counts ticks of SysTick, a timer in the Arm core that interrupts 1000 times a second. While it waits the processor does nothing else. That is fine for the first blink and wrong for most real programs, so L03 replaces it.",
-        "Both functions have the signatures below, as I know them from ST's HAL. Search your `Drivers` folder for the real header (`stm32u5xx_hal_gpio.h`) and read them there. Your job in this lesson is to put the two calls inside the loop, in the right order, with a delay of about half a second."
-      ],
-      "code": "void HAL_GPIO_TogglePin(GPIO_TypeDef *GPIOx, uint16_t GPIO_Pin);\nvoid HAL_Delay(uint32_t Delay);"
-    },
-    {
-      "title": "Integers with a fixed size",
-      "body": [
-        "In C the type `int` can be 16, 32 or 64 bits, depending on the machine. On a chip you often need to know exactly. The header `<stdint.h>` gives types whose size is in the name: `uint8_t` is an unsigned (never negative) 8-bit integer, `uint32_t` is unsigned 32-bit, `int32_t` is signed 32-bit.",
-        "The `uint32_t` in `HAL_Delay(uint32_t Delay)` is one of these. Use them for anything that touches hardware or must not overflow unexpectedly. A `uint8_t` counts to 255 and then wraps to 0, and a `uint32_t` counts to about 4.29 billion.",
-        "In this lesson you add one `uint32_t` counter called `blink_count` in the `1` block and add 1 to it every time round the loop, so that the debugger has something to show you."
-      ]
-    },
-    {
-      "title": "The debugger: stop, look, step",
-      "body": [
-        "A **breakpoint** is a marker on a line. When the chip reaches that line, it stops. You then see the values of variables, and you can run one line at a time. The debugger program on your Mac talks to the ST-LINK, which talks to the chip over SWD.",
-        "**Continue** runs on until the next breakpoint. **Step over** runs the current line (including any function it calls) and stops on the next. **Step into** goes inside the function the line calls. Your VS Code shows the key for each in the Run menu.",
-        "While the chip is stopped, the LED stays as it was. That is a useful check that you really stopped the processor.",
-        "Debug builds work well for this because the compiler keeps every line (see the Debug preset in L00). If you ever build with Release and a variable shows as 'optimized out', that is the compiler having removed it, not a fault in your debugger."
-      ]
-    },
-    {
-      "title": "Commit the generated code first",
-      "body": [
-        "Git is the program that keeps the history of this repository. `git status` lists what changed since the last commit. `git diff` shows the changed lines. `git commit` writes the change into the history with a message.",
-        "Before you type any code, commit the freshly generated project on its own. Later, `git diff` shows only what you wrote, and after you press Generate Code again `git diff` shows only what CubeMX touched. This keeps your work and the generator's work apart in the history.",
-        "This repository's commit rule needs a ledger line at the end of the message. For a commit of generated files only, `Ledger: none — generated code, nothing decided` is allowed."
-      ],
-      "code": "git status\ngit add lessons/L01_blink\ngit commit"
-    }
-  ],
-  "steps": [
-    {
-      "do": "In CubeMX start from the board NUCLEO-U575ZI-Q, set the toolchain to CMake, the project name to L01_blink and the location to the lessons folder. In the Pinout view check that PC7 is GPIO_Output. Generate Code.",
-      "expect": "A folder lessons/L01_blink with the same kind of files as in L00. Open Core/Inc/main.h and look for LD1_Pin and LD1_GPIO_Port."
-    },
-    {
-      "do": "Build it with the Debug preset and run `git status`. Commit the untouched generated project.",
-      "expect": "The build ends with a memory table. Git shows the new folder, and the commit succeeds."
-    },
-    {
-      "do": "Open Core/Src/main.c. Find the USER CODE 1 block at the start of main() and the USER CODE 3 block inside the while (1) loop. Declare the counter in block 1. In block 3 write the blink, then add 1 to the counter.",
-      "expect": "Only text between the markers has changed. Build it again. It should have no errors and no warnings in your lines."
-    },
-    {
-      "do": "Flash it and run (start the debug session and press Continue).",
-      "expect": "The green LED blinks. Change the delay to 100 and run again: it should blink about five times as fast. Put the value you leave in the file back to something you can count."
-    },
-    {
-      "do": "Set a breakpoint on the line that flips the LED. Press Continue several times, and then use Step over. Open the Variables view and watch blink_count.",
-      "expect": "Each Continue stops at the breakpoint, the LED changes state once per pass, and blink_count rises by 1 each time."
-    },
-    {
-      "do": "Run `git diff` on main.c. Read every changed line.",
+      "type": "step",
+      "do": "Stop the debug session. In the terminal run `git diff` on `main.c` and read every changed line.",
       "expect": "Every changed line lies between a BEGIN and an END marker."
     },
     {
-      "do": "Open the .ioc file in CubeMX, change nothing, press Generate Code, rebuild, flash and run.",
-      "expect": "Your code is still there and the LED still blinks. If a line of yours vanished, it was outside the markers: move it and try again."
+      "type": "step",
+      "do": "Open `L01_blink.ioc` in CubeMX (double-click it in Finder, or use CubeMX's File menu), change nothing, press Generate Code, then rebuild, flash and run.",
+      "expect": "Your code is still there and the LED still blinks.",
+      "if_fails": "If a line of yours vanished, it was outside the markers. Type it again between them. That is the lesson."
     },
     {
-      "do": "Fill in the lesson README and commit.",
-      "expect": "Wiring says which pin and LED you used. What I measured says how many seconds ten blinks took with your delay (a phone stopwatch is enough for now)."
+      "type": "step",
+      "do": "Fill in `lessons/L01_blink/README.md` and commit.",
+      "expect": "Wiring says which pin and LED you used. What I measured says how many seconds ten blinks took with your delay (a phone stopwatch is enough). What I learned is three sentences: what a USER CODE block is, what `HAL_Delay` does to the processor, and what a breakpoint does."
     }
   ],
   "files_to_fill": [
@@ -161,7 +230,7 @@
     {
       "path": "lessons/L01_blink/README.md",
       "kind": "edit",
-      "what": "Wiring (LD1 on PC7, from UM2861 section 7.5), What I measured (time for ten blinks), What I learned (three sentences: what a USER CODE block is, what HAL_Delay does to the processor, what a breakpoint does).",
+      "what": "Wiring (LD1 on PC7, from UM2861 section 7.5), What I measured (time for ten blinks), What I learned (three sentences).",
       "check": "The three sections hold your own text, not the placeholder."
     }
   ],

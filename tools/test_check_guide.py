@@ -92,5 +92,51 @@ class CheckGuideTest(unittest.TestCase):
         self.assertEqual(check_guide.check_guide(guide), [])
 
 
+FLOW = {
+    "id": "L98",
+    "title": "A flow lesson",
+    "goal": "Do a thing.",
+    "done_when": ["It works."],
+    "flow": [
+        {"type": "explain", "title": "E", "body": ["Plain words."]},
+        {"type": "step", "do": "Do it.", "expect": "It happens.", "if_fails": "Try again."},
+        {"type": "read", "required": False, "title": "T", "url": "https://example.com", "source": "S", "note": "N"},
+        {"type": "video", "required": False, "when": "Now.", **GOOD["videos"][0]},
+    ],
+    "files_to_fill": GOOD["files_to_fill"],
+    "ask_notebook": ["A question?"],
+}
+
+
+def broken_flow(change) -> list[str]:
+    """Return the checker's errors for a copy of FLOW changed by `change`."""
+    data = copy.deepcopy(FLOW)
+    change(data)
+    return check_guide.check_module(data, "L98")
+
+
+class CheckFlowTest(unittest.TestCase):
+    def test_good_flow_has_no_errors(self):
+        self.assertEqual(check_guide.check_module(FLOW, "L98"), [])
+
+    def test_flow_without_a_step_is_reported(self):
+        self.assertTrue(broken_flow(lambda d: d["flow"].pop(1)))
+
+    def test_unknown_item_type_is_reported(self):
+        self.assertTrue(broken_flow(lambda d: d["flow"][0].update(type="tip")))
+
+    def test_step_needs_expect(self):
+        self.assertTrue(broken_flow(lambda d: d["flow"][1].pop("expect")))
+
+    def test_extra_must_say_if_it_is_needed(self):
+        self.assertTrue(broken_flow(lambda d: d["flow"][2].pop("required")))
+
+    def test_video_in_flow_is_checked_like_any_video(self):
+        self.assertTrue(broken_flow(lambda d: d["flow"][3].update(id="short")))
+
+    def test_flow_link_must_be_https(self):
+        self.assertTrue(broken_flow(lambda d: d["flow"][2].update(url="http://example.com")))
+
+
 if __name__ == "__main__":
     unittest.main()

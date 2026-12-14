@@ -103,7 +103,41 @@ function section(id, title, ...content) {
   return el("section", { id }, el("h3", {}, title), ...content);
 }
 
+/** One item of a flow lesson: an explanation, a numbered step, a video, or a reading. */
+function flowItem(item) {
+  if (item.type === "step") {
+    const box = el("li", { class: "flowstep" }, el("p", { class: "do" }, inline(item.do)), el("p", { class: "expect" }, el("b", {}, "You should see"), inline(item.expect)));
+    if (item.code) box.append(el("pre", {}, el("code", {}, item.code)));
+    if (item.if_fails) box.append(el("p", { class: "fails" }, el("b", {}, "If not"), inline(item.if_fails)));
+    return box;
+  }
+  const need = item.required ? "needed" : "optional";
+  if (item.type === "explain") return el("li", { class: "flowexplain" }, conceptCard(item));
+  if (item.type === "video") return el("li", { class: "flowextra" }, el("p", { class: "when" }, el("span", { class: item.required ? "tag on" : "tag" }, `Extra \u00b7 ${need}`), " ", inline(item.when)), videoCard(item));
+  return el("li", { class: "flowextra" }, el("p", { class: "when" }, el("span", { class: item.required ? "tag on" : "tag" }, `Extra \u00b7 ${need}`)), linkList([item]));
+}
+
+function renderFlow(mod) {
+  let number = 0;
+  const items = mod.flow.map((item) => {
+    const node = flowItem(item);
+    if (item.type === "step") node.dataset.n = String(++number);
+    return node;
+  });
+  root.replaceChildren(
+    el("p", { class: "id" }, mod.id),
+    el("h2", {}, mod.title),
+    el("p", { class: "goal" }, mod.goal),
+    el("div", { class: "done" }, el("h3", {}, "Done when"), el("ul", {}, mod.done_when.map((d) => el("li", {}, inline(d))))),
+    section("flow", "The lesson, in order", el("ol", { class: "flow" }, items)),
+    section("files", "Files", el("div", { class: "stack" }, mod.files_to_fill.map(fileCard))),
+    section("notebook", "Ask the notebook", el("p", {}, "Put these questions to your own notebook of sources, and check its answers against the readings above."), el("ul", { class: "notebook" }, mod.ask_notebook.map((q) => el("li", {}, q)))),
+  );
+  document.title = `${mod.id} ${mod.title} \u00b7 STM32U5 Learning Guide`;
+}
+
 function renderModule(mod) {
+  if (mod.flow) return renderFlow(mod);
   const reads = mod.read.filter((r) => r.kind === "read");
   const installs = mod.read.filter((r) => r.kind === "install");
   const sections = [

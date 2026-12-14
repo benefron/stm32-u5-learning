@@ -37,6 +37,11 @@ disagree. ArtifactData collections: `tasks` (`{status}`, id = task id) and `deci
 - **This repo is public**, ledger and commit messages included. Only generic embedded work.
 - **The learner does the exercises.** A session builds the module, stubs and check, then stops.
 - **Teach every file before the task:** explain each file, command and new syntax before it is used.
+- **A lesson is one ordered flow** (Ben, 2026-12-14): numbered steps, with explanations and
+  videos/readings ("Extra", needed or optional, with when to open) placed at the step where they help.
+  A reading that holds instructions is never left to the learner: the module says what to follow, or
+  carries a local version of the steps. Each step says what you should see and what to do if not.
+  Details in CLAUDE.md; the module checker enforces the shape.
 - **Subagents:** read-only searches only.
 - **Go first** for push, merge, and deleting branches or files.
 - **Scope:** an idea outside the plan becomes one line in `ISSUES_TO_REVISIT.md`.

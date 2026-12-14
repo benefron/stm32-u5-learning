@@ -14,6 +14,8 @@ import sys
 from pathlib import Path
 
 TOP_LISTS = ("done_when", "videos", "read", "concepts", "steps", "files_to_fill", "ask_notebook")
+FLOW_LISTS = ("done_when", "flow", "files_to_fill", "ask_notebook")
+FLOW_TYPES = ("explain", "step", "video", "read")
 TOP_STRINGS = ("id", "title", "goal")
 VIDEO_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
 
@@ -50,30 +52,71 @@ def _check_video(video: dict, where: str, errors: list[str]) -> None:
             errors.append(f"{here}: 'watch' must be true or false")
 
 
+def _check_link(item: dict, here: str, errors: list[str]) -> None:
+    for key in ("title", "source", "note"):
+        _need(item, key, str, here, errors)
+    if not str(item.get("url", "")).startswith("https://"):
+        errors.append(f"{here}: 'url' must start with https://")
+
+
+def _check_explain(item: dict, here: str, errors: list[str]) -> None:
+    _need(item, "title", str, here, errors)
+    _need(item, "body", list, here, errors)
+
+
+def _check_flow(flow: list, where: str, errors: list[str]) -> None:
+    """Check a flow lesson: one ordered list of explain, step, video and read items."""
+    if not any(isinstance(i, dict) and i.get("type") == "step" for i in flow):
+        errors.append(f"{where}: the flow has no step")
+    for i, item in enumerate(flow):
+        here = f"{where} flow {i}"
+        kind = item.get("type") if isinstance(item, dict) else None
+        if kind not in FLOW_TYPES:
+            errors.append(f"{here}: 'type' must be one of {', '.join(FLOW_TYPES)}")
+        elif kind == "explain":
+            _check_explain(item, here, errors)
+        elif kind == "step":
+            _need(item, "do", str, here, errors)
+            _need(item, "expect", str, here, errors)
+            if "if_fails" in item:
+                _need(item, "if_fails", str, here, errors)
+        else:
+            if not isinstance(item.get("required"), bool):
+                errors.append(f"{here}: 'required' must be true or false")
+            if kind == "video":
+                _need(item, "when", str, here, errors)
+                _check_video(item, here, errors)
+            else:
+                _check_link(item, here, errors)
+
+
 def check_module(data: dict, expected_id: str) -> list[str]:
-    """Return a list of problems in one module's data (empty if it is fine)."""
+    """Return a list of problems in one module's data (empty if it is fine).
+
+    A module is either a flow lesson (a 'flow' list that mixes steps, explanations,
+    videos and readings in the order you use them) or the older layout with separate
+    videos, read, concepts and steps lists.
+    """
     errors: list[str] = []
     where = expected_id
     for key in TOP_STRINGS:
         _need(data, key, str, where, errors)
     if data.get("id") != expected_id:
         errors.append(f"{where}: 'id' is {data.get('id')!r}, expected {expected_id!r}")
-    for key in TOP_LISTS:
+    is_flow = "flow" in data
+    for key in FLOW_LISTS if is_flow else TOP_LISTS:
         _need(data, key, list, where, errors)
+    if is_flow:
+        _check_flow(data.get("flow") or [], where, errors)
     for i, video in enumerate(data.get("videos") or []):
         _check_video(video, f"{where} video {i}", errors)
     for i, item in enumerate(data.get("read") or []):
         here = f"{where} read {i}"
-        for key in ("title", "source", "note"):
-            _need(item, key, str, here, errors)
-        if not str(item.get("url", "")).startswith("https://"):
-            errors.append(f"{here}: 'url' must start with https://")
+        _check_link(item, here, errors)
         if item.get("kind") not in ("read", "install"):
             errors.append(f"{here}: 'kind' must be 'read' or 'install'")
     for i, item in enumerate(data.get("concepts") or []):
-        here = f"{where} concept {i}"
-        _need(item, "title", str, here, errors)
-        _need(item, "body", list, here, errors)
+        _check_explain(item, f"{where} concept {i}", errors)
     for i, item in enumerate(data.get("steps") or []):
         here = f"{where} step {i}"
         _need(item, "do", str, here, errors)
