@@ -4,17 +4,88 @@
   "goal": "Get every tool installed and checked, and prove it by building a do-nothing project and flashing it onto the board.",
   "done_when": [
     "VS Code sees the board.",
-    "An empty CubeMX project, generated as a CMake project, builds in the terminal and you pasted its memory table into the lesson README.",
+    "An empty CubeMX project, generated as a CMake project, builds and you pasted its memory table into the lesson README.",
     "That project is flashed onto the board and the debugger stops at the first line of main."
   ],
-  "videos": [
+  "flow": [
     {
+      "type": "explain",
+      "title": "How this lesson works",
+      "body": [
+        "Do the **numbered steps**, in order. They are complete: you do not need to follow any other guide for them. Each step says what you should see and, where it can fail, what to try.",
+        "The other boxes are not steps. **Explain** boxes are short and come right before the step that needs them. **Extra** boxes are a video or a reading, marked *needed* or *optional*, with when to open them.",
+        "ST has written how-to posts for creating a project. They use another board (NUCLEO-G071), so their names do not match yours. Steps 6 to 8 below replace them."
+      ]
+    },
+    {
+      "type": "explain",
+      "title": "The tools: who does what",
+      "body": [
+        "Turning a click in a window into a blinking LED takes several tools. Here is the one-line job of each.",
+        "**STM32CubeMX** (CubeMX) is a window where you click which pins and clocks you want. It writes the C files that set them up. It never compiles anything.",
+        "**VS Code** is the editor where you read and change code. ST's extension, **STM32CubeIDE for Visual Studio Code**, adds buttons for building, flashing and debugging, and it installs its own copies of the tools below.",
+        "Those copies are the **compiler** `arm-none-eabi-gcc` (it turns C into machine code for the Arm chip, not for your Mac), **CMake** (reads text files that say which source files make up the program and writes instructions for the next tool), **Ninja** (follows those instructions and runs the compiler quickly), a **programmer** (copies the finished program into the chip's flash memory) and a **GDB server** (lets a debugger talk to the chip). ST calls these *bundles*.",
+        "**The ST-LINK** is a second small chip on your board. It plugs into the Mac by USB and talks to the STM32U575 over a two-wire link called SWD. Flashing and debugging both go through it. You need no extra probe (UM2861, introduction).",
+        "**STM32CubeCLT**, ST's separate download of command-line tools, is **not needed** for this course. I looked at your Mac: it is not installed, the extension has already put its own compiler, CMake, Ninja, programmer and GDB server under `~/Library/Application Support/stm32cube/bundles`, and the project it made for you works with those. This comes from your machine, not from an ST document. If a later lesson needs CubeCLT, it will say so."
+      ]
+    },
+    {
+      "type": "read",
+      "required": false,
+      "title": "UM2861: STM32U5 Nucleo-144 board (MB1549), Rev 10, March 2025",
+      "url": "https://www.st.com/resource/en/user_manual/um2861-stm32u5-nucleo144-board-mb1549-stmicroelectronics.pdf",
+      "source": "ST user manual for your board",
+      "note": "Optional, before step 1. Section 6.1 (getting started, one page). Look at the default jumper table in section 6.2. Section 7.3.3 is about updating the debug probe, which is step 11."
+    },
+    {
+      "type": "step",
+      "do": "Plug the board into the Mac with a USB cable on the connector named CN1. Press the blue button B1 a few times.",
+      "expect": "LD5 (power) and LD4 (communication) light up and the green LED LD1 blinks. The blinking changes when you press B1. That is a demo program from the factory (UM2861 section 6.1). The cable, the board and the Mac agree.",
+      "if_fails": "Try another USB cable or another port on the Mac. Some cables carry power only."
+    },
+    {
+      "type": "explain",
+      "title": "What to leave alone on the board",
+      "body": [
+        "Do not move any jumper. UM2861 table 4 gives the defaults. For example JP5 (the IDD jumper, which you remove only in lesson L11 to measure current) is ON, and JP4 selects 3.3 V.",
+        "The chip's pins work at 3.3 V. Never connect 5 V to a pin: it can destroy the pin."
+      ]
+    },
+    {
+      "type": "step",
+      "do": "Install **Visual Studio Code** from code.visualstudio.com/download and open it.",
+      "expect": "An empty VS Code window.",
+      "if_fails": "If macOS says it cannot open an app downloaded from the internet, open System Settings, Privacy & Security, and choose Open Anyway."
+    },
+    {
+      "type": "step",
+      "do": "In VS Code open the Extensions panel (Shift+Cmd+X), search for `STM32CubeIDE for Visual Studio Code` (publisher STMicroelectronics) and install it. If it offers to install tools, say yes and let it finish.",
+      "expect": "The extension is in the list and an STM32Cube icon appears on the left. The tools may take a few minutes to download.",
+      "if_fails": "If the download stalls, check your network and restart VS Code; the extension tries again."
+    },
+    {
+      "type": "step",
+      "do": "Check that the tools arrived. In a Terminal window run the command in the box.",
+      "expect": "A list of folders that includes `gnu-tools-for-stm32`, `cmake`, `ninja`, `programmer` and `stlink-gdbserver`. Each holds a folder named after its version. Write the versions down for your README.",
+      "if_fails": "If the folder does not exist or lacks the compiler, the extension has not finished installing its tools. Wait, reopen VS Code and look again. Tell me what you see if it stays empty.",
+      "code": "ls \"$HOME/Library/Application Support/stm32cube/bundles\"\nls \"$HOME/Library/Application Support/stm32cube/bundles/gnu-tools-for-stm32\""
+    },
+    {
+      "type": "step",
+      "do": "Install **STM32CubeMX** from st.com/en/development-tools/stm32cubemx.html (version 6.11 or newer; the extension needs that) and open it once.",
+      "expect": "CubeMX opens with a start page. ST may ask you to sign in or give an email address to download.",
+      "if_fails": "If macOS refuses to open it, use Open Anyway as in step 2."
+    },
+    {
+      "type": "video",
+      "required": false,
+      "when": "Optional. Watch the first four chapters before step 6 for the order of an install and a first project. Watch the last-but-one chapter (15:42) before step 10.",
       "id": "bmXRWJN1LVM",
       "title": "STM32U5 workshop - 02 Homework and installation verification",
       "channel": "STMicroelectronics",
       "published": "2022-10-07",
       "length_s": 1152,
-      "why": "Shows the install and a first project from start to debugger. It is from 2022, so some menu names are older than the VS Code extension you will use. Watch it for the order of the steps, not for exact clicks. I chose the chapters from their titles and have not watched the video myself.",
+      "why": "It is from 2022, so some menu names are older than the VS Code extension you use, and it uses ST's older tools. Watch it for the order of the steps, not for exact clicks. I chose the chapters from their titles and have not watched the video myself.",
       "chapters": [
         { "t": 0, "label": "Introduction and tools", "watch": true },
         { "t": 42, "label": "Hardware and software setup", "watch": true },
@@ -27,157 +98,98 @@
         { "t": 942, "label": "Debugging the project", "watch": true },
         { "t": 1035, "label": "Terminal verification", "watch": false }
       ]
-    }
-  ],
-  "read": [
-    {
-      "title": "How to create a project with STM32 VS Code extension v2.0.0 or newer",
-      "url": "https://community.st.com/stm32-mcus-60/how-to-create-a-project-with-stm32-vs-code-extension-v2-0-0-or-newer-162256",
-      "source": "ST community, posted 20 Apr 2026, edited 4 Jun 2026",
-      "kind": "read",
-      "note": "The main page for this lesson. It uses another board (NUCLEO-G071RE), so pick your board where it says so. Sections 1.1 to 1.3 are the ones you need."
     },
     {
+      "type": "explain",
+      "title": "What CubeMX offers when you pick a board, and why we say No",
+      "body": [
+        "When you start a project from a board, CubeMX asks whether to initialize all peripherals with their default mode. Yes sets up the board's LEDs, button and serial port for you through ST's board library (the **BSP**, ready-made functions with names like `BSP_LED_Init`). I read a project CubeMX made for you earlier, and that is what it contains: its `main.c` calls `BSP_LED_Init` and switches all three LEDs on.",
+        "For an empty project we want nothing switched on, and from L01 on we set pins up ourselves. So answer **No**."
+      ]
+    },
+    {
+      "type": "step",
+      "do": "In CubeMX choose Access to Board Selector, type `NUCLEO-U575ZI-Q` in the field Commercial Part Number, select the board and press Start Project. When asked whether to initialize all peripherals with their default mode, answer **No**.",
+      "expect": "The Pinout view opens with a drawing of the chip. You change nothing: this project stays empty on purpose.",
+      "if_fails": "CubeMX may offer to download the STM32U5 firmware package. Allow it; it needs it to write the code. I have not run this step with No myself, so if `main.c` still has `BSP_` lines later, tell me."
+    },
+    {
+      "type": "explain",
+      "title": "What CubeMX writes when you choose CMake",
+      "body": [
+        "In CubeMX's Project Manager tab you pick the toolchain (the set of build tools). Choose **CMake**. Do not use spaces or accented letters in the project name or folder, because build tools trip on them.",
+        "You get these files. I checked the list against a project CubeMX made on your Mac. `L00_toolchain.ioc` holds CubeMX's saved settings: open it to change pins later. `Core/Src/main.c` and `Core/Inc/main.h` are your program. `Drivers/` is ST's HAL library (ready-made functions for the chip) and the chip's definitions: never edit it. `startup_stm32u575xx.s` is the first code that runs after a reset: it sets things up and then calls `main`.",
+        "`STM32U575xx_FLASH.ld` is the **linker script**, a file that tells the build tools which memory addresses hold the program and which hold variables. `STM32U575xx_RAM.ld` is a variant for running from RAM, which we do not use.",
+        "`CMakeLists.txt`, `CMakePresets.json` and the folder `cmake/` are the build recipe. `CMakeLists.txt` is written once and never overwritten, so you may add to it. A **preset** is a saved set of build options. CubeMX writes two, named `Debug` and `Release` (I saw both in your project). Debug keeps every line of your code visible to the debugger, so you use it."
+      ]
+    },
+    {
+      "type": "read",
+      "required": false,
       "title": "CMake integration in STM32CubeMX and usage in STM32CubeIDE for Visual Studio Code",
       "url": "https://community.st.com/stm32-mcus-60/cmake-integration-in-stm32cubemx-and-usage-in-stm32cubeide-for-visual-studio-code-158397",
       "source": "ST community",
-      "kind": "read",
-      "note": "Read sections 2.1 and 5 only: how a CMake project is generated and which files you get."
+      "note": "Optional, after step 7. Sections 2.1 and 5 only: how a CMake project is generated and which files you get. It repeats the box above."
     },
     {
-      "title": "stm32-workflow (TechnikWeber)",
-      "url": "https://github.com/TechnikWeber/stm32-workflow",
-      "source": "GitHub, a private person's guide",
-      "kind": "read",
-      "note": "Part 1 (install) and the glossary at the top. It shows Linux and Windows commands only, so on the Mac follow the installer's own instructions and use this for the ideas."
+      "type": "step",
+      "do": "In CubeMX open the Project Manager tab. Set Project Name to `L00_toolchain`, Project Location to the `lessons` folder of this repository, and Toolchain / IDE to `CMake`. Press Generate Code.",
+      "expect": "A folder `lessons/L00_toolchain` with the files from the box above.",
+      "if_fails": "The folder `lessons/L00_toolchain` already holds a `README.md`. If CubeMX refuses, move the README out, generate, and move it back (I could not test this)."
     },
     {
-      "title": "UM2861: STM32U5 Nucleo-144 board (MB1549), Rev 10, March 2025",
-      "url": "https://www.st.com/resource/en/user_manual/um2861-stm32u5-nucleo144-board-mb1549-stmicroelectronics.pdf",
-      "source": "ST user manual for your board",
-      "kind": "read",
-      "note": "Read section 6.1 (getting started, one page) and 7.3.3 (updating the debug probe). Look at the default jumper table in section 6.2."
-    },
-    {
-      "title": "STM32CubeCLT (the macOS installer for Apple Silicon was version 1.23.0 when I looked)",
-      "url": "https://www.st.com/en/development-tools/stm32cubeclt.html",
-      "source": "st.com download page",
-      "kind": "install",
-      "note": "Free. ST may ask you to sign in or give an email address to download."
-    },
-    {
-      "title": "STM32CubeMX",
-      "url": "https://www.st.com/en/development-tools/stm32cubemx.html",
-      "source": "st.com download page",
-      "kind": "install",
-      "note": "Take the latest. The VS Code extension needs version 6.11 or newer."
-    },
-    {
-      "title": "Visual Studio Code",
-      "url": "https://code.visualstudio.com/download",
-      "source": "Microsoft",
-      "kind": "install",
-      "note": "The editor. Then install the extension called STM32CubeIDE for Visual Studio Code, by STMicroelectronics, from its Extensions panel."
-    },
-    {
-      "title": "STSW-LINK007: firmware for the ST-LINK debug probe (version 3.18.12 when I looked)",
-      "url": "https://www.st.com/en/development-tools/stsw-link007.html",
-      "source": "st.com download page",
-      "kind": "install",
-      "note": "UM2861 section 7.3.3 recommends updating before you start. Do the update after the first successful flash, not before, so you know which step broke if something fails."
-    },
-    {
-      "title": "NUCLEO-U575ZI-Q product page",
-      "url": "https://www.st.com/en/evaluation-tools/nucleo-u575zi-q.html",
-      "source": "st.com",
-      "kind": "read",
-      "note": "Your board: an STM32U575ZIT6Q chip, an on-board debug probe, Arduino and ST Zio connectors."
-    }
-  ],
-  "concepts": [
-    {
-      "title": "The tool chain: who does what",
+      "type": "explain",
+      "title": "Why VS Code must be told it is an STM32Cube project",
       "body": [
-        "Turning a click in a window into a blinking LED takes six tools. You will meet all of them in this lesson, so here is the one-line job of each.",
-        "**STM32CubeMX** (CubeMX) is a window where you click which pins and clocks you want. It writes the C files that set them up. It never compiles anything.",
-        "**STM32CubeCLT** is ST's box of command-line tools. It holds `arm-none-eabi-gcc` (the compiler: it turns C into machine code for the Arm chip, not for your Mac), `STM32_Programmer_CLI` (copies the finished program into the chip's flash memory) and `ST-LINK_gdbserver` (lets a debugger talk to the chip).",
-        "**CMake** reads text files that say which source files make up the program and what compiler options to use, and writes the instructions for the next tool. **Ninja** follows those instructions and runs the compiler quickly.",
-        "**VS Code** is the editor where you read and change code. ST's extension adds buttons for building, flashing and debugging.",
-        "**The ST-LINK** is a second small chip on your board. It plugs into the Mac by USB and talks to the STM32U575 over a two-wire link called SWD. Flashing and debugging both go through it. You need no extra probe, because the board has one built in (UM2861, introduction)."
+        "The compiler lives in the extension's own folder, which is not on your Mac's search path (the PATH: the list of folders the Mac looks in when you type a command). CMake only finds the compiler if the extension has registered the project.",
+        "I read the log of an earlier attempt on your Mac. CMake ran once, did not find `arm-none-eabi-gcc`, and stopped. VS Code then said `Cannot find project build information yet`. When I added the compiler's folder to the search path and built a copy by hand, the whole project compiled. That the missing registration is the cause is my best reading, not proven."
       ]
     },
     {
-      "title": "Your board, and what to leave alone",
-      "body": [
-        "The NUCLEO-U575ZI-Q carries an STM32U575 chip (an Arm Cortex-M33 core). The USB Micro-B connector named CN1 powers the board and carries the debug link.",
-        "Plug it in with a USB cable. UM2861 section 6.1 says the green power LED (LD5) and the communication LED (LD4) light up, and the green user LED (LD1) blinks. That blinking is a demo program ST loaded at the factory. Press the blue user button (B1) and the blinking changes. If this works, the cable, the board and the Mac agree, and you can move on.",
-        "Do not move any jumper. UM2861 table 4 gives the defaults: for example JP5 (the IDD jumper, which you remove only in lesson L11 to measure current) is ON, and JP4 selects 3.3 V. The chip's pins work at 3.3 V. Never connect 5 V to a pin: it can destroy the pin."
-      ]
+      "type": "step",
+      "do": "In VS Code choose File, then Open Folder, and open `lessons/L00_toolchain` (the folder with `CMakeLists.txt` directly inside). A pop-up at the bottom right asks whether to configure the CMake project as an STM32Cube project: choose Yes. (If it does not appear, use Setup STM32Cube project(s) under STM32Cube Key Actions.) In the Project Setup tab that opens, type `NUCLEO-U575ZI-Q` under Board/Device and press Configure. When a pop-up asks for a launch configuration, choose Debug.",
+      "expect": "No error pop-up. VS Code has a Build button at the bottom left and a Debug launch configuration.",
+      "if_fails": "If the launch dropdown does not appear, open the CMake tab, find Configure Preset and choose Debug. If the output says `arm-none-eabi-gcc` was not found, or `Cannot find project build information yet` stays: close the window, open the folder again with File, Open Folder (not from a terminal), then run `CMake: Delete Cache and Reconfigure` from the command palette (Shift+Cmd+P) and pick Debug. Still stuck: use the terminal commands in the box below and tell me what the CMake output panel says.",
+      "code": "B=\"$HOME/Library/Application Support/stm32cube/bundles\"\nexport PATH=\"$B/gnu-tools-for-stm32/15.3.1+st.1/bin:$B/cmake/4.4.3+st.1/CMake.app/Contents/bin:$B/ninja/1.13.2+st.1/bin:$PATH\"\ncd lessons/L00_toolchain\ncmake --preset Debug && cmake --build --preset Debug"
     },
     {
-      "title": "Checking a tool from the terminal",
-      "body": [
-        "The Terminal app is a window where you type commands. When you type a command name, the Mac looks for a program of that name in a list of folders called the PATH. A command that is 'not found' means the program is not installed, or its folder is not on the PATH.",
-        "Most tools print their version when you add `--version`. That is the cheapest proof that a tool is installed and found. Open a new Terminal window after an install, because a window that was already open keeps the PATH it started with.",
-        "`which arm-none-eabi-gcc` prints the full path of the program the Mac would run. Write that path down: it tells you where CubeCLT put its files."
-      ],
-      "code": "arm-none-eabi-gcc --version\nSTM32_Programmer_CLI --version\nST-LINK_gdbserver --version\ncmake --version\nninja --version\nwhich arm-none-eabi-gcc"
-    },
-    {
-      "title": "What CubeMX writes when you choose CMake",
-      "body": [
-        "In CubeMX's Project Manager tab you pick the toolchain. Choose **CMake**. If it says CubeIDE or EWARM you get a different project format that this course does not use. The project name and the folder path must not contain spaces or accented letters, because build tools trip on them.",
-        "You get these files (the list is from the stm32-workflow guide you can read above):",
-        "`L00_toolchain.ioc` is the whole hardware configuration saved as one file. Open it in CubeMX to change pins or clocks.",
-        "`CMakeLists.txt` is the top build file. CubeMX writes it once and never overwrites it, so you may add to it.",
-        "`CMakePresets.json` holds named build settings called presets, such as Debug and Release.",
-        "`cmake/gcc-arm-none-eabi.cmake` tells CMake to use the Arm compiler. `cmake/stm32cubemx/CMakeLists.txt` lists the generated source files, and CubeMX overwrites it every time you generate.",
-        "`Core/` holds the code you will edit, `Drivers/` holds ST's ready-made HAL library (the C functions that drive the chip's peripherals), and the folder also holds a startup file and a linker script (a file that says where in memory each part of the program goes). You will not edit those two."
-      ]
-    },
-    {
+      "type": "explain",
       "title": "Build, then flash: two different jobs",
       "body": [
         "**Building** turns the C files into one program file on your Mac. Nothing happens on the board. **Flashing** copies that file into the chip's flash memory (the memory that keeps the program when the power is off), through the ST-LINK. A debugger session flashes first and then stops the chip at the start of `main` so that you can look around.",
-        "A preset such as Debug is a named set of build options. The stm32-workflow guide says the Debug preset builds with `-O0 -g3`: no optimisation and full debug information, so every line of C matches one place in the machine code and stepping behaves. The Release preset builds with `-Os`, which makes the program small but harder to step through. You will use Debug for now.",
-        "At the end of a successful build the compiler prints a memory table: how many bytes of FLASH and RAM the program uses. Keep these numbers in your README. A later build on another machine that gives the same numbers is the quickest proof that it is set up the same way.",
-        "Check before you rely on it: this course assumes that CubeMX names its presets `Debug` and `Release`, and that its toolchain file finds `arm-none-eabi-gcc` on the PATH. If `cmake --preset Debug` says the preset does not exist, `cmake --list-presets` shows the real names. Tell the session so the course can be corrected."
-      ],
-      "code": "cd lessons/L00_toolchain\ncmake --list-presets\ncmake --preset Debug\ncmake --build --preset Debug"
-    }
-  ],
-  "steps": [
-    {
-      "do": "Plug the board into the Mac with a USB cable on the connector CN1. Press B1 a few times.",
-      "expect": "LD5 and LD4 light up and LD1 blinks, and the blinking changes when you press B1 (UM2861 section 6.1)."
+        "The stm32-workflow guide says the Debug preset builds with `-O0 -g3`: no optimisation and full debug information, so every line of C matches one place in the machine code and stepping behaves. The Release preset builds with `-Os`, which makes the program small but harder to step through. You use Debug for now.",
+        "At the end of a successful build the compiler prints a memory table: how many bytes of FLASH and RAM the program uses. Keep it for your README."
+      ]
     },
     {
-      "do": "Install VS Code, STM32CubeCLT (macOS installer) and STM32CubeMX from the links above. Note the folder the CubeCLT installer says it used.",
-      "expect": "Three programs installed. If a download asks for an ST account, that is normal."
+      "type": "step",
+      "do": "Build the project: press the Build button at the bottom left, or run the last line of the code box in step 8 in a terminal. Copy the memory table into `lessons/L00_toolchain/README.md`.",
+      "expect": "The build ends with a table of FLASH and RAM use and no error.",
+      "if_fails": "If the build fails with a message about a missing file or an unknown preset, copy the first error line and tell me. `cmake --list-presets`, run in the project folder, shows the real preset names."
     },
     {
-      "do": "Open VS Code, open the Extensions panel (Shift+Cmd+X), search for STM32CubeIDE for Visual Studio Code and install it.",
-      "expect": "The extension shows in the list. If it asks where CubeCLT is, give it the folder you noted."
+      "type": "step",
+      "do": "With the board connected, open Run and Debug on the left toolbar, choose the debugger `STM32Cube: STLink GDB Server` and start it.",
+      "expect": "VS Code lists the board, flashes the program and stops on the first line of `main`. The LED does not blink, because the project does nothing yet. That is the right result. The toolbar at the top has Continue, Step over, Step into and Stop.",
+      "if_fails": "If VS Code does not list the board, check the cable and that CN1 is the connector in use. If it reports it cannot connect, unplug the board, wait a few seconds and plug it in again."
     },
     {
-      "do": "Open a new Terminal window and run the six check commands from the concept above.",
-      "expect": "Each prints a version. If cmake or ninja is missing, install them with Homebrew: `brew install cmake ninja`. Paste the versions into your README."
+      "type": "read",
+      "required": false,
+      "title": "STSW-LINK007: firmware for the ST-LINK debug probe (version 3.18.12 when I looked)",
+      "url": "https://www.st.com/en/development-tools/stsw-link007.html",
+      "source": "st.com download page",
+      "note": "Optional, for step 11. UM2861 section 7.3.3 recommends updating the probe's firmware. Do it after the first successful debug session, not before, so you know which step broke if something fails. The extension's tool folder also holds a bundle called `stlink-upgrader`, but I have not used it."
     },
     {
-      "do": "In CubeMX choose to start a project from a board (Access to Board Selector), find NUCLEO-U575ZI-Q and select it. In Project Manager set the toolchain to CMake, the project name to L00_toolchain, and the location to the lessons folder of this repository. Click Generate Code.",
-      "expect": "A project appears with the files listed above. I could not test whether CubeMX accepts the lesson folder, which already holds a README.md. If it refuses, move the README out, generate, and move it back."
+      "type": "step",
+      "do": "Optional today: read UM2861 section 7.3.3, update the ST-LINK firmware with STSW-LINK007 following its instructions, then repeat the debug session of step 10 once.",
+      "expect": "The debug session still works. Write the firmware version before and after into your README. I have not run the update tool myself, so tell me if its screens differ from the manual."
     },
     {
-      "do": "Build it in the terminal with the commands from the last concept. Paste the memory table into your README.",
-      "expect": "The build ends with a FLASH line and a RAM line and no error."
-    },
-    {
-      "do": "Open the project folder in VS Code (ST's post, section 1.3, shows how). Start a debug session with the board connected.",
-      "expect": "VS Code lists the board, flashes the program, and stops on the first line of main. The LED does not blink, because the project does nothing yet. That is the right result."
-    },
-    {
-      "do": "Now update the ST-LINK firmware with STSW-LINK007, then repeat the debug session once.",
-      "expect": "Still works. Write the firmware version before and after into the README."
+      "type": "step",
+      "do": "Fill in `lessons/L00_toolchain/README.md`: Wiring (cable on CN1, jumpers as shipped), What I measured (the versions of VS Code, the extension, CubeMX, the tool folders from step 4 and the ST-LINK firmware, plus the memory table), and What I learned (three sentences). Then commit the lesson folder.",
+      "expect": "The three sections hold your own text, not the placeholder. The commit succeeds; `build/` is ignored on purpose. Use a commit message like `docs(L00): toolchain installed and checked` and, because the generated files decide nothing, the line `Ledger: none — generated code, nothing decided`."
     }
   ],
   "files_to_fill": [
@@ -190,8 +202,8 @@
     {
       "path": "lessons/L00_toolchain/README.md",
       "kind": "edit",
-      "what": "Fill in Wiring (cable on CN1, jumpers as shipped), What I measured (the versions of CubeCLT, CubeMX, VS Code, the extension and the ST-LINK firmware, plus the build's memory table), and What I learned (three sentences).",
-      "check": "Run tools/build_lessons.sh from the top of the repository. It builds your project, the same way the CI check does."
+      "what": "Fill in Wiring (cable on CN1, jumpers as shipped), What I measured (the versions of VS Code, the extension, CubeMX, the tool folders and the ST-LINK firmware, plus the build's memory table), and What I learned (three sentences).",
+      "check": "The build in step 9 ended with a memory table, and that table is in the README."
     }
   ],
   "ask_notebook": [
