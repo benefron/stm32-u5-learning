@@ -76,4 +76,5 @@ Do not hand-edit between the markers.
 | 2026-12-07 | D-c0559b0 | keep no top-level CMake files until lesson L09; CI builds each lesson with CubeMX's own files (plan page D2) | `c7d7052` |
 | 2026-12-07 | D-0d72fc7 | the guide is a static page that reads one JSON file per lesson, with no embedded player and no outside images | `1e68c11` |
 | 2026-12-07 | D-580e31c | the L00 module is approved as written; G2 is done | `69008e9` |
+| 2026-12-14 | D-5e489a7 | a lesson is one ordered flow; a reading that holds instructions is replaced by the module's own steps or told exactly what to follow | `647e624` |
 <!-- DECISIONS_LOG_END -->

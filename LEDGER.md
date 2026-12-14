@@ -129,6 +129,26 @@ restore a trailer-born one. Mark it `SUPERSEDED` instead.
 <!-- newest first; ledger-sync.sh inserts directly below this marker -->
 <!-- ENTRIES_START -->
 
+## D-5e489a7 · CLOSED · decision · - · 2026-12-14
+a lesson is one ordered flow; a reading that holds instructions is replaced by the module's own steps or told exactly what to follow
+→ commit 647e624
+
+## F-b955dc0 · STANDING · finding · - · 2026-12-14
+answering Yes to default mode in the board selector makes main.c call BSP_LED_Init and switch all three LEDs on, and leaves no LD1_Pin in main.h
+→ commit 647e624
+
+## F-cc5db2e · STANDING · finding · - · 2026-12-14
+VS Code's first CMake run failed because arm-none-eabi-gcc was not on the search path, though the project built by hand with ST's bundle folder on the path
+→ commit 647e624
+
+## F-6eb3f0c · OPEN · finding · - · 2026-12-14
+whether registering the folder as an STM32Cube project (Project Setup, Configure) is what fixes the compiler-not-found failure, and whether answering No gives a clean pinout
+→ commit 647e624
+
+## A-3a5f6e4 · OPEN · action · - · 2026-12-14
+convert the L00 module to the flow layout
+→ commit 647e624
+
 ## D-580e31c · CLOSED · decision · plan · 2026-12-07
 the L00 module is approved as written; G2 is done
 → commit 69008e9
