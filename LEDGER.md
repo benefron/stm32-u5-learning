@@ -129,13 +129,19 @@ restore a trailer-born one. Mark it `SUPERSEDED` instead.
 <!-- newest first; ledger-sync.sh inserts directly below this marker -->
 <!-- ENTRIES_START -->
 
+## F-ebde080 · STANDING · finding · guide/modules · 2026-12-15
+the extension configured the L00 project without showing a Project Setup tab, so that tab is optional
+→ commit e4dce4f
+
 ## F-6622d9e · STANDING · finding · guide/modules · 2026-12-15
 CubeMX 6.19 asks about TrustZone after the board is chosen and then shows a Board Project Options window with the BSP items (LD1, LD2, LD3, button, virtual COM port) and a Generate demonstration code box, all items unticked by default
 → commit c693159
 
-## F-5aaddae · OPEN · finding · guide/modules · 2026-12-15
+## F-5aaddae · CLOSED · finding · guide/modules · 2026-12-15
 whether an empty project (demonstration code off, nothing ticked) leaves main.c free of BSP calls
 → commit c693159
+✓ closed by e4dce4f docs(guide): the Project Setup tab is optional in L00 and L01
+↔ e4dce4f docs(guide): the Project Setup tab is optional in L00 and L01
 
 ## D-a520e6b · CLOSED · decision · - · 2026-12-14
 the install uses VS Code, ST's extension (with its own compiler, CMake, Ninja, programmer and GDB server) and CubeMX; STM32CubeCLT is not installed
