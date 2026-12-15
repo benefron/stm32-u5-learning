@@ -87,31 +87,71 @@
       "length_s": 1152,
       "why": "It is from 2022, so some menu names are older than the VS Code extension you use, and it uses ST's older tools. Watch it for the order of the steps, not for exact clicks. I chose the chapters from their titles and have not watched the video myself.",
       "chapters": [
-        { "t": 0, "label": "Introduction and tools", "watch": true },
-        { "t": 42, "label": "Hardware and software setup", "watch": true },
-        { "t": 137, "label": "Project initialization", "watch": true },
-        { "t": 233, "label": "Installing packages", "watch": true },
-        { "t": 311, "label": "Project configuration", "watch": false },
-        { "t": 531, "label": "Uart and cache setup", "watch": false },
-        { "t": 752, "label": "Code generation", "watch": false },
-        { "t": 833, "label": "Application coding", "watch": false },
-        { "t": 942, "label": "Debugging the project", "watch": true },
-        { "t": 1035, "label": "Terminal verification", "watch": false }
+        {
+          "t": 0,
+          "label": "Introduction and tools",
+          "watch": true
+        },
+        {
+          "t": 42,
+          "label": "Hardware and software setup",
+          "watch": true
+        },
+        {
+          "t": 137,
+          "label": "Project initialization",
+          "watch": true
+        },
+        {
+          "t": 233,
+          "label": "Installing packages",
+          "watch": true
+        },
+        {
+          "t": 311,
+          "label": "Project configuration",
+          "watch": false
+        },
+        {
+          "t": 531,
+          "label": "Uart and cache setup",
+          "watch": false
+        },
+        {
+          "t": 752,
+          "label": "Code generation",
+          "watch": false
+        },
+        {
+          "t": 833,
+          "label": "Application coding",
+          "watch": false
+        },
+        {
+          "t": 942,
+          "label": "Debugging the project",
+          "watch": true
+        },
+        {
+          "t": 1035,
+          "label": "Terminal verification",
+          "watch": false
+        }
       ]
     },
     {
       "type": "explain",
-      "title": "What CubeMX offers when you pick a board, and why we say No",
+      "title": "What CubeMX offers when you pick a board, and what we leave out",
       "body": [
-        "When you start a project from a board, CubeMX asks whether to initialize all peripherals with their default mode. Yes sets up the board's LEDs, button and serial port for you through ST's board library (the **BSP**, ready-made functions with names like `BSP_LED_Init`). I read a project CubeMX made for you earlier, and that is what it contains: its `main.c` calls `BSP_LED_Init` and switches all three LEDs on.",
-        "For an empty project we want nothing switched on, and from L01 on we set pins up ourselves. So answer **No**."
+        "When you start a project from a board, CubeMX 6.19 first asks a question about TrustZone (an Arm security feature that splits a chip into a secure part and a normal part). Choose the option **without** it: our programs are plain code in the normal part. (I have not seen that question myself; this is from your description.) Then a window called **Board Project Options** lists parts of ST's board library (the **BSP**: ready-made functions with names like `BSP_LED_Init`) that you may add: USER LED GREEN (LD1), USER LED BLUE (LD2), USER LED RED (LD3), USER BUTTON and Virtual Com Port. It also has a box **Generate demonstration code**. I read a project CubeMX made for you earlier: its `main.c` called `BSP_LED_Init` and switched all three LEDs on, and demonstration code toggled them when you pressed the button.",
+        "We do not want any of that. For this empty project nothing should switch on, and from L01 on we set pins up ourselves. So **untick Generate demonstration code**, leave every item in the list unticked, and press OK."
       ]
     },
     {
       "type": "step",
-      "do": "In CubeMX choose Access to Board Selector, type `NUCLEO-U575ZI-Q` in the field Commercial Part Number, select the board and press Start Project. When asked whether to initialize all peripherals with their default mode, answer **No**.",
+      "do": "In CubeMX choose Access to Board Selector, type `NUCLEO-U575ZI-Q` in the field Commercial Part Number, select the board and press Start Project. Answer the TrustZone question with the option **without** TrustZone. In the window Board Project Options, untick Generate demonstration code, leave every item unticked and press OK.",
       "expect": "The Pinout view opens with a drawing of the chip. You change nothing: this project stays empty on purpose.",
-      "if_fails": "CubeMX may offer to download the STM32U5 firmware package. Allow it; it needs it to write the code. I have not run this step with No myself, so if `main.c` still has `BSP_` lines later, tell me."
+      "if_fails": "CubeMX may offer to download the STM32U5 firmware package. Allow it; it needs it to write the code. I have not run this with the demonstration code off. If `main.c` later has `BSP_` lines or lines that toggle LEDs, tell me."
     },
     {
       "type": "explain",

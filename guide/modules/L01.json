@@ -25,11 +25,11 @@
     },
     {
       "type": "explain",
-      "title": "What CubeMX offers when you pick a board, and why we say No",
+      "title": "What CubeMX offers when you pick a board, and what we leave out",
       "body": [
         "CubeMX is the window where you click which pins and clocks you want. It then writes the C files that set them up.",
-        "When you start a project from a board, CubeMX asks whether to initialize all peripherals with their default mode. Yes sets up the board's LEDs, button and serial port for you, through ST's board library (the **BSP**, a set of ready-made functions with names like `BSP_LED_Init`). I read your first attempt, `LED_start`, and that is what it contains: its `main.c` calls `BSP_LED_Init` and switches all three LEDs on.",
-        "That hides what this lesson is about: a pin, a port and a level. So we answer **No** and set up the one pin ourselves.",
+        "When you start a project from a board, CubeMX 6.19 first asks a question about TrustZone (an Arm security feature that splits a chip into a secure part and a normal part). Choose the option **without** it: our programs are plain code in the normal part. (I have not seen that question myself; this is from your description.) Then a window called **Board Project Options** lists parts of ST's board library (the **BSP**: ready-made functions with names like `BSP_LED_Init`) that you may add: USER LED GREEN (LD1), USER LED BLUE (LD2), USER LED RED (LD3), USER BUTTON and Virtual Com Port. It also has a box **Generate demonstration code**. I read a project CubeMX made for you earlier: its `main.c` called `BSP_LED_Init` and switched all three LEDs on, and demonstration code toggled them when you pressed the button.",
+        "That hides what this lesson is about: a pin, a port and a level. So we leave all of it out and set up the one pin ourselves: **untick Generate demonstration code**, leave every item unticked and press OK.",
         "Your `LED_start` folder is not needed any more. It is outside `lessons/` and not committed, so delete it yourself when step 6 works."
       ]
     },
@@ -53,9 +53,9 @@
     },
     {
       "type": "step",
-      "do": "Open CubeMX (from VS Code: STM32Cube Key Actions, then Launch STM32CubeMX, or open it like any app). Choose Access to Board Selector, type `NUCLEO-U575ZI-Q` in the field Commercial Part Number, select the board and press Start Project. When CubeMX asks whether to initialize all peripherals with their default mode, answer **No**.",
-      "expect": "The Pinout view opens with a drawing of the chip. PC7 should still be unset.",
-      "if_fails": "CubeMX may offer to download the STM32U5 firmware package. Allow it; it needs it to write the code. If PC7 is already set to something and named, you answered Yes: close the project without saving and start again. I have not run this step with No myself, so if `main.c` still has `BSP_` lines later, tell me."
+      "do": "Open CubeMX (from VS Code: STM32Cube Key Actions, then Launch STM32CubeMX, or open it like any app). Choose Access to Board Selector, type `NUCLEO-U575ZI-Q` in the field Commercial Part Number, select the board and press Start Project. Answer the TrustZone question with the option **without** TrustZone. In the window Board Project Options, untick Generate demonstration code, leave every item unticked and press OK.",
+      "expect": "The Pinout view opens with a drawing of the chip. Click PC7: it should still be unset.",
+      "if_fails": "CubeMX may offer to download the STM32U5 firmware package. Allow it; it needs it to write the code. If PC7 is already set and named, you ticked an LED item: close the project without saving and start again. I have not run this with the demonstration code off, so if `main.c` later has `BSP_` lines, tell me."
     },
     {
       "type": "step",
@@ -121,7 +121,7 @@
       "type": "step",
       "do": "In `main.c` find `USER CODE BEGIN 1` and `USER CODE BEGIN 3`. Do not type anything yet.",
       "expect": "You found both. In the lines above `while (1)` there is no `BSP_` call.",
-      "if_fails": "If `BSP_LED_Init` is there, the project was generated with the default mode answered Yes. Go back to step 2."
+      "if_fails": "If `BSP_LED_Init` is there, the project was generated with BSP items ticked or the demonstration code on. Go back to step 2."
     },
     {
       "type": "explain",
@@ -187,7 +187,11 @@
       "length_s": 1152,
       "why": "You met this video in L00. Only the debugging chapter matters here, as a second look at stepping through a program.",
       "chapters": [
-        { "t": 942, "label": "Debugging the project", "watch": true }
+        {
+          "t": 942,
+          "label": "Debugging the project",
+          "watch": true
+        }
       ]
     },
     {
