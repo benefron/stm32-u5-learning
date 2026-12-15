@@ -105,7 +105,8 @@
     {
       "type": "step",
       "do": "Build the untouched project with the Build button (or the last line of the code box in step 5). Then, in a terminal in the repository, run `git status`, `git add lessons/L01_blink` and `git commit`. Use the message `chore(L01): generated blink project, untouched` and the ledger line from the box above.",
-      "expect": "The build ends with a table of FLASH and RAM use and no error. The commit succeeds."
+      "expect": "The build ends with a table of FLASH and RAM use and no error. The commit succeeds.",
+      "if_fails": "If the output says `ninja: no work to do` and shows no table, the project was already built. Run `CMake: Clean Rebuild` from the command palette (Shift+Cmd+P) to see the table."
     },
     {
       "type": "explain",

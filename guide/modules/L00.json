@@ -204,8 +204,8 @@
     {
       "type": "step",
       "do": "Build the project: press the Build button at the bottom left, or run the last line of the code box in step 8 in a terminal. Copy the memory table into `lessons/L00_toolchain/README.md`.",
-      "expect": "The build ends with a table of FLASH and RAM use and no error.",
-      "if_fails": "If the build fails with a message about a missing file or an unknown preset, copy the first error line and tell me. `cmake --list-presets`, run in the project folder, shows the real preset names."
+      "expect": "The build ends with a table of FLASH and RAM use and no error. The output may also say it is building with preset Debug but with overrides from your VS Code settings: that is normal, because the extension sets which CMake to use.",
+      "if_fails": "If the output says `ninja: no work to do` and shows no table, the project was already built (VS Code builds it when it configures) and nothing needs doing. The table only prints when the program is linked, so open the command palette (Shift+Cmd+P), run `CMake: Clean Rebuild` and the table appears. If the build fails with a message about a missing file or an unknown preset, copy the first error line and tell me. `cmake --list-presets`, run in the project folder, shows the real preset names."
     },
     {
       "type": "step",
