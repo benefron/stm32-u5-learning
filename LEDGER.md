@@ -129,6 +129,10 @@ restore a trailer-born one. Mark it `SUPERSEDED` instead.
 <!-- newest first; ledger-sync.sh inserts directly below this marker -->
 <!-- ENTRIES_START -->
 
+## F-8561ef4 · STANDING · finding · guide/modules · 2026-12-15
+the first build button press after configuring prints "ninja: no work to do" and no memory table, because the configure step already built the project
+→ commit 58d5f7c
+
 ## F-ebde080 · STANDING · finding · guide/modules · 2026-12-15
 the extension configured the L00 project without showing a Project Setup tab, so that tab is optional
 → commit e4dce4f
