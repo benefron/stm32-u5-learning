@@ -151,7 +151,7 @@
       "type": "step",
       "do": "In CubeMX choose Access to Board Selector, type `NUCLEO-U575ZI-Q` in the field Commercial Part Number, select the board and press Start Project. Answer the TrustZone question with the option **without** TrustZone. In the window Board Project Options, untick Generate demonstration code, leave every item unticked and press OK.",
       "expect": "The Pinout view opens with a drawing of the chip. You change nothing: this project stays empty on purpose.",
-      "if_fails": "CubeMX may offer to download the STM32U5 firmware package. Allow it; it needs it to write the code. I have not run this with the demonstration code off. If `main.c` later has `BSP_` lines or lines that toggle LEDs, tell me."
+      "if_fails": "CubeMX may offer to download the STM32U5 firmware package. Allow it; it needs it to write the code. Check `Core/Src/main.c`: it should hold no `BSP_` lines (it did not on your Mac with the demonstration code off). If it does, tell me."
     },
     {
       "type": "explain",
@@ -187,8 +187,8 @@
     },
     {
       "type": "step",
-      "do": "In VS Code choose File, then Open Folder, and open `lessons/L00_toolchain` (the folder with `CMakeLists.txt` directly inside). A pop-up at the bottom right asks whether to configure the CMake project as an STM32Cube project: choose Yes. (If it does not appear, use Setup STM32Cube project(s) under STM32Cube Key Actions.) In the Project Setup tab that opens, type `NUCLEO-U575ZI-Q` under Board/Device and press Configure. When a pop-up asks for a launch configuration, choose Debug.",
-      "expect": "No error pop-up. VS Code has a Build button at the bottom left and a Debug launch configuration.",
+      "do": "In VS Code choose File, then Open Folder, and open `lessons/L00_toolchain` (the folder with `CMakeLists.txt` directly inside). If a pop-up at the bottom right asks whether to configure the CMake project as an STM32Cube project, choose Yes. (If none appears, use Setup STM32Cube project(s) under STM32Cube Key Actions.) When VS Code offers a dropdown for a launch configuration or a CMake preset, choose **Debug**. If a Project Setup tab opens, type `NUCLEO-U575ZI-Q` under Board/Device and press Configure. If no such tab opens, that is fine: on your Mac it did not, and everything worked.",
+      "expect": "No error pop-up. VS Code has a Build button and a Debug button at the bottom of the window. In a terminal, `ls build/Debug` inside the project folder lists a file `build.ninja`: that proves CMake configured the project.",
       "if_fails": "If the launch dropdown does not appear, open the CMake tab, find Configure Preset and choose Debug. If the output says `arm-none-eabi-gcc` was not found, or `Cannot find project build information yet` stays: close the window, open the folder again with File, Open Folder (not from a terminal), then run `CMake: Delete Cache and Reconfigure` from the command palette (Shift+Cmd+P) and pick Debug. Still stuck: use the terminal commands in the box below and tell me what the CMake output panel says.",
       "code": "B=\"$HOME/Library/Application Support/stm32cube/bundles\"\nexport PATH=\"$B/gnu-tools-for-stm32/15.3.1+st.1/bin:$B/cmake/4.4.3+st.1/CMake.app/Contents/bin:$B/ninja/1.13.2+st.1/bin:$PATH\"\ncd lessons/L00_toolchain\ncmake --preset Debug && cmake --build --preset Debug"
     },
