@@ -129,6 +129,10 @@ restore a trailer-born one. Mark it `SUPERSEDED` instead.
 <!-- newest first; ledger-sync.sh inserts directly below this marker -->
 <!-- ENTRIES_START -->
 
+## F-a06cbbe · OPEN · finding · guide/modules · 2026-12-15
+why the Mac did not list the ST-LINK probe while the learner tried to debug (cable, port or connector not yet established)
+→ commit 7da8252
+
 ## F-8561ef4 · STANDING · finding · guide/modules · 2026-12-15
 the first build button press after configuring prints "ninja: no work to do" and no memory table, because the configure step already built the project
 → commit 58d5f7c
