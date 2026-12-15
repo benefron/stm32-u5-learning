@@ -211,7 +211,8 @@
       "type": "step",
       "do": "With the board connected, open Run and Debug on the left toolbar, choose the debugger `STM32Cube: STLink GDB Server` and start it.",
       "expect": "VS Code lists the board, flashes the program and stops on the first line of `main`. The LED does not blink, because the project does nothing yet. That is the right result. The toolbar at the top has Continue, Step over, Step into and Stop.",
-      "if_fails": "If VS Code does not list the board, check the cable and that CN1 is the connector in use. If it reports it cannot connect, unplug the board, wait a few seconds and plug it in again."
+      "if_fails": "Check whether the Mac sees the board at all: run the command in the box. If it prints nothing, the Mac does not see the debug probe, and the cause is the cable, the port or the connector. Use a data cable (some cables carry power only), plug it straight into the Mac without a hub, and use the connector named CN1. Then run the command again. If it prints an entry for the probe and VS Code still cannot connect, unplug the board, wait a few seconds, plug it in again, and tell me the exact message.",
+      "code": "system_profiler SPUSBDataType | grep -i -B2 -A8 \"stlink\\|st-link\\|nucleo\""
     },
     {
       "type": "read",
