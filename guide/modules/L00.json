@@ -47,7 +47,7 @@
       "type": "explain",
       "title": "What to leave alone on the board",
       "body": [
-        "Do not move any jumper. UM2861 table 4 gives the defaults. For example JP5 (the IDD jumper, which you remove only in lesson L11 to measure current) is ON, and JP4 selects 3.3 V.",
+        "Do not move any jumper. UM2861 table 4 gives the defaults. For example JP5 (the IDD jumper, which you remove only in lesson L13 to measure current) is ON, and JP4 selects 3.3 V.",
         "The chip's pins work at 3.3 V. Never connect 5 V to a pin: it can destroy the pin."
       ]
     },

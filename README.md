@@ -1,7 +1,7 @@
 # stm32-u5-learning
 
 Embedded C and C++ on the ST NUCLEO-U575ZI-Q (STM32U575, Arm Cortex-M33), learned one lesson at a
-time, from a blinking LED to low-power modes. Each lesson ends with something that runs on the board
+time, from a blinking LED to block signal processing and low-power modes. C up to L03, C++ from L04. Each lesson ends with something that runs on the board
 and is measured.
 
 ## Lessons
@@ -12,14 +12,16 @@ and is measured.
 | [L01](lessons/L01_blink/) | Blink and debug | The LED blinks and you can step through `main` with breakpoints. | not started |
 | [L02](lessons/L02_button_exti/) | Button and external interrupt | The button toggles the LED through a flag set in the interrupt. | not started |
 | [L03](lessons/L03_clocks/) | Clock tree and timing | A toggle period measured without `HAL_Delay`. | not started |
-| [L04](lessons/L04_uart/) | UART over the debug probe's serial port | Numbers appear in a Mac terminal and in a Python reader. | not started |
+| [L04](lessons/L04_uart/) | UART over the debug probe's serial port, and the move to C++ | Numbers appear in a Mac terminal and in a Python reader; the project builds with `app.cpp`. | not started |
 | [L05](lessons/L05_timers/) | Timers: tick, PWM, input capture | A PWM signal on a pin with its period measured. | not started |
 | [L06](lessons/L06_adc/) | ADC single read | A printed voltage that matches a multimeter. | not started |
-| [L07](lessons/L07_dma/) | DMA | A buffer filled by DMA, with half and full callbacks counted. | not started |
-| [L08](lessons/L08_timer_adc/) | Timer-triggered ADC | A sample rate that is measured, not assumed. | not started |
-| [L09](lessons/L09_cmake/) | Write the CMake yourself | The same project builds from VS Code, and a Mac test builds from the same core files. | not started |
-| [L10](lessons/L10_ring_buffer/) | Ring buffer and UART DMA out | Tests pass on the Mac and no samples are lost on the board. | not started |
-| [L11](lessons/L11_low_power/) | Low-power basics | A current figure measured in Sleep and Stop 2. | not started |
+| [L07](lessons/L07_dma/) | DMA | One half of the buffer is processed while DMA fills the other, with the time per block measured. | not started |
+| [L08](lessons/L08_timer_adc/) | Timer-triggered ADC | A sample rate that is measured, not assumed, and the margin to the block period. | not started |
+| [L09](lessons/L09_dsp_blocks/) | DSP on blocks | A table comparing a float and a 16-bit FFT: error, cycles, memory. | not started |
+| [L10](lessons/L10_cmake/) | Write the CMake yourself | The same project builds from VS Code, and a Mac test builds from the same core files. | not started |
+| [L11](lessons/L11_ring_buffer/) | Ring buffer and UART DMA out | Tests pass on the Mac and no samples are lost on the board. | not started |
+| [L12](lessons/L12_stft/) | STFT pass-through | The rebuilt signal matches the input within a stated error. | not started |
+| [L13](lessons/L13_low_power/) | Low-power basics | A current figure measured in Sleep and Stop 2, and the energy per processed block. | not started |
 
 ## Layout
 

@@ -1,4 +1,5 @@
 <title>STM32 U5 Lessons Plan</title>
+<meta name="claude:search" content="Course plan and task tracker for learning embedded C and C++ on an STM32U575 board: fourteen lessons with their status, parked extras, open decisions as buttons, and a restart prompt to copy. Also a roadmap or syllabus.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
@@ -40,10 +41,10 @@ pre { margin:0 0 10px; font:13px/1.5 var(--mono); white-space:pre-wrap; overflow
 </header>
 
 <section class="box">
-  <p><strong>Why.</strong> Learn embedded development on an STM32U575 microcontroller, from a blinking LED to low-power modes, and keep the work as a public portfolio.</p>
-  <p><strong>What we build.</strong> Twelve lessons (L00 install to L11 low power), a learning-guide page, and a check that GitHub runs on every push.</p>
-  <p><strong>How we know it worked.</strong> Each lesson ends with something observable on the board or the Mac, written down in the lesson's README.</p>
-  <p><strong>Decided.</strong> VS Code with ST's extension from day one. ST's ready-made driver library (HAL) first. No task scheduler (RTOS). Videos appear as cards with links. About 15 hours a week.</p>
+  <p><strong>Why.</strong> Learn embedded development on an STM32U575 microcontroller, from a blinking LED to processing a live signal in blocks and low-power modes, and keep the work as a public portfolio.</p>
+  <p><strong>What we build.</strong> Fourteen lessons (L00 install to L13 low power), a learning-guide page, and a check that GitHub runs on every push.</p>
+  <p><strong>How we know it worked.</strong> Each lesson ends with something observable on the board or the Mac, written down in the lesson's README with what it costs: cycles, memory, current.</p>
+  <p><strong>Decided.</strong> VS Code with ST's extension from day one. ST's ready-made driver library (HAL) first. Plain C up to L03, C++ from L04. No task scheduler (RTOS) in the course; one optional lesson afterwards. Videos appear as cards with links. About 15 hours a week.</p>
 </section>
 
 <section>
@@ -57,6 +58,19 @@ pre { margin:0 0 10px; font:13px/1.5 var(--mono); white-space:pre-wrap; overflow
   <div class="scroll"><table>
     <thead><tr><th>id</th><th>what</th><th>who</th><th>status</th></tr></thead>
     <tbody id="tasks"></tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Optional and parked</h2>
+  <p>None of these starts until you say so.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>id</th><th>what</th><th>needs</th><th>status</th></tr></thead>
+    <tbody>
+      <tr><td class="id">O1</td><td>FreeRTOS basics: a small task scheduler, with the signal processing moved into a task</td><td>the final review</td><td><span class="tag">optional</span></td></tr>
+      <tr><td class="id">A1</td><td>Audio input from a digital microphone</td><td>L08 and a microphone board</td><td><span class="tag">parked</span></td></tr>
+      <tr><td class="id">A2</td><td>Noise suppression in four stages, each tried in Python first</td><td>L12</td><td><span class="tag">parked</span></td></tr>
+    </tbody>
   </table></div>
 </section>
 
@@ -75,23 +89,25 @@ const TASKS = [
   ['L00', 'Install and check the tools', 'you', 'todo'],
   ['L01', 'First project, blinking LED, debugger', 'Sonnet builds, you do', 'todo'],
   ['T00', 'Checked list of learning sources, also in the notebook', 'Opus', 'todo'],
-  ['L02', 'Button and external interrupt', 'Sonnet builds, you do', 'todo'],
+  ['L02', 'Button and external interrupt; LED by register', 'Sonnet builds, you do', 'todo'],
   ['L03', 'Clock tree and timing', 'Sonnet builds, you do', 'todo'],
-  ['L04', 'Serial port (UART)', 'Sonnet builds, you do', 'todo'],
+  ['L04', 'Serial port (UART), and the move to C++', 'Sonnet builds, you do', 'todo'],
   ['L05', 'Timers', 'Sonnet builds, you do', 'todo'],
   ['RV0', 'Review of your code and the pace', 'Opus', 'todo'],
   ['L06', 'Reading a voltage (ADC)', 'Sonnet builds, you do', 'todo'],
-  ['L07', 'DMA: hardware copies data without the processor', 'Sonnet builds, you do', 'todo'],
+  ['L07', 'DMA: hardware fills one half of a buffer while you process the other', 'Sonnet builds, you do', 'todo'],
   ['L08', 'Timer-triggered voltage readings', 'Sonnet builds, you do', 'todo'],
-  ['L09', 'Write the build files (CMake) yourself, add a Mac test', 'Sonnet builds, you do', 'todo'],
-  ['L10', 'Ring buffer and fast serial output', 'Sonnet builds, you do', 'todo'],
-  ['L11', 'Low-power modes and current measurement', 'Sonnet builds, you do', 'todo'],
+  ['L09', 'Signal processing on blocks: FFT, float against 16-bit', 'Sonnet builds, you do', 'todo'],
+  ['L10', 'Write the build files (CMake) yourself, add a Mac test', 'Sonnet builds, you do', 'todo'],
+  ['L11', 'Ring buffer and fast serial output', 'Sonnet builds, you do', 'todo'],
+  ['L12', 'Split the signal into spectra, rebuild it, check the error on the Mac', 'Sonnet builds, you do', 'todo'],
+  ['L13', 'Low-power modes, current and energy per block', 'Sonnet builds, you do', 'todo'],
   ['RV1', 'Final review: README, CI, tags', 'Opus', 'todo'],
 ];
 const QUESTIONS = [
   ['D1', 'Create the public GitHub repository and push what is built?', ['Yes, push', 'Not yet']],
-  ['D2', 'The repo has no CMake files of its own yet, because writing them is your lesson L09. Until then CI builds each lesson with the files CubeMX generates. Keep it so?', ['Keep it so', 'Add a minimal setup now']],
-  ['D3', 'What do you own besides a multimeter? (Check in the week of 7 December.)', ['Logic analyser', 'Current meter', 'Both', 'Neither']],
+  ['D2', 'The repo has no CMake files of its own yet, because writing them is your lesson L10. Until then CI builds each lesson with the files CubeMX generates. Keep it so?', ['Keep it so', 'Add a minimal setup now']],
+  ['D3', 'What do you own besides a multimeter? A logic analyser that works with PulseView is useful from L02; a current profiler such as the Nordic PPK2 is for L13. No microphone is needed yet.', ['Logic analyser', 'Current meter', 'Both', 'Neither']],
 ];
 
 const $ = id => document.getElementById(id);
