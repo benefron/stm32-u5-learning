@@ -129,6 +129,22 @@ restore a trailer-born one. Mark it `SUPERSEDED` instead.
 <!-- newest first; ledger-sync.sh inserts directly below this marker -->
 <!-- ENTRIES_START -->
 
+## D-7134457 · CLOSED · decision · plan · 2026-12-17
+chip and board facts come from the notebook "STM32U575 ground truth (official ST + Arm docs only)", citing the document; the older notebook is for explanations only
+→ commit 785161c
+
+## F-5ca825a · STANDING · finding · plan · 2026-12-17
+the STM32U575 has ADC1 (14-bit) and ADC4 (12-bit) and no ADC2 (DS13737 table 15)
+→ commit 785161c
+
+## F-166e0b6 · STANDING · finding · plan · 2026-12-17
+the STM32U575 has a 4-Kbyte data cache for external memory only; internal SRAM bypasses it, so DMA buffers there need no cache handling (RM0456 section 9.3)
+→ commit 785161c
+
+## F-d9e898d · OPEN · finding · plan · 2026-12-17
+no notebook source yet on Hann overlap-add, the q15 FFT number formats, or C++ cost on microcontrollers (needed by L12, L09 and L04)
+→ commit 785161c
+
 ## D-8373db5 · CLOSED · decision · - · 2026-12-17
 [plan] the course is fourteen lessons, L00 (install) to L13 (low power), with DSP on blocks (L09) and STFT pass-through (L12) added and CMake, ring buffer and low power renumbered to L10, L11 and L13
 → commit ceb667f
@@ -149,9 +165,10 @@ restore a trailer-born one. Mark it `SUPERSEDED` instead.
 [plan] LD1 (green) is PC7, LD2 (blue) PB7 and LD3 (red) PG2 in ST's NUCLEO-144 board driver; the NotebookLM notebook answers PB7 for LD1, which is wrong for this board
 → commit ceb667f
 
-## F-b763221 · OPEN · finding · - · 2026-12-17
+## F-b763221 · CLOSED · finding · - · 2026-12-17
 [plan] the notebook has no source on the CMSIS-DSP FFT functions, on Hann overlap-add, or the manuals RM0456 and UM2861; T00 adds them before L09 and L12 are built
 → commit ceb667f
+✓ closed by 785161c docs(plan): use the official-documents notebook for facts; fix the ADC and cache rows
 
 ## F-a06cbbe · OPEN · finding · guide/modules · 2026-12-15
 why the Mac did not list the ST-LINK probe while the learner tried to debug (cable, port or connector not yet established)

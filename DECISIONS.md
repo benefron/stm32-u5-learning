@@ -82,4 +82,5 @@ Do not hand-edit between the markers.
 | 2026-12-17 | D-edae84b | [plan] L00 to L03 are plain C; from L04 the application is C++ in .cpp files called from CubeMX's main.c through app_main(), with no exceptions, RTTI or heap allocation after init | `ceb667f` |
 | 2026-12-17 | D-5c913c6 | [plan] the course stays without an RTOS; FreeRTOS is an optional lesson after RV1, and audio input (A1) and noise suppression (A2) are parked until Ben starts them | `ceb667f` |
 | 2026-12-17 | D-da6b76a | [plan] every lesson README carries a Numbers table: cycles, latency, RAM, flash and current, n/a where not measured | `ceb667f` |
+| 2026-12-17 | D-7134457 | chip and board facts come from the notebook "STM32U575 ground truth (official ST + Arm docs only)", citing the document; the older notebook is for explanations only | `785161c` |
 <!-- DECISIONS_LOG_END -->
