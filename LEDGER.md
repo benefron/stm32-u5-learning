@@ -129,6 +129,30 @@ restore a trailer-born one. Mark it `SUPERSEDED` instead.
 <!-- newest first; ledger-sync.sh inserts directly below this marker -->
 <!-- ENTRIES_START -->
 
+## D-8373db5 · CLOSED · decision · - · 2026-12-17
+[plan] the course is fourteen lessons, L00 (install) to L13 (low power), with DSP on blocks (L09) and STFT pass-through (L12) added and CMake, ring buffer and low power renumbered to L10, L11 and L13
+→ commit ceb667f
+
+## D-edae84b · CLOSED · decision · - · 2026-12-17
+[plan] L00 to L03 are plain C; from L04 the application is C++ in .cpp files called from CubeMX's main.c through app_main(), with no exceptions, RTTI or heap allocation after init
+→ commit ceb667f
+
+## D-5c913c6 · CLOSED · decision · - · 2026-12-17
+[plan] the course stays without an RTOS; FreeRTOS is an optional lesson after RV1, and audio input (A1) and noise suppression (A2) are parked until Ben starts them
+→ commit ceb667f
+
+## D-da6b76a · CLOSED · decision · - · 2026-12-17
+[plan] every lesson README carries a Numbers table: cycles, latency, RAM, flash and current, n/a where not measured
+→ commit ceb667f
+
+## F-e70282f · STANDING · finding · - · 2026-12-17
+[plan] LD1 (green) is PC7, LD2 (blue) PB7 and LD3 (red) PG2 in ST's NUCLEO-144 board driver; the NotebookLM notebook answers PB7 for LD1, which is wrong for this board
+→ commit ceb667f
+
+## F-b763221 · OPEN · finding · - · 2026-12-17
+[plan] the notebook has no source on the CMSIS-DSP FFT functions, on Hann overlap-add, or the manuals RM0456 and UM2861; T00 adds them before L09 and L12 are built
+→ commit ceb667f
+
 ## F-a06cbbe · OPEN · finding · guide/modules · 2026-12-15
 why the Mac did not list the ST-LINK probe while the learner tried to debug (cable, port or connector not yet established)
 → commit 7da8252
@@ -211,9 +235,10 @@ create the public GitHub repo stm32-u5-learning and push what is built (plan pag
 keep no top-level CMake files until lesson L09; CI builds each lesson with CubeMX's own files (plan page D2)
 → commit c7d7052
 
-## D-556365b · CLOSED · decision · plan · 2026-12-04
+## D-556365b · SUPERSEDED · decision · plan · 2026-12-04
 the course is twelve lessons, L00 (install) to L11 (low power), one per session at about 15 hours a week, planned in plan/PLAN.md
 → commit 9de15d3
+⤳ superseded by D-8373db5, D-edae84b, D-5c913c6, D-da6b76a in ceb667f docs(plan): fourteen lessons, C++ from L04, block processing and STFT lessons
 
 ## D-75fbefd · CLOSED · decision · plan · 2026-12-04
 VS Code with ST's extension from day one, with an install lesson L00 and no CubeIDE lesson

@@ -78,4 +78,8 @@ Do not hand-edit between the markers.
 | 2026-12-07 | D-580e31c | the L00 module is approved as written; G2 is done | `69008e9` |
 | 2026-12-14 | D-5e489a7 | a lesson is one ordered flow; a reading that holds instructions is replaced by the module's own steps or told exactly what to follow | `647e624` |
 | 2026-12-14 | D-a520e6b | the install uses VS Code, ST's extension (with its own compiler, CMake, Ninja, programmer and GDB server) and CubeMX; STM32CubeCLT is not installed | `f4314f5` |
+| 2026-12-17 | D-8373db5 | [plan] the course is fourteen lessons, L00 (install) to L13 (low power), with DSP on blocks (L09) and STFT pass-through (L12) added and CMake, ring buffer and low power renumbered to L10, L11 and L13 | `ceb667f` |
+| 2026-12-17 | D-edae84b | [plan] L00 to L03 are plain C; from L04 the application is C++ in .cpp files called from CubeMX's main.c through app_main(), with no exceptions, RTTI or heap allocation after init | `ceb667f` |
+| 2026-12-17 | D-5c913c6 | [plan] the course stays without an RTOS; FreeRTOS is an optional lesson after RV1, and audio input (A1) and noise suppression (A2) are parked until Ben starts them | `ceb667f` |
+| 2026-12-17 | D-da6b76a | [plan] every lesson README carries a Numbers table: cycles, latency, RAM, flash and current, n/a where not measured | `ceb667f` |
 <!-- DECISIONS_LOG_END -->
