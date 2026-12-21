@@ -4,7 +4,7 @@
   "goal": "Get every tool installed and checked, and prove it by building a do-nothing project and flashing it onto the board.",
   "done_when": [
     "VS Code sees the board.",
-    "An empty CubeMX project, generated as a CMake project, builds and you pasted its memory table into the lesson README.",
+    "An empty CubeMX project, generated as a CMake project, builds and you typed its RAM and FLASH use into step 9.",
     "That project is flashed onto the board and the debugger stops at the first line of main."
   ],
   "flow": [
@@ -54,25 +54,29 @@
     {
       "type": "step",
       "do": "Install **Visual Studio Code** from code.visualstudio.com/download and open it.",
+      "answer": {"label": "VS Code version (Code menu, About)", "kind": "text"},
       "expect": "An empty VS Code window.",
       "if_fails": "If macOS says it cannot open an app downloaded from the internet, open System Settings, Privacy & Security, and choose Open Anyway."
     },
     {
       "type": "step",
       "do": "In VS Code open the Extensions panel (Shift+Cmd+X), search for `STM32CubeIDE for Visual Studio Code` (publisher STMicroelectronics) and install it. If it offers to install tools, say yes and let it finish.",
+      "answer": {"label": "Version of the STM32 extension", "kind": "text"},
       "expect": "The extension is in the list and an STM32Cube icon appears on the left. The tools may take a few minutes to download.",
       "if_fails": "If the download stalls, check your network and restart VS Code; the extension tries again."
     },
     {
       "type": "step",
       "do": "Check that the tools arrived. In a Terminal window run the command in the box.",
-      "expect": "A list of folders that includes `gnu-tools-for-stm32`, `cmake`, `ninja`, `programmer` and `stlink-gdbserver`. Each holds a folder named after its version. Write the versions down for your README.",
+      "answer": {"label": "Version folder of each tool", "kind": "text"},
+      "expect": "A list of folders that includes `gnu-tools-for-stm32`, `cmake`, `ninja`, `programmer` and `stlink-gdbserver`. Each holds a folder named after its version. Type the versions into the field below.",
       "if_fails": "If the folder does not exist or lacks the compiler, the extension has not finished installing its tools. Wait, reopen VS Code and look again. Tell me what you see if it stays empty.",
       "code": "ls \"$HOME/Library/Application Support/stm32cube/bundles\"\nls \"$HOME/Library/Application Support/stm32cube/bundles/gnu-tools-for-stm32\""
     },
     {
       "type": "step",
       "do": "Install **STM32CubeMX** from st.com/en/development-tools/stm32cubemx.html (version 6.11 or newer; the extension needs that) and open it once.",
+      "answer": {"label": "CubeMX version", "kind": "text"},
       "expect": "CubeMX opens with a start page. ST may ask you to sign in or give an email address to download.",
       "if_fails": "If macOS refuses to open it, use Open Anyway as in step 2."
     },
@@ -198,12 +202,13 @@
       "body": [
         "**Building** turns the C files into one program file on your Mac. Nothing happens on the board. **Flashing** copies that file into the chip's flash memory (the memory that keeps the program when the power is off), through the ST-LINK. A debugger session flashes first and then stops the chip at the start of `main` so that you can look around.",
         "The stm32-workflow guide says the Debug preset builds with `-O0 -g3`: no optimisation and full debug information, so every line of C matches one place in the machine code and stepping behaves. The Release preset builds with `-Os`, which makes the program small but harder to step through. You use Debug for now.",
-        "At the end of a successful build the compiler prints a memory table: how many bytes of FLASH and RAM the program uses. Keep it for your README."
+        "At the end of a successful build the compiler prints a memory table: how many bytes of FLASH and RAM the program uses. You type the two used figures into step 9."
       ]
     },
     {
       "type": "step",
-      "do": "Build the project: press the Build button at the bottom left, or run the last line of the code box in step 8 in a terminal. Copy the memory table into `lessons/L00_toolchain/README.md`.",
+      "do": "Build the project: press the Build button at the bottom left, or run the last line of the code box in step 8 in a terminal. Type the RAM and FLASH use from the memory table into the field below.",
+      "answer": {"label": "RAM and FLASH used, from the memory table", "kind": "text", "unit": "bytes"},
       "expect": "The build ends with a table of FLASH and RAM use and no error. The output may also say it is building with preset Debug but with overrides from your VS Code settings: that is normal, because the extension sets which CMake to use.",
       "if_fails": "If the output says `ninja: no work to do` and shows no table, the project was already built (VS Code builds it when it configures) and nothing needs doing. The table only prints when the program is linked, so open the command palette (Shift+Cmd+P), run `CMake: Clean Rebuild` and the table appears. If the build fails with a message about a missing file or an unknown preset, copy the first error line and tell me. `cmake --list-presets`, run in the project folder, shows the real preset names."
     },
@@ -225,12 +230,14 @@
     {
       "type": "step",
       "do": "Optional today: read UM2861 section 7.3.3, update the ST-LINK firmware with STSW-LINK007 following its instructions, then repeat the debug session of step 10 once.",
-      "expect": "The debug session still works. Write the firmware version before and after into your README. I have not run the update tool myself, so tell me if its screens differ from the manual."
+      "answer": {"label": "ST-LINK firmware version, before and after", "kind": "text"},
+      "expect": "The debug session still works. Type the firmware version before and after into the field below. I have not run the update tool myself, so tell me if its screens differ from the manual."
     },
     {
       "type": "step",
-      "do": "Fill in `lessons/L00_toolchain/README.md`: Wiring (cable on CN1, jumpers as shipped), What I measured (the versions of VS Code, the extension, CubeMX, the tool folders from step 4 and the ST-LINK firmware, plus the memory table), and What I learned (three sentences). Then commit the lesson folder.",
-      "expect": "The three sections hold your own text, not the placeholder. The commit succeeds; `build/` is ignored on purpose. Use a commit message like `docs(L00): toolchain installed and checked` and, because the generated files decide nothing, the line `Ledger: none — generated code, nothing decided`."
+      "do": "Write what you learned in the field below (the README is written from your fields; you do not edit it). Then commit the lesson folder.",
+      "answer": {"label": "What you learned, in three sentences", "kind": "text"},
+      "expect": "The field says it in your own words. The commit succeeds; `build/` is ignored on purpose. Use a commit message like `docs(L00): toolchain installed and checked` and, because the generated files decide nothing, the line `Ledger: none — generated code, nothing decided`."
     }
   ],
   "files_to_fill": [
@@ -242,9 +249,9 @@
     },
     {
       "path": "lessons/L00_toolchain/README.md",
-      "kind": "edit",
-      "what": "Fill in Wiring (cable on CN1, jumpers as shipped), What I measured (the versions of VS Code, the extension, CubeMX, the tool folders and the ST-LINK firmware, plus the build's memory table), and What I learned (three sentences).",
-      "check": "The build in step 9 ended with a memory table, and that table is in the README."
+      "kind": "generated",
+      "what": "Written by Claude from the fields you filled in on this page. You do not edit it.",
+      "check": "The fields of steps 2 to 5, 9, 11 and 12 are filled in."
     }
   ],
   "ask_notebook": [

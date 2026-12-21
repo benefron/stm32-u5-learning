@@ -68,7 +68,7 @@ disagree. ArtifactData collections: `tasks` (`{status}`, id = task id) and `deci
 |---|---|---|---|
 | R1 | Create this repo: ledger, lesson folders, README, licence, file checks, CI, plan and page | Sonnet | done |
 | G2 | Guide skeleton with video cards; modules L00 and L01; read the video lengths | Sonnet | done |
-| G3 | The guide saves a tick, a comment and typed answers on every step; Claude writes each lesson README from them | Sonnet | todo |
+| G3 | The guide saves a tick, a comment and typed answers on every step; Claude writes each lesson README from them | Sonnet | review |
 | L00 | Install and check the toolchain (learner does it; learner OKs the module) | learner | todo |
 | L01 | CubeMX project in VS Code, blink, debug | Sonnet builds, learner does | todo |
 | T00 | `guide/resources.json` and the sources still missing from the two notebooks | Opus | todo |

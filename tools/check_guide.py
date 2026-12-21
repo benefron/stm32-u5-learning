@@ -64,6 +64,18 @@ def _check_explain(item: dict, here: str, errors: list[str]) -> None:
     _need(item, "body", list, here, errors)
 
 
+def _check_answer(answer: object, here: str, errors: list[str]) -> None:
+    """Check a step's 'answer': a label, a kind (text or number) and an optional unit."""
+    if not isinstance(answer, dict):
+        errors.append(f"{here}: 'answer' must be an object")
+        return
+    _need(answer, "label", str, here, errors)
+    if answer.get("kind") not in ("text", "number"):
+        errors.append(f"{here}: 'answer.kind' must be 'text' or 'number'")
+    if "unit" in answer:
+        _need(answer, "unit", str, here, errors)
+
+
 def _check_flow(flow: list, where: str, errors: list[str]) -> None:
     """Check a flow lesson: one ordered list of explain, step, video and read items."""
     if not any(isinstance(i, dict) and i.get("type") == "step" for i in flow):
@@ -80,6 +92,8 @@ def _check_flow(flow: list, where: str, errors: list[str]) -> None:
             _need(item, "expect", str, here, errors)
             if "if_fails" in item:
                 _need(item, "if_fails", str, here, errors)
+            if "answer" in item:
+                _check_answer(item["answer"], here, errors)
         else:
             if not isinstance(item.get("required"), bool):
                 errors.append(f"{here}: 'required' must be true or false")

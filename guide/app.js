@@ -103,12 +103,14 @@ function section(id, title, ...content) {
   return el("section", { id }, el("h3", {}, title), ...content);
 }
 
-/** One item of a flow lesson: an explanation, a numbered step, a video, or a reading. */
-function flowItem(item) {
+/** One item of a flow lesson: an explanation, a numbered step, a video, or a reading.
+ *  `stepId` (such as "L01.s3") is where a step's tick, comment and answer are saved. */
+function flowItem(item, stepId) {
   if (item.type === "step") {
     const box = el("li", { class: "flowstep" }, el("p", { class: "do" }, inline(item.do)), el("p", { class: "expect" }, el("b", {}, "You should see"), inline(item.expect)));
     if (item.code) box.append(el("pre", {}, el("code", {}, item.code)));
     if (item.if_fails) box.append(el("p", { class: "fails" }, el("b", {}, "If not"), inline(item.if_fails)));
+    box.append(progressControls(stepId, item.answer));
     return box;
   }
   const need = item.required ? "needed" : "optional";
@@ -120,8 +122,10 @@ function flowItem(item) {
 function renderFlow(mod) {
   let number = 0;
   const items = mod.flow.map((item) => {
-    const node = flowItem(item);
-    if (item.type === "step") node.dataset.n = String(++number);
+    const isStep = item.type === "step";
+    if (isStep) number += 1;
+    const node = flowItem(item, `${mod.id}.s${number}`);
+    if (isStep) node.dataset.n = String(number);
     return node;
   });
   root.replaceChildren(
@@ -133,6 +137,7 @@ function renderFlow(mod) {
     section("files", "Files", el("div", { class: "stack" }, mod.files_to_fill.map(fileCard))),
     section("notebook", "Ask the notebook", el("p", {}, "Put these questions to your own notebook of sources, and check its answers against the readings above."), el("ul", { class: "notebook" }, mod.ask_notebook.map((q) => el("li", {}, q)))),
   );
+  fillProgress(root);
   document.title = `${mod.id} ${mod.title} \u00b7 STM32U5 Learning Guide`;
 }
 
@@ -206,3 +211,4 @@ async function start() {
 }
 
 start();
+startProgress();

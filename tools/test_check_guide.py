@@ -138,5 +138,30 @@ class CheckFlowTest(unittest.TestCase):
         self.assertTrue(broken_flow(lambda d: d["flow"][2].update(url="http://example.com")))
 
 
+class CheckAnswerTest(unittest.TestCase):
+    """A step may carry an 'answer' field: the input the guide shows under it."""
+
+    def answered(self, answer) -> list[str]:
+        return broken_flow(lambda d: d["flow"][1].update(answer=answer))
+
+    def test_text_answer_is_allowed(self):
+        self.assertEqual(self.answered({"label": "Version", "kind": "text"}), [])
+
+    def test_number_answer_with_unit_is_allowed(self):
+        self.assertEqual(self.answered({"label": "Time", "kind": "number", "unit": "s"}), [])
+
+    def test_answer_must_be_an_object(self):
+        self.assertTrue(self.answered("Version"))
+
+    def test_answer_needs_a_label(self):
+        self.assertTrue(self.answered({"kind": "text"}))
+
+    def test_answer_kind_must_be_text_or_number(self):
+        self.assertTrue(self.answered({"label": "L", "kind": "date"}))
+
+    def test_answer_unit_must_be_text(self):
+        self.assertTrue(self.answered({"label": "L", "kind": "number", "unit": ""}))
+
+
 if __name__ == "__main__":
     unittest.main()

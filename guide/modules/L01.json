@@ -105,6 +105,7 @@
     {
       "type": "step",
       "do": "Build the untouched project with the Build button (or the last line of the code box in step 5). Then, in a terminal in the repository, run `git status`, `git add lessons/L01_blink` and `git commit`. Use the message `chore(L01): generated blink project, untouched` and the ledger line from the box above.",
+      "answer": {"label": "RAM and FLASH used, from the memory table", "kind": "text", "unit": "bytes"},
       "expect": "The build ends with a table of FLASH and RAM use and no error. The commit succeeds.",
       "if_fails": "If the output says `ninja: no work to do` and shows no table, the project was already built. Run `CMake: Clean Rebuild` from the command palette (Shift+Cmd+P) to see the table."
     },
@@ -163,7 +164,8 @@
     },
     {
       "type": "step",
-      "do": "Start a debug session: open Run and Debug on the left toolbar, choose the debugger `STM32Cube: STLink GDB Server`, and start it. The program stops at its first line. Press Continue.",
+      "do": "Start a debug session: open Run and Debug on the left toolbar, choose the debugger `STM32Cube: STLink GDB Server`, and start it. The program stops at its first line. Press Continue. Then time ten blinks with a phone stopwatch and type the seconds below.",
+      "answer": {"label": "Time for ten blinks with your own delay", "kind": "number", "unit": "s"},
       "expect": "The green LED blinks. Change the delay to 100 and run again: it blinks about five times as fast. Put a value you can count back in the file before you move on.",
       "if_fails": "Check whether the Mac sees the board at all: run the command in the box. If it prints nothing, the Mac does not see the debug probe, and the cause is the cable, the port or the connector. Use a data cable (some cables carry power only), plug it straight into the Mac without a hub, and use the connector named CN1. Then run the command again. If it prints an entry for the probe and VS Code still cannot connect, unplug the board, wait a few seconds, plug it in again, and tell me the exact message.",
       "code": "system_profiler SPUSBDataType | grep -i -B2 -A8 \"stlink\\|st-link\\|nucleo\""
@@ -222,8 +224,9 @@
     },
     {
       "type": "step",
-      "do": "Fill in `lessons/L01_blink/README.md` and commit.",
-      "expect": "Wiring says which pin and LED you used. What I measured says how many seconds ten blinks took with your delay (a phone stopwatch is enough). What I learned is three sentences: what a USER CODE block is, what `HAL_Delay` does to the processor, and what a breakpoint does."
+      "do": "Write what you learned in the field below (the README is written from your fields; you do not edit it). Then commit.",
+      "answer": {"label": "What you learned: what a USER CODE block is, what HAL_Delay does to the processor, what a breakpoint does", "kind": "text"},
+      "expect": "Three sentences in your own words, and a commit that succeeds."
     }
   ],
   "files_to_fill": [
@@ -235,9 +238,9 @@
     },
     {
       "path": "lessons/L01_blink/README.md",
-      "kind": "edit",
-      "what": "Wiring (LD1 on PC7, from UM2861 section 7.5), What I measured (time for ten blinks), What I learned (three sentences).",
-      "check": "The three sections hold your own text, not the placeholder."
+      "kind": "generated",
+      "what": "Written by Claude from the fields you filled in on this page. You do not edit it.",
+      "check": "The fields of steps 6, 9 and 13 are filled in."
     }
   ],
   "ask_notebook": [
