@@ -129,6 +129,10 @@ restore a trailer-born one. Mark it `SUPERSEDED` instead.
 <!-- newest first; ledger-sync.sh inserts directly below this marker -->
 <!-- ENTRIES_START -->
 
+## F-47c6ab1 · STANDING · finding · - · 2026-12-21
+L00 and L01 run on the board; L01 blink build uses 1664 B RAM and 12024 B flash
+→ commit 333bc4a
+
 ## F-78a03e7 · STANDING · finding · - · 2026-12-21
 [guide] saved step records are keyed by the step's number, so inserting or removing a step in a lesson with saved answers moves them to another step
 → commit 073f8d4
@@ -237,9 +241,10 @@ VS Code's first CMake run failed because arm-none-eabi-gcc was not on the search
 whether registering the folder as an STM32Cube project (Project Setup, Configure) is what fixes the compiler-not-found failure, and whether answering No gives a clean pinout
 → commit 647e624
 
-## A-3a5f6e4 · OPEN · action · - · 2026-12-14
+## A-3a5f6e4 · CLOSED · action · - · 2026-12-14
 convert the L00 module to the flow layout
 → commit 647e624
+✓ closed by 333bc4a docs(plan): close G3, L00 and L01; write the L01 README
 
 ## D-580e31c · CLOSED · decision · plan · 2026-12-07
 the L00 module is approved as written; G2 is done
@@ -253,9 +258,10 @@ the guide is a static page that reads one JSON file per lesson, with no embedded
 PLAN.md named UM2839 for the board tour, but UM2839 is the manual of the B-U585I-IOT02A Discovery kit; the NUCLEO-U575ZI-Q manual is UM2861 (Rev 10, March 2025)
 → commit 1e68c11
 
-## F-720842c · OPEN · finding · - · 2026-12-07
+## F-720842c · CLOSED · finding · - · 2026-12-07
 the L00 and L01 steps are untested on the board; whether CubeMX accepts a lesson folder that already holds a README, and whether it names its presets Debug and Release, are still unchecked
 → commit 1e68c11
+✓ closed by 333bc4a docs(plan): close G3, L00 and L01; write the L01 README
 
 ## F-ab01e79 · STANDING · finding · plan · 2026-12-07
 the first CI run on GitHub passed both jobs (lint and firmware); the only warning is that the v4/v5 actions run on Node 20, which GitHub is retiring
