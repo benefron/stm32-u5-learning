@@ -129,6 +129,10 @@ restore a trailer-born one. Mark it `SUPERSEDED` instead.
 <!-- newest first; ledger-sync.sh inserts directly below this marker -->
 <!-- ENTRIES_START -->
 
+## F-cb8ada0 · CLOSED · finding · - · 2026-12-21
+[tools] pre-commit refused lesson commits because its fixers edited CubeMX output and check-json rejected VS Code's commented launch.json
+→ commit 4c0e5e0
+
 ## D-407dac0 · CLOSED · decision · - · 2026-12-21
 [plan] the learner records ticks, comments and answers in the learning guide, and Claude writes each lesson README from them; G3 builds this before L00 and L01 continue
 → commit 2078a56
