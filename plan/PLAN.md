@@ -9,7 +9,8 @@ low-power modes, and keep the work as a public portfolio.
 **What we build.**
 1. Fourteen lessons, L00 (install the tools) to L13 (low power), one folder each in `lessons/`. L00 to
    L03 are in C; from L04 the application code is C++.
-2. A learning-guide page (`guide/`): videos, reading, concepts and the files to fill in.
+2. A learning-guide page (`guide/`): videos, reading, concepts and the files to fill in. The learner
+   ticks steps, comments and types answers there; Claude writes each lesson README from those answers.
 3. CI (a check GitHub runs on every push) that checks the files and builds every lesson.
 
 **How we will know it worked.** Each lesson ends with something observable on the board or the Mac,
@@ -54,6 +55,9 @@ disagree. ArtifactData collections: `tasks` (`{status}`, id = task id) and `deci
   question about the chip, the board and HAL: pins, registers, limits. A lesson names the document and
   section it cites. "STM32U5 Low-Power Design and Signal Processing" holds videos and tutorials: use it for
   explanations only, never for facts (it was wrong on the LED pins, the ADCs and the data cache).
+- **The learner writes in the guide, not in markdown** (Ben, 2026-12-21). A step that asks for a figure
+  or a fact has an answer field; the planning session after a lesson reads the saved answers and
+  comments (`db_list`, collection `progress`) and writes the README.
 - **Numbers table:** every lesson README has one: cycles, latency, RAM, flash, current. "to measure"
   until the learner has the figure, "n/a" where the lesson does not measure it.
 - **Language:** L00 to L03 plain C, C++ from L04; see "C++ from L04".
@@ -64,6 +68,7 @@ disagree. ArtifactData collections: `tasks` (`{status}`, id = task id) and `deci
 |---|---|---|---|
 | R1 | Create this repo: ledger, lesson folders, README, licence, file checks, CI, plan and page | Sonnet | done |
 | G2 | Guide skeleton with video cards; modules L00 and L01; read the video lengths | Sonnet | done |
+| G3 | The guide saves a tick, a comment and typed answers on every step; Claude writes each lesson README from them | Sonnet | todo |
 | L00 | Install and check the toolchain (learner does it; learner OKs the module) | learner | todo |
 | L01 | CubeMX project in VS Code, blink, debug | Sonnet builds, learner does | todo |
 | T00 | `guide/resources.json` and the sources still missing from the two notebooks | Opus | todo |

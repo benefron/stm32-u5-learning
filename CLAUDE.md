@@ -18,6 +18,9 @@ A public course repo: embedded C and C++ on the NUCLEO-U575ZI-Q, one lesson at a
   ignore, or carries its own local version of the steps. Every step has "you should see" and, where it
   can fail, "if not". Write the steps from what the tools really produced (read the learner's
   generated project and logs), not from memory.
+- **The learner writes in the guide, never in markdown** (Ben, 2026-12-21): a step that asks for a figure
+  has an answer field in the module; after a lesson, Claude writes its README from the saved answers and
+  comments (`db_list`, collection `progress`, on the guide artifact).
 - CubeMX output is edited only inside `USER CODE` blocks. Exception from L04: the lesson's own
   `CMakeLists.txt`, which CubeMX writes once.
 - L00 to L03 are plain C; from L04 application code is C++ in `.cpp` files, called from `main.c` through
