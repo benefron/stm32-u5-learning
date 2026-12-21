@@ -129,6 +129,10 @@ restore a trailer-born one. Mark it `SUPERSEDED` instead.
 <!-- newest first; ledger-sync.sh inserts directly below this marker -->
 <!-- ENTRIES_START -->
 
+## F-bbe2277 · STANDING · finding · lessons/L00_toolchain · 2026-12-21
+[lessons] the U575 board's ST-LINK showed on the Mac's USB but did not answer with the first cable and port; it worked on a Windows PC, and on the Mac with a USB-A to micro-USB cable through a hub (cable and port changed together, so which fixed it is unknown)
+→ commit c03ecad
+
 ## F-cb8ada0 · CLOSED · finding · - · 2026-12-21
 [tools] pre-commit refused lesson commits because its fixers edited CubeMX output and check-json rejected VS Code's commented launch.json
 → commit 4c0e5e0
@@ -181,6 +185,7 @@ no notebook source yet on Hann overlap-add, the q15 FFT number formats, or C++ c
 ## F-a06cbbe · OPEN · finding · guide/modules · 2026-12-15
 why the Mac did not list the ST-LINK probe while the learner tried to debug (cable, port or connector not yet established)
 → commit 7da8252
+↔ c03ecad feat(L00): add the L00 CubeMX project and the lesson README
 
 ## F-8561ef4 · STANDING · finding · guide/modules · 2026-12-15
 the first build button press after configuring prints "ninja: no work to do" and no memory table, because the configure step already built the project
