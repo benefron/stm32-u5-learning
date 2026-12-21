@@ -68,9 +68,9 @@ disagree. ArtifactData collections: `tasks` (`{status}`, id = task id) and `deci
 |---|---|---|---|
 | R1 | Create this repo: ledger, lesson folders, README, licence, file checks, CI, plan and page | Sonnet | done |
 | G2 | Guide skeleton with video cards; modules L00 and L01; read the video lengths | Sonnet | done |
-| G3 | The guide saves a tick, a comment and typed answers on every step; Claude writes each lesson README from them | Sonnet | review |
-| L00 | Install and check the toolchain (learner does it; learner OKs the module) | learner | todo |
-| L01 | CubeMX project in VS Code, blink, debug | Sonnet builds, learner does | todo |
+| G3 | The guide saves a tick, a comment and typed answers on every step; Claude writes each lesson README from them | Sonnet | done |
+| L00 | Install and check the toolchain (learner does it; learner OKs the module) | learner | done |
+| L01 | CubeMX project in VS Code, blink, debug | Sonnet builds, learner does | done |
 | T00 | `guide/resources.json` and the sources still missing from the two notebooks | Opus | todo |
 | L02 | Button and external interrupt | Sonnet builds, learner does | todo |
 | L03 | Clock tree and timing | Sonnet builds, learner does | todo |
@@ -164,7 +164,7 @@ Re-pace after L03 from how long it really took.
 **Not yet verified:** every link in L00 and L01 was opened in G2 (2026-12-07). The links in L02 to L13 were
 confirmed by one search pass only, and most ST PDFs were seen only in a search index. Open each before it enters the guide.
 L09 and L12 have no checked reading yet (T00 finds it).
-The L00 and L01 steps themselves are untested on the board until the learner runs them.
+The L00 and L01 steps were run on the board on 2026-12-21.
 
 ## Close-out (every session)
 
