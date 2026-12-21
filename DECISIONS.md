@@ -83,4 +83,5 @@ Do not hand-edit between the markers.
 | 2026-12-17 | D-5c913c6 | [plan] the course stays without an RTOS; FreeRTOS is an optional lesson after RV1, and audio input (A1) and noise suppression (A2) are parked until Ben starts them | `ceb667f` |
 | 2026-12-17 | D-da6b76a | [plan] every lesson README carries a Numbers table: cycles, latency, RAM, flash and current, n/a where not measured | `ceb667f` |
 | 2026-12-17 | D-7134457 | chip and board facts come from the notebook "STM32U575 ground truth (official ST + Arm docs only)", citing the document; the older notebook is for explanations only | `785161c` |
+| 2026-12-21 | D-407dac0 | [plan] the learner records ticks, comments and answers in the learning guide, and Claude writes each lesson README from them; G3 builds this before L00 and L01 continue | `2078a56` |
 <!-- DECISIONS_LOG_END -->
