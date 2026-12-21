@@ -129,6 +129,10 @@ restore a trailer-born one. Mark it `SUPERSEDED` instead.
 <!-- newest first; ledger-sync.sh inserts directly below this marker -->
 <!-- ENTRIES_START -->
 
+## F-78a03e7 · STANDING · finding · - · 2026-12-21
+[guide] saved step records are keyed by the step's number, so inserting or removing a step in a lesson with saved answers moves them to another step
+→ commit 073f8d4
+
 ## F-bbe2277 · STANDING · finding · lessons/L00_toolchain · 2026-12-21
 [lessons] the U575 board's ST-LINK showed on the Mac's USB but did not answer with the first cable and port; it worked on a Windows PC, and on the Mac with a USB-A to micro-USB cable through a hub (cable and port changed together, so which fixed it is unknown)
 → commit c03ecad
