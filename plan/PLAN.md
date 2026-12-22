@@ -20,8 +20,8 @@ written down in that lesson's README, with the cost (cycles, memory, current) in
 no RTOS (a task scheduler) in the course, one optional lesson on it afterwards; audio input and noise
 suppression are parked; videos appear as cards with links; about 15 hours a week.
 
-**Still to decide.** D3 on the plan page: which measuring tools you own. A logic analyser (records pins
-over time) is useful from L02; a current profiler helps in L13. See Hardware below.
+**Still to decide.** Nothing open. Measuring tools (D3, 2026-12-22): a logic analyser, no current
+profiler, so L13 measures a steady current with the multimeter at the IDD jumper.
 
 ## Page
 
@@ -119,8 +119,8 @@ L09 (now L10), the ring buffer L10 (now L11), low power L11 (now L13).
 
 | tool | for | needed? |
 |---|---|---|
-| Logic analyser that works with sigrok/PulseView (free viewer software) | from L02 | useful; every check has a way without it |
-| Current profiler, e.g. Nordic PPK2 | L13: sleep current, energy per block | a multimeter reads a steady current only |
+| Logic analyser that works with sigrok/PulseView (free viewer software) | from L02 | owned (D3); every check still has a way without it |
+| Current profiler, e.g. Nordic PPK2 | L13: sleep current, energy per block | not owned (D3); a multimeter reads a steady current only |
 | I2S MEMS microphone breakout | branch A1 only | do not buy yet |
 
 ## Course
