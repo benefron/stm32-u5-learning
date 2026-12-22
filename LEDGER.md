@@ -129,6 +129,10 @@ restore a trailer-born one. Mark it `SUPERSEDED` instead.
 <!-- newest first; ledger-sync.sh inserts directly below this marker -->
 <!-- ENTRIES_START -->
 
+## F-a3c335f · STANDING · finding · guide · 2026-12-22
+Zio CN8 pin 14 is D49 = PF3 (plain I/O), pin 7 is 3V3, pins 11 and 13 are GND (UM2861 Table 16)
+→ commit 960656b
+
 ## F-d8d7ed9 · STANDING · finding · - · 2026-12-22
 PC13 is on ST morpho connector CN11 pin 23, GND on CN11 pins 19, 20, 22 (UM2861 Table 19); headers unsoldered by default
 → commit 3f0664d
