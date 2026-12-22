@@ -69,12 +69,46 @@
    {
     "title": "Learn C++ 14.2: introduction to classes (struct vs class)",
     "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-classes/",
-    "status": "unconfirmed"
+    "status": "opened",
+    "note": "opened 2026-12-22; in the L02 module"
    },
    {
     "title": "C++ Core Guidelines C.2: use class if the class has an invariant, struct if the data members can vary independently",
     "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#Rc-struct",
-    "status": "unconfirmed"
+    "status": "opened",
+    "note": "opened 2026-12-22; in the L02 module"
+   },
+   {
+    "title": "Quantum Leaps (Miro Samek) #16 Interrupts Part-1",
+    "url": "https://www.youtube.com/watch?v=jP1JymlHUtc",
+    "status": "opened",
+    "notebook": "explanations",
+    "note": "opened 2026-12-22 (title, 15:58, 2015); other board; in the L02 module"
+   },
+   {
+    "title": "Quantum Leaps (Miro Samek) #18 Interrupts Part-3, Cortex-M",
+    "url": "https://www.youtube.com/watch?v=O0Z1D6p7J5A",
+    "status": "opened",
+    "note": "opened 2026-12-22 (15:27, 2015); optional; in the L02 module"
+   },
+   {
+    "title": "Quantum Leaps (Miro Samek) #5 Preprocessor and volatile",
+    "url": "https://www.youtube.com/watch?v=5MzilJ2-MGY",
+    "status": "opened",
+    "note": "opened 2026-12-22 (14:29, 2013); in the L02 module"
+   },
+   {
+    "title": "Ganssle: A Guide to Debouncing, part 1 (Internet Archive copy)",
+    "url": "https://web.archive.org/web/20250101023052/https://www.ganssle.com/debouncing.htm",
+    "status": "opened",
+    "note": "opened 2026-12-22; the live ganssle.com page redirects to the index"
+   },
+   {
+    "title": "UM2861 7.6 (button B1), 8.2 and Table 19 (CN11 pin 23 = PC13; GND on CN11 pins 19, 20, 22)",
+    "url": "https://www.st.com/resource/en/user_manual/um2861-stm32u5-nucleo144-board-mb1549-stmicroelectronics.pdf",
+    "status": "opened",
+    "notebook": "ground truth",
+    "note": "Table 19 read through the ground-truth notebook 2026-12-22"
    }
   ],
   "L03": [

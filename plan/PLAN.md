@@ -72,7 +72,7 @@ disagree. ArtifactData collections: `tasks` (`{status}`, id = task id) and `deci
 | L00 | Install and check the toolchain (learner does it; learner OKs the module) | learner | done |
 | L01 | CubeMX project in VS Code, blink, debug | Sonnet builds, learner does | done |
 | T00 | `guide/resources.json` and the sources still missing from the two notebooks | Opus | done |
-| L02 | Button and external interrupt | Sonnet builds, learner does | todo |
+| L02 | Button and external interrupt | Sonnet builds, learner does | built, learner to do |
 | L03 | Clock tree and timing | Sonnet builds, learner does | todo |
 | L04 | UART, and the move to C++ | Sonnet builds, learner does | todo |
 | L05 | Timers | Sonnet builds, learner does | todo |

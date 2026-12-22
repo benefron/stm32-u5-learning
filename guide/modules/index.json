@@ -1,6 +1,16 @@
 {
   "modules": [
-    { "id": "L00", "file": "L00.json" },
-    { "id": "L01", "file": "L01.json" }
+    {
+      "id": "L00",
+      "file": "L00.json"
+    },
+    {
+      "id": "L01",
+      "file": "L01.json"
+    },
+    {
+      "id": "L02",
+      "file": "L02.json"
+    }
   ]
 }

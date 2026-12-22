@@ -1,0 +1,279 @@
+{
+  "id": "L02",
+  "title": "Button and external interrupt",
+  "goal": "Make the user button toggle LD1 through a flag set in an interrupt, find out how much this board's button bounces, guard against it in software, and toggle the LED once by writing a register yourself.",
+  "done_when": [
+    "The button toggles LD1 through a flag set in the interrupt, once per press.",
+    "You counted 20 presses against the interrupt counter, and wrote down what bounce you saw.",
+    "A time lockout in the main loop makes the accepted count equal the presses.",
+    "LD1 also toggles by writing GPIOC->BSRR yourself.",
+    "All your edits sit between USER CODE markers."
+  ],
+  "flow": [
+    {
+      "type": "explain",
+      "title": "How this lesson works",
+      "body": [
+        "Same as L01: do the **numbered steps** in order; they are complete. **Explain** boxes come right before the step that needs them. **Extra** boxes are a video or a reading, marked *needed* or *optional*, with when to open them.",
+        "The lesson goes in this order on purpose: first you **poll** the button (read it again and again in the loop), and see where that fails. Then you use an **interrupt**, the fix for that failure. Then you count how often the button seems to press itself (**bounce**) and guard against it. Last comes an extra about writing a pin register directly.",
+        "I give you no code to copy. Where a step says *you write*, ask me for a hint and I will give one, not the answer."
+      ]
+    },
+    {
+      "type": "read",
+      "required": true,
+      "title": "UM2861, section 7.6: user button B1 (and 8.2 for the connector)",
+      "url": "https://www.st.com/resource/en/user_manual/um2861-stm32u5-nucleo144-board-mb1549-stmicroelectronics.pdf",
+      "source": "ST user manual for your board, Rev 10",
+      "note": "Needed, before step 1. A page or less. It says which pin the button is on, what level it gives when pressed, and that an RC filter (a resistor and a capacitor that slow fast changes) is on the board."
+    },
+    {
+      "type": "explain",
+      "title": "The button and its wiring",
+      "body": [
+        "UM2861 section 7.6 says the user button **B1** is on pin **PC13** (port C, pin 13) in the default board setting. The pin reads **high** (3.3 V) when the button is pressed and **low** when it is not. A resistor of 100 kohm pulls the line to ground when nothing pushes it, so a released button reads low and not some random level.",
+        "On the board, a 330 ohm resistor, the 100 kohm resistor and a 100 nF capacitor form an **RC filter**. It is meant to smooth the contact's fast flicker. The same section says the filter parts can be removed 'assuming the firmware handles debounce'. So a board, or a circuit of yours later, may have none: we write the software guard anyway, and you will measure what this board does.",
+        "The section warns: **never set PC13 as an output** while the button is fitted.",
+        "LD1 is on **PC7**, as in L01 (`LD1_Pin` and `LD1_GPIO_Port` in `main.h`)."
+      ]
+    },
+    {
+      "type": "step",
+      "do": "Create the project the same way as in L01, steps 2 to 5: CubeMX, board `NUCLEO-U575ZI-Q`, TrustZone question answered **without** TrustZone, Board Project Options: untick Generate demonstration code and leave every item unticked. Name it `L02_button_exti`, toolchain **CMake**, and put it in `lessons/L02_button_exti/` (the README stays). Set PC7 to `GPIO_Output` with the user label `LD1`. Click PC13 and choose `GPIO_Input`; give it the user label `B1`. In the left list open System Core, then GPIO, click PC13, and set Pull-up/Pull-down to `Pull-down`. Generate Code.",
+      "expect": "In the Pinout view PC7 shows LD1 and PC13 shows B1. `Core/Inc/main.h` has `LD1_Pin`, `LD1_GPIO_Port`, `B1_Pin`, `B1_GPIO_Port`.",
+      "if_fails": "If `main.c` calls `BSP_LED_Init`, you left a board item ticked: start again. The pull-down choice follows UM2861 7.6 (a 100 kohm pull-down is fitted); I did not test the pin without it."
+    },
+    {
+      "type": "step",
+      "do": "Open the folder `lessons/L02_button_exti` in VS Code (accept the STM32Cube project pop-up as in L01, choose **Debug**). Build the untouched project, then commit it on its own: `chore(L02): generated button project, untouched`, with the ledger line `Ledger: none — generated code, nothing decided`.",
+      "expect": "The build ends with a memory table and no error, and the commit succeeds.",
+      "if_fails": "Same fixes as L01 step 6: Clean Rebuild from the command palette if no table shows."
+    },
+    {
+      "type": "explain",
+      "title": "Polling: read the pin in the loop",
+      "body": [
+        "`HAL_GPIO_ReadPin(port, pin)` returns `GPIO_PIN_SET` (high) or `GPIO_PIN_RESET` (low). That is a function in ST's HAL; open `Drivers/STM32U5xx_HAL_Driver/Inc/stm32u5xx_hal_gpio.h` and read its real signature. `HAL_GPIO_WritePin(port, pin, state)` sets an output. You used `HAL_GPIO_TogglePin` in L01.",
+        "**Polling** means the program asks the pin again and again, in the loop. It is simple, and it works only if the loop comes back to the question often enough."
+      ]
+    },
+    {
+      "type": "step",
+      "do": "You write: in `USER CODE BEGIN 3` (inside the loop, as in L01), make LD1 follow the button: LD1 on while B1 reads pressed, off otherwise. Build, flash, run, and hold the button.",
+      "expect": "LD1 lights while you hold the button and goes out when you let go.",
+      "if_fails": "If LD1 stays on or off whatever you do, check the pull-down setting (step 1) and that B1 is the pin you read. If the level seems reversed, re-read the box above: pressed is high. Ask me for a hint if you are stuck."
+    },
+    {
+      "type": "step",
+      "do": "Now add `HAL_Delay(500);` as the last line of the loop (L01's half second) and build and run. Tap the button quickly several times, then hold it for a second.",
+      "expect": "Quick taps are often missed: the program is asleep inside `HAL_Delay` while the button goes down and up. Holding it works. Type below what you saw, in your own words.",
+      "if_fails": "If quick taps are never missed, make the delay longer (1000) and tap faster.",
+      "answer": {
+        "label": "What happened to quick taps with the 500 ms delay, and why",
+        "kind": "text"
+      }
+    },
+    {
+      "type": "explain",
+      "title": "Interrupts, in one clause each",
+      "body": [
+        "An **interrupt** is a signal that makes the processor stop what it is doing, run a short function, and then go back to where it was. Nothing in your loop has to ask.",
+        "The **vector table** is a list, kept at a fixed place in memory, with the address of the function for each interrupt. The processor looks up the right address by itself.",
+        "An **EXTI line** is the part of the chip that watches a pin for an edge (the change from low to high is a **rising edge**; high to low is a **falling edge**). PC13 is watched by line 13. The **NVIC** (the interrupt controller in the Arm core) decides which interrupt may run now; each one is numbered and can be switched on or off. In your project the number for line 13 is `EXTI13_IRQn` (24 in `stm32u575xx.h`, which I read in the L01 project; the line comes from RM0456, section 23.2.2).",
+        "The rule that goes with it: the interrupt function must be **short**. It sets a flag and returns. The real work waits in the main loop. A PLAN pitfall for this whole course: no `HAL_Delay` and no heavy work in an interrupt."
+      ]
+    },
+    {
+      "type": "video",
+      "required": true,
+      "when": "Needed, before step 5. It explains what happens to the program when an interrupt fires, which is what we do next.",
+      "id": "jP1JymlHUtc",
+      "title": "#16 Interrupts Part-1: What are interrupts, and how they work",
+      "channel": "Quantum Leaps, LLC",
+      "published": "2015-06-25",
+      "length_s": 958,
+      "why": "Miro Samek's course on embedded programming. His board is a Texas Instruments Tiva LaunchPad, not your ST board: watch for the ideas, not the clicks. It has no chapters. I opened the page and read the title, length and date; I have not watched it myself.",
+      "chapters": []
+    },
+    {
+      "type": "step",
+      "do": "Open `L02_button_exti.ioc` in CubeMX. Click PC13 and change `GPIO_Input` to `GPIO_EXTI13`. In System Core, GPIO, click PC13: set GPIO mode to rising edge trigger detection (the name in my memory of CubeMX is *External Interrupt Mode with Rising edge trigger detection*; pick the rising one) and keep Pull-down. Open the NVIC tab (still under System Core) and tick the **EXTI line13 interrupt** (name as I remember it). Generate Code.",
+      "expect": "`main.h` and `stm32u5xx_it.c` have changed: `stm32u5xx_it.c` now holds a function `EXTI13_IRQHandler`. The build still passes. Rising edge is the right one because the pin goes high when pressed (UM2861 7.6).",
+      "if_fails": "If the NVIC list has no EXTI13 entry, the pin is still in plain input mode. If the names differ slightly on your CubeMX, tell me what you see: I have not run this exact dialog."
+    },
+    {
+      "type": "step",
+      "do": "Read the chain, do not type yet. In `Core/Src/stm32u5xx_it.c` find `EXTI13_IRQHandler`. It calls `HAL_GPIO_EXTI_IRQHandler(B1_Pin)`. Open that function in `Drivers/STM32U5xx_HAL_Driver/Src/stm32u5xx_hal_gpio.c` (search the name) and find where it calls `HAL_GPIO_EXTI_Rising_Callback`. Then find that callback, near the end of the file.",
+      "expect": "You have followed the path: pin edge, `EXTI13_IRQHandler`, `HAL_GPIO_EXTI_IRQHandler`, `HAL_GPIO_EXTI_Rising_Callback`. The callback in the file is marked `__weak` and its body is empty (I read both in the L01 project).",
+      "if_fails": "If you cannot find `EXTI13_IRQHandler`, regenerate (step 5). In this HAL there are two callbacks, `..._Rising_Callback` and `..._Falling_Callback`, and no single `HAL_GPIO_EXTI_Callback`: older tutorials use the old name and it does nothing here."
+    },
+    {
+      "type": "explain",
+      "title": "`__weak`: how your function replaces ST's",
+      "body": [
+        "`__weak` marks a function as a default. If you write a function with exactly the same name and parameters somewhere else, the linker (the tool that joins the compiled files) uses yours and drops the weak one. So you write `void HAL_GPIO_EXTI_Rising_Callback(uint16_t GPIO_Pin)` in your own file, inside a `USER CODE` block. If you misspell the name, the weak empty version stays and nothing happens, with no error."
+      ]
+    },
+    {
+      "type": "video",
+      "required": false,
+      "when": "Optional, after step 6. Shows the vector table and the processor's side of it, for the chain you just read.",
+      "id": "O0Z1D6p7J5A",
+      "title": "#18 interrupts Part-3: How interrupts work on ARM Cortex-M?",
+      "channel": "Quantum Leaps, LLC",
+      "published": "2015-10-10",
+      "length_s": 927,
+      "why": "Miro Samek's course on embedded programming. His board is a Texas Instruments Tiva LaunchPad, not your ST board: watch for the ideas, not the clicks. It has no chapters. I opened the page and read the title, length and date; I have not watched it myself.",
+      "chapters": []
+    },
+    {
+      "type": "explain",
+      "title": "`volatile`: a variable the compiler must not assume",
+      "body": [
+        "The compiler makes your program faster by assuming a variable only changes when your code changes it. Your loop reads a flag; the interrupt sets it. The compiler cannot see that link, so it may read the flag once, keep it in a register (a storage cell inside the processor) and never look again: the loop would then wait forever.",
+        "Writing `volatile` in front of the type (`volatile uint8_t flag;`) tells the compiler: this can change without warning; read it from memory every time and do not remove the reads.",
+        "What it does **not** do (the notebook questions at the end of the lesson ask you about this): it does not make a change of several bytes happen as one piece, and it does not stop another piece of code running in between. For one byte set by an interrupt and read by the loop it is enough. A counter that both change needs care: here the interrupt only adds 1 and the loop only reads it, which is acceptable for a first lesson, and L11 does it properly."
+      ]
+    },
+    {
+      "type": "video",
+      "required": true,
+      "when": "Needed, before step 8. The `volatile` part is what you need; the preprocessor part (text replacement before the compiler runs) helps with `#define` lines you meet in `main.h`.",
+      "id": "5MzilJ2-MGY",
+      "title": "#5 Preprocessor and the \"volatile\" keyword in C",
+      "channel": "Quantum Leaps, LLC",
+      "published": "2013-02-18",
+      "length_s": 869,
+      "why": "Miro Samek's course on embedded programming. His board is a Texas Instruments Tiva LaunchPad, not your ST board: watch for the ideas, not the clicks. It has no chapters. I opened the page and read the title, length and date; I have not watched it myself.",
+      "chapters": []
+    },
+    {
+      "type": "step",
+      "do": "You write: declare a `volatile` flag and a `volatile` counter in `USER CODE BEGIN PV` (a block near the top of `main.c`, outside any function). Replace the polling code: in the callback `HAL_GPIO_EXTI_Rising_Callback`, placed in `USER CODE BEGIN 4` (below `main`), check that `GPIO_Pin == B1_Pin`, set the flag and add 1 to the counter. In the loop: if the flag is set, clear it and toggle LD1. Keep or remove `HAL_Delay`: try both and see.",
+      "expect": "One press toggles LD1 once, also with the delay in the loop (the flag waits for the loop). Sometimes one press toggles twice or not at all: that is the next step. Edits are only between `USER CODE` markers.",
+      "if_fails": "If nothing happens, check in order: the name of the callback is spelled exactly, the NVIC box is ticked, the callback is outside any function. Use the breakpoint from L01 on the first line of the callback to see whether it is reached. Ask me for a hint."
+    },
+    {
+      "type": "step",
+      "do": "Press the button 20 times, one clean press each, at a calm pace. Start a debug session, add the counter to the Variables view (or Watch) and read it after the 20th press. Do this three times (restart the program between).",
+      "expect": "The counter is 20 or more. The three runs may differ. If it is always exactly 20 on this board, say so: that is a result too.",
+      "if_fails": "If the counter does not change, see the if-not of step 8. To read a variable while the program runs you may need to pause it in the debugger (Pause button) and look.",
+      "answer": {
+        "label": "Presses I made, and the counter in each of the three runs (e.g. 20: 20, 23, 21)",
+        "kind": "text"
+      }
+    },
+    {
+      "type": "read",
+      "required": false,
+      "title": "A Guide to Debouncing, part 1 (Jack Ganssle, Internet Archive copy)",
+      "url": "https://web.archive.org/web/20250101023052/https://www.ganssle.com/debouncing.htm",
+      "source": "Jack Ganssle, 2004, revised until 2014; the live ganssle.com page now redirects to the site's index, so this is an archived copy",
+      "note": "Optional, before step 10. Scope pictures of how real switches flicker for some milliseconds. Read the first part, which describes the problem; it gives the idea of what the counter above might be telling you. Part 2 has code: you write your own, so skip it."
+    },
+    {
+      "type": "step",
+      "do": "OPTIONAL, with the logic analyser: connect one channel to PC13 on the ST morpho connector **CN11, pin 23**, and the analyser's ground to **CN11 pin 22** (a GND pin; pins 19 and 20 are also GND), from UM2861 Table 19 (section 8.2). The connector's pin holes are **not soldered by default** (section 8.2): you may need to push a probe lead into a hole or solder a header. Record in PulseView at a high sample rate for several seconds, press once, and zoom on the rising edge. Do not connect anything to a pin other than 3.3 V logic.",
+      "expect": "One press shows a rising edge, maybe with a few extra short pulses (bounce). Write below what you see, or write `no analyser` if you skipped this.",
+      "if_fails": "If nothing moves, check the ground lead first, then that the channel is the one you set to record. Never connect 5 V to these pins.",
+      "answer": {
+        "label": "Bounce seen on PC13? yes or no, how long it lasted (a figure in ms, or 'no analyser')",
+        "kind": "text"
+      }
+    },
+    {
+      "type": "explain",
+      "title": "Debounce in the main loop, not in the interrupt",
+      "body": [
+        "A mechanical button does not go cleanly from open to closed: for some milliseconds the contact can flicker, and each flicker can be a rising edge. The board's RC filter softens this; UM2861 itself says it may be removed. Your counter and, if you had one, the analyser, show what this board does. I am not telling you a number: your result is the answer.",
+        "A **time lockout** is a simple guard: after you accept a press, ignore every new flag for N milliseconds. `HAL_GetTick()` returns the number of milliseconds since start (the same SysTick count that `HAL_Delay` uses); store the tick of the last accepted press and compare. The check goes in the **main loop**, where the flag is read. The interrupt stays short.",
+        "Choose N from what you measured. Too small and bounce gets through; too large and a quick second press by a person is ignored (a person rarely presses twice within about 100 ms; that figure is my rough guess, not a source)."
+      ]
+    },
+    {
+      "type": "step",
+      "do": "You write: add the time lockout in the loop, with `HAL_GetTick()`, and a `static` or global `uint32_t` for the tick of the last accepted press. Pick N (as a named constant, not a bare number). Repeat the 20-press test, three runs.",
+      "expect": "LD1 toggles exactly once per press, and a counter that counts only accepted presses reads 20 each time. (The interrupt counter from step 8 can still read more: that is the bounce you removed.)",
+      "if_fails": "If a press toggles twice, N is too small; if quick presses are lost, N is too big. A 32-bit tick count wraps after about 49 days: subtracting (`now - last`) still works with unsigned types, so write it as a subtraction. Ask me for a hint.",
+      "answer": {
+        "label": "N chosen (ms), and the accepted count and raw interrupt count in each of the three runs",
+        "kind": "text"
+      }
+    },
+    {
+      "type": "explain",
+      "title": "Extra: what HAL hides, and a register called BSRR",
+      "body": [
+        "Each GPIO port has a block of **registers**: cells in the chip's address space that you read and write like variables, but each bit drives hardware. In `stm32u575xx.h` the struct `GPIO_TypeDef` lists them: `IDR` (input data, read it to see the pins), `ODR` (output data), `BSRR` (bit set/reset register), and more.",
+        "**BSRR** changes pins without a read-modify-write. A 1 in the **low 16 bits** sets that pin high; a 1 in the **high 16 bits** (bit 16 + n) sets pin n low; a 0 does nothing. So `GPIOC->BSRR = (1U << 7);` sets PC7 high, and `GPIOC->BSRR = (1U << (7 + 16));` sets it low. (Register name checked in `stm32u575xx.h`; the bit meaning is from the RM0456 GPIO chapter, register GPIO_BSRR: confirm it there.)",
+        "`HAL_GPIO_TogglePin` in the HAL source does exactly this: it reads `ODR`, then writes `BSRR` with the pins that were high in the high half and the pins that were low in the low half. Open it and see (`stm32u5xx_hal_gpio.c`, search `HAL_GPIO_TogglePin`)."
+      ]
+    },
+    {
+      "type": "step",
+      "do": "Extra: in the loop, toggle LD1 on a press with your own code instead of `HAL_GPIO_TogglePin`: write `GPIOC->BSRR` yourself (you may read `GPIOC->ODR` to know the current state). Build and check the press toggles LD1 as before.",
+      "expect": "LD1 toggles once per press with no HAL call for the toggle.",
+      "if_fails": "If LD1 only goes on and never off, you wrote only the low half of the register. Ask me for a hint.",
+      "answer": {
+        "label": "What does HAL_GPIO_TogglePin write to BSRR (in words)? What did you learn about why HAL hides register access?",
+        "kind": "text"
+      }
+    },
+    {
+      "type": "step",
+      "do": "Build once more; read the FLASH and RAM use in the memory table (L01 step 6 showed where). Commit your code: `feat(L02): button interrupt with software lockout`, with the ledger line `Finding:` (what N you chose and why) or `Ledger: none — lesson exercise code` if you prefer.",
+      "expect": "The build has no error or warning from your lines, `git diff` shows changes only between USER CODE markers, and the commit succeeds.",
+      "if_fails": "If a line of yours is outside the markers, regeneration will delete it: move it inside.",
+      "answer": {
+        "label": "RAM and FLASH used, from the memory table",
+        "kind": "text",
+        "unit": "bytes"
+      }
+    },
+    {
+      "type": "read",
+      "required": false,
+      "title": "Learn C++ 14.2: introduction to classes",
+      "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-classes/",
+      "source": "learncpp.com",
+      "note": "Optional, any time. Reading only, no exercise: this is where the lesson on `struct` against `class` starts. It is the language topic of this lesson; the code stays plain C for now."
+    },
+    {
+      "type": "read",
+      "required": false,
+      "title": "C++ Core Guidelines C.2: class or struct",
+      "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#Rc-struct",
+      "source": "isocpp.org, the C++ Core Guidelines",
+      "note": "Optional, any time, after the Learn C++ page. One rule: use class if the data has an invariant (something that must always be true), struct if the members vary independently. Search the page for C.2."
+    },
+    {
+      "type": "step",
+      "do": "Last: write what you learned in the field below. Then ask the notebook the questions at the end, and note anything it said that you did not expect. The README is written from your fields; you do not edit it.",
+      "expect": "Three or four sentences in your own words.",
+      "answer": {
+        "label": "What you learned: why polling missed presses, what the interrupt chain is, what volatile does, what the lockout does",
+        "kind": "text"
+      }
+    }
+  ],
+  "files_to_fill": [
+    {
+      "path": "lessons/L02_button_exti/Core/Src/main.c",
+      "kind": "edit",
+      "what": "Only inside USER CODE blocks: the volatile flag and counter, the HAL_GPIO_EXTI_Rising_Callback, and the loop that reads the flag, applies the lockout and toggles LD1.",
+      "check": "git diff shows changes only between markers; after a second Generate Code the button still toggles LD1."
+    },
+    {
+      "path": "lessons/L02_button_exti/README.md",
+      "kind": "generated",
+      "what": "Written by Claude from the fields you filled in on this page. You do not edit it.",
+      "check": "The answer fields of the steps are filled in."
+    }
+  ],
+  "ask_notebook": [
+    "What does the keyword volatile in C guarantee, and what does it not guarantee?",
+    "Why does a variable shared between an interrupt handler and the main loop need volatile?",
+    "Why should an interrupt handler be short, and what is the usual way to hand work to the main loop?",
+    "What is switch bounce, and what are the common ways to deal with it in hardware and in firmware?"
+  ]
+}
