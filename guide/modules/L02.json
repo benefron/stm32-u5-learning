@@ -111,7 +111,7 @@
       "type": "explain",
       "title": "`__weak`: how your function replaces ST's",
       "body": [
-        "`__weak` marks a function as a default. If you write a function with exactly the same name and parameters somewhere else, the linker (the tool that joins the compiled files) uses yours and drops the weak one. So you write `void HAL_GPIO_EXTI_Rising_Callback(uint16_t GPIO_Pin)` in your own file, inside a `USER CODE` block. If you misspell the name, the weak empty version stays and nothing happens, with no error."
+        "`__weak` marks a function as a default. If you write a function with exactly the same name and parameters somewhere else, the linker (the tool that joins the compiled files) uses yours and drops the weak one. So you write `void HAL_GPIO_EXTI_Rising_Callback(uint16_t GPIO_Pin)` in your own file, inside a `USER CODE` block (in your `main.c` that is block 0, above `main()`). If you misspell the name, the weak empty version stays and nothing happens, with no error."
       ]
     },
     {
@@ -138,7 +138,7 @@
     {
       "type": "video",
       "required": true,
-      "when": "Needed, before step 8. The `volatile` part is what you need; the preprocessor part (text replacement before the compiler runs) helps with `#define` lines you meet in `main.h`.",
+      "when": "Needed, before step 7. The `volatile` part is what you need; the preprocessor part (text replacement before the compiler runs) helps with `#define` lines you meet in `main.h`.",
       "id": "5MzilJ2-MGY",
       "title": "#5 Preprocessor and the \"volatile\" keyword in C",
       "channel": "Quantum Leaps, LLC",
@@ -149,15 +149,15 @@
     },
     {
       "type": "step",
-      "do": "You write: declare a `volatile` flag and a `volatile` counter in `USER CODE BEGIN PV` (a block near the top of `main.c`, outside any function). Replace the polling code: in the callback `HAL_GPIO_EXTI_Rising_Callback`, placed in `USER CODE BEGIN 4` (below `main`), check that `GPIO_Pin == B1_Pin`, set the flag and add 1 to the counter. In the loop: if the flag is set, clear it and toggle LD1. Keep or remove `HAL_Delay`: try both and see.",
-      "expect": "One press toggles LD1 once, also with the delay in the loop (the flag waits for the loop). Sometimes one press toggles twice or not at all: that is the next step. Edits are only between `USER CODE` markers.",
-      "if_fails": "If nothing happens, check in order: the name of the callback is spelled exactly, the NVIC box is ticked, the callback is outside any function. Use the breakpoint from L01 on the first line of the callback to see whether it is reached. Ask me for a hint."
+      "do": "The idea: the interrupt must stay short, so it only leaves a note, and the loop does the work. The **note** is a variable called a flag: 0 means nothing happened, 1 means the button was pressed. You write three pieces. (a) **Declare** two `volatile` variables, for example `volatile uint8_t button_flag = 0;` and `volatile uint32_t press_count = 0;`, between `/* USER CODE BEGIN PV */` and `/* USER CODE END PV */` near the top of `main.c` (that block is for variables). (b) **Write the callback**, the function ST's HAL calls when the rising edge arrives. Put it between `/* USER CODE BEGIN 0 */` and `/* USER CODE END 0 */` (just above `main()`; this block is for your own functions). It is named exactly `void HAL_GPIO_EXTI_Rising_Callback(uint16_t GPIO_Pin)`. Inside, check `GPIO_Pin == B1_Pin`, set the flag to 1 and add 1 to the counter. (c) **In the loop** (`USER CODE BEGIN 3`), replace the polling code: if the flag is 1, set it back to 0 and toggle LD1 with `HAL_GPIO_TogglePin`. Keep `HAL_Delay(500)` in the loop and see that it no longer loses presses; then try without it.",
+      "expect": "One press toggles LD1 once, also with the 500 ms delay in the loop: the flag waits until the loop gets to it. Occasionally one press toggles twice or not at all: that is the next steps. All your edits are between USER CODE markers.",
+      "if_fails": "If nothing happens, check in order: the callback name is spelled exactly (a wrong name compiles without error and the empty ST version stays), the callback is outside any function, and the NVIC box from step 5 is ticked. Put a breakpoint on the first line of the callback (as in L01) to see whether it is reached. There is no `USER CODE BEGIN 4` in this `main.c`: use block 0 as written above. Ask me for a hint."
     },
     {
       "type": "step",
       "do": "Press the button 20 times, one clean press each, at a calm pace. Start a debug session, add the counter to the Variables view (or Watch) and read it after the 20th press. Do this three times (restart the program between).",
       "expect": "The counter is 20 or more. The three runs may differ. If it is always exactly 20 on this board, say so: that is a result too.",
-      "if_fails": "If the counter does not change, see the if-not of step 8. To read a variable while the program runs you may need to pause it in the debugger (Pause button) and look.",
+      "if_fails": "If the counter does not change, see the if-not of step 7. To read a variable while the program runs you may need to pause it in the debugger (Pause button) and look.",
       "answer": {
         "label": "Presses I made, and the counter in each of the three runs (e.g. 20: 20, 23, 21)",
         "kind": "text"
@@ -213,7 +213,7 @@
     {
       "type": "step",
       "do": "OPTIONAL: in CubeMX click PF3 and set it to `GPIO_EXTI3`, give it the user label `B2`; in System Core, GPIO set it to rising edge with `Pull-down`; in the NVIC tab tick the **EXTI line3 interrupt** (names as I remember them). Generate Code. In `HAL_GPIO_EXTI_Rising_Callback` add a second branch for `GPIO_Pin == B2_Pin` with its own `volatile` counter (no lockout on this one). Wire the button as in the box above. Press it 20 times, three runs, and read the new counter.",
-      "expect": "Both buttons work. The new counter reads 20 or more. Write below whether it differs from the board button's raw count in step 9, and by how much.",
+      "expect": "Both buttons work. The new counter reads 20 or more. Write below whether it differs from the board button's raw count in step 8, and by how much.",
       "if_fails": "If nothing counts, check that the NVIC box for line 3 is ticked and that the button's legs sit on CN8 pins 7 and 14 (pins 12 and 16 are other signals). This step is not needed for anything later: skip it if it fights you.",
       "answer": {
         "label": "Raw interrupt counts of the external button in three runs of 20 presses (or 'skipped'), against the board button's",
