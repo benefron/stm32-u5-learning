@@ -42,6 +42,9 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
+volatile uint32_t button_press_count = 0;  // Counter for button presses
+volatile uint32_t button_press_flag = 0;   // Flag to indicate a button press has occurred
+
 
 /* USER CODE END PV */
 
@@ -56,6 +59,15 @@ static void MX_ICACHE_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+void HAL_GPIO_EXTI_Rising_Callback(uint16_t GPIO_Pin)
+{
+  if (GPIO_Pin == B1_Pin)
+  {
+    button_press_flag = 1;
+    button_press_count ++;
+  }
+
+}
 
 /* USER CODE END 0 */
 
@@ -93,9 +105,11 @@ int main(void)
   MX_GPIO_Init();
   MX_ICACHE_Init();
   /* USER CODE BEGIN 2 */
-
+  uint32_t last_press = 0;
+  uint32_t bounce_delay =200;
   /* USER CODE END 2 */
-
+  // Variable to store the timestamp of the last button press
+  
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
@@ -103,6 +117,22 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    if (button_press_flag == 1)
+    {
+      button_press_flag = 0;  // Reset the flag
+      uint32_t button_press_time = HAL_GetTick();  // Get the current tick count
+        // Variable to store the timestamp of the last processed button press
+      
+      if ((button_press_time - last_press) > bounce_delay)  // Check if 200 ms have passed since the last press
+      {
+        // Handle button press event
+        // For example, toggle an LED or perform another action
+        HAL_GPIO_TogglePin(LD1_GPIO_Port, LD1_Pin);  // Toggle the LED state
+        
+        last_press = HAL_GetTick();
+      }
+    }
+
   }
   /* USER CODE END 3 */
 }
@@ -229,7 +259,7 @@ static void MX_GPIO_Init(void)
 
   /*Configure GPIO pin : B1_Pin */
   GPIO_InitStruct.Pin = B1_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
   GPIO_InitStruct.Pull = GPIO_PULLDOWN;
   HAL_GPIO_Init(B1_GPIO_Port, &GPIO_InitStruct);
 
@@ -247,6 +277,10 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   GPIO_InitStruct.Alternate = GPIO_AF7_USART1;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+  /* EXTI interrupt init*/
+  HAL_NVIC_SetPriority(EXTI13_IRQn, 0, 0);
+  HAL_NVIC_EnableIRQ(EXTI13_IRQn);
 
   /* USER CODE BEGIN MX_GPIO_Init_2 */
 
