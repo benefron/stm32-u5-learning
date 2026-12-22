@@ -129,6 +129,14 @@ restore a trailer-born one. Mark it `SUPERSEDED` instead.
 <!-- newest first; ledger-sync.sh inserts directly below this marker -->
 <!-- ENTRIES_START -->
 
+## F-c4495ac · STANDING · finding · - · 2026-12-22
+three runs of 20 presses of the board button gave raw interrupt counts of 20, 20, 20, so no bounce was seen on it
+→ commit b83da9b
+
+## D-3b99691 · CLOSED · decision · - · 2026-12-22
+Claude reads RAM and flash from its own build for each lesson's Numbers table; guide modules stop asking the learner for them
+→ commit b83da9b
+
 ## F-d7bde0d · CLOSED · finding · guide/modules · 2026-12-22
 L02 step 7 named a USER CODE block that CubeMX did not generate; block 0 above main() is used instead
 → commit ca657f2
