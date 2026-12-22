@@ -1,0 +1,441 @@
+{
+ "about": "Learning sources per lesson. status 'opened' means the page or file was opened and read on the date given in 'checked'; 'unconfirmed' means it was seen only in a search result or a list, and must be opened before it enters the guide. 'notebook' names the NotebookLM notebook that holds it: 'ground truth' (official ST and Arm documents, for facts) or 'explanations' (STM32U5 Low-Power Design and Signal Processing, never for facts).",
+ "checked": "2026-12-22",
+ "lessons": {
+  "L00": [
+   {
+    "title": "ST STM32U5 workshop 02: homework and installation verification",
+    "url": "https://www.youtube.com/watch?v=bmXRWJN1LVM",
+    "status": "opened",
+    "notebook": "explanations",
+    "note": "opened in G2 (2026-12-07); in the L00 module"
+   },
+   {
+    "title": "ST community: CMake integration in STM32CubeMX and usage in STM32CubeIDE for VS Code",
+    "url": "https://community.st.com/stm32-mcus-60/cmake-integration-in-stm32cubemx-and-usage-in-stm32cubeide-for-visual-studio-code-158397",
+    "status": "opened",
+    "note": "in the L00 module"
+   },
+   {
+    "title": "ST-LINK firmware upgrade (STSW-LINK007)",
+    "url": "https://www.st.com/en/development-tools/stsw-link007.html",
+    "status": "opened",
+    "note": "in the L00 module"
+   },
+   {
+    "title": "UM2861: NUCLEO-U575ZI-Q board user manual",
+    "url": "https://www.st.com/resource/en/user_manual/um2861-stm32u5-nucleo144-board-mb1549-stmicroelectronics.pdf",
+    "status": "opened",
+    "notebook": "ground truth",
+    "note": "in the L00 and L01 modules"
+   },
+   {
+    "title": "ST community: STM32Cube for VS Code extension v2.0.0 or newer",
+    "url": "",
+    "status": "unconfirmed",
+    "note": "named in the course table; no link yet"
+   },
+   {
+    "title": "TechnikWeber/stm32-workflow",
+    "url": "https://github.com/TechnikWeber/stm32-workflow",
+    "status": "opened",
+    "notebook": "explanations",
+    "note": "in the L01 module"
+   }
+  ],
+  "L01": [
+   {
+    "title": "DigiKey (Shawn Hymel): Getting started with STM32 and Nucleo, part 1",
+    "url": "https://www.youtube.com/watch?v=hyZS2p1tW-g",
+    "status": "opened",
+    "notebook": "explanations",
+    "note": "2019, other board and tool; in the L01 module"
+   },
+   {
+    "title": "cppreference: fixed width integer types",
+    "url": "https://en.cppreference.com/w/cpp/types/integer",
+    "status": "opened",
+    "note": "in the L01 module"
+   }
+  ],
+  "L02": [
+   {
+    "title": "Notebook source: STM32 Embedded C HAL Development Skill Guide",
+    "url": "",
+    "status": "opened",
+    "notebook": "explanations",
+    "note": "a notebook source, not a web page"
+   },
+   {
+    "title": "Learn C++ 14.2: introduction to classes (struct vs class)",
+    "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-classes/",
+    "status": "unconfirmed"
+   },
+   {
+    "title": "C++ Core Guidelines C.2: use class if the class has an invariant, struct if the data members can vary independently",
+    "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#Rc-struct",
+    "status": "unconfirmed"
+   }
+  ],
+  "L03": [
+   {
+    "title": "ST: STM32Cube tools in practice (playlist; clock chapter)",
+    "url": "https://www.youtube.com/playlist?list=PLnMKNibPkDnE3c_Ja734geXtlifXE5oaN",
+    "status": "unconfirmed",
+    "note": "title confirmed 2026-12-22, not watched"
+   },
+   {
+    "title": "ST STM32U5 online training: clock controller (RCC)",
+    "url": "",
+    "status": "unconfirmed",
+    "note": "no link yet"
+   },
+   {
+    "title": "Learn C++ 12.3: lvalue references",
+    "url": "https://www.learncpp.com/cpp-tutorial/lvalue-references/",
+    "status": "unconfirmed"
+   },
+   {
+    "title": "RM0456 section 75.6: DWT cycle counter (TRCENA bit)",
+    "url": "",
+    "status": "opened",
+    "notebook": "ground truth",
+    "note": "in the notebook as RM0456 part 9"
+   }
+  ],
+  "L04": [
+   {
+    "title": "MaJerle: STM32 USART/UART DMA RX and TX",
+    "url": "https://github.com/MaJerle/stm32-usart-uart-dma-rx-tx",
+    "status": "unconfirmed",
+    "note": "pattern; older HAL names"
+   },
+   {
+    "title": "cppreference: language linkage (extern \"C\")",
+    "url": "https://en.cppreference.com/w/cpp/language/language_linkage",
+    "status": "opened",
+    "notebook": "explanations",
+    "note": "added 2026-12-22"
+   },
+   {
+    "title": "GCC manual: C++ dialect options (-fno-rtti, -fno-threadsafe-statics)",
+    "url": "https://gcc.gnu.org/onlinedocs/gcc/C_002b_002b-Dialect-Options.html",
+    "status": "opened",
+    "notebook": "explanations",
+    "note": "added 2026-12-22"
+   },
+   {
+    "title": "GCC manual: code generation options (-fexceptions)",
+    "url": "https://gcc.gnu.org/onlinedocs/gcc/Code-Gen-Options.html",
+    "status": "opened",
+    "notebook": "explanations",
+    "note": "NotebookLM could not fetch it; the entry is in the notebook as a quoted text source"
+   },
+   {
+    "title": "Kris Jusiak: C++ to the RISCue! A practical guide for embedded C++20 (CppCon 2021)",
+    "url": "https://www.youtube.com/watch?v=2Bi8SiVwyQA",
+    "status": "unconfirmed",
+    "note": "title confirmed; NotebookLM refused the video"
+   }
+  ],
+  "L05": [
+   {
+    "title": "ST: STM32Cube tools in practice (playlist)",
+    "url": "https://www.youtube.com/playlist?list=PLnMKNibPkDnE3c_Ja734geXtlifXE5oaN",
+    "status": "unconfirmed",
+    "note": "title confirmed 2026-12-22, not watched"
+   },
+   {
+    "title": "Phil's Lab #136: STM32 + RGB LEDs firmware tutorial (TIM + DMA)",
+    "url": "https://www.youtube.com/watch?v=MqbJTj0Cw6o",
+    "status": "unconfirmed",
+    "note": "maybe; title confirmed 2026-12-22, not watched"
+   },
+   {
+    "title": "Kormányos, Real-Time C++, section 5.1 (templates)",
+    "url": "",
+    "status": "unconfirmed",
+    "note": "book"
+   }
+  ],
+  "L06": [
+   {
+    "title": "ST STM32U5 online training: Analog ADC DAC",
+    "url": "https://www.youtube.com/watch?v=iAucCnMAF9s",
+    "status": "unconfirmed",
+    "note": "title confirmed 2026-12-22, not watched"
+   },
+   {
+    "title": "AN2834: how to optimize the ADC accuracy in STM32 MCUs",
+    "url": "https://st.com/resource/en/application_note/cd00211314-how-to-optimize-the-adc-accuracy-in-the-stm32-mcus-stmicroelectronics.pdf",
+    "status": "unconfirmed",
+    "notebook": "explanations",
+    "note": "in the explanations notebook"
+   },
+   {
+    "title": "DS13737 table 15: ADC1 (14-bit) and ADC4 (12-bit), no ADC2",
+    "url": "",
+    "status": "opened",
+    "notebook": "ground truth"
+   }
+  ],
+  "L07": [
+   {
+    "title": "ST STM32U5 workshop 06: GPDMA configuration in STM32CubeMX",
+    "url": "https://www.youtube.com/watch?v=jKOhRfb3gvk",
+    "status": "unconfirmed",
+    "notebook": "explanations",
+    "note": "title confirmed 2026-12-22, not watched"
+   },
+   {
+    "title": "ST STM32U5 workshop 08: GPDMA with timer trigger and USART node",
+    "url": "https://www.youtube.com/watch?v=_hX6pN2jgYM",
+    "status": "unconfirmed",
+    "notebook": "explanations",
+    "note": "title confirmed 2026-12-22, not watched"
+   },
+   {
+    "title": "AN5593: how to use the GPDMA for STM32 MCUs",
+    "url": "https://www.st.com/resource/en/application_note/an5593-how-to-use-the-gpdma-for-stm32-mcus-stmicroelectronics.pdf",
+    "status": "opened",
+    "notebook": "ground truth",
+    "note": "read as a notebook source"
+   },
+   {
+    "title": "MaJerle: STM32U5 UART with DMA",
+    "url": "https://stm32f4-discovery.net/2022/08/stm32u5-uart-with-dma/",
+    "status": "unconfirmed",
+    "notebook": "explanations"
+   },
+   {
+    "title": "ControllersTech: STM32 ADC tutorial part 4, multiple channels with DMA in circular mode",
+    "url": "https://www.youtube.com/watch?v=Re60MW2xNmM",
+    "status": "unconfirmed",
+    "note": "older style; title confirmed 2026-12-22, not watched"
+   },
+   {
+    "title": "C++ Core Guidelines CP.200: use volatile only to talk to non-C++ memory",
+    "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#Rconc-volatile2",
+    "status": "unconfirmed"
+   }
+  ],
+  "L08": [
+   {
+    "title": "ControllersTech: ADC external trigger source selection",
+    "url": "https://controllerstech.com/stm32-adc-part-7-external-trigger-source-selection/",
+    "status": "unconfirmed",
+    "note": "other chip families"
+   },
+   {
+    "title": "ST community: STM32U5A5 ADC to SRAM via GPDMA linked list",
+    "url": "",
+    "status": "unconfirmed",
+    "note": "no link yet"
+   }
+  ],
+  "L09": [
+   {
+    "title": "CMSIS-DSP real FFT scaling (arm_rfft_fast_f32, arm_rfft_q15): Arm's source comments and format tables, transcribed",
+    "url": "https://github.com/ARM-software/CMSIS-DSP/tree/main/Documentation/Doxygen/src/images",
+    "status": "opened",
+    "notebook": "ground truth",
+    "note": "text source added 2026-12-22; it also holds a Mac measurement that disagrees with Arm's q15 table by one bit, to be checked on the board"
+   },
+   {
+    "title": "CMSIS-DSP V1.10.0 documentation",
+    "url": "",
+    "status": "opened",
+    "notebook": "ground truth",
+    "note": "a notebook source"
+   }
+  ],
+  "L10": [
+   {
+    "title": "MaJerle: STM32, VS Code and CMake tutorial",
+    "url": "https://github.com/MaJerle/stm32-cube-cmake-vscode",
+    "status": "unconfirmed",
+    "notebook": "explanations",
+    "note": "older"
+   },
+   {
+    "title": "Firmtronics: VS Code STM32 macOS CMake project",
+    "url": "https://www.youtube.com/watch?v=JogKig9NUiM",
+    "status": "unconfirmed",
+    "notebook": "explanations",
+    "note": "title confirmed 2026-12-22, not watched"
+   },
+   {
+    "title": "ST: STM32Cube for VS Code, from installation to debugging",
+    "url": "https://www.youtube.com/watch?v=aWMni01XGeI",
+    "status": "unconfirmed",
+    "notebook": "explanations",
+    "note": "title confirmed 2026-12-22, not watched"
+   },
+   {
+    "title": "ST: Developing with STM32CubeIDE for VS Code, part 1",
+    "url": "https://www.youtube.com/watch?v=1UZMAHAK3Ts",
+    "status": "unconfirmed",
+    "notebook": "explanations",
+    "note": "title confirmed 2026-12-22, not watched"
+   },
+   {
+    "title": "Memfault Interrupt: embedded C/C++ unit testing with mocks",
+    "url": "https://interrupt.memfault.com/blog/unit-test-mocking",
+    "status": "unconfirmed",
+    "notebook": "explanations"
+   },
+   {
+    "title": "Ben Saks: Simulating low-level hardware devices in C++ (CppCon 2022)",
+    "url": "https://www.youtube.com/watch?v=zqHvN8xpuKY",
+    "status": "unconfirmed",
+    "note": "title confirmed 2026-12-22"
+   }
+  ],
+  "L11": [
+   {
+    "title": "Miro Samek, Modern Embedded Systems Programming #20: race conditions",
+    "url": "https://youtu.be/3ha72Y8pyD4",
+    "status": "unconfirmed",
+    "note": "title confirmed 2026-12-22, not watched"
+   },
+   {
+    "title": "Miro Samek, Modern Embedded Systems Programming #21: foreground-background architecture (superloop)",
+    "url": "https://youtu.be/AoLLKbvEY8Q",
+    "status": "unconfirmed",
+    "note": "title confirmed 2026-12-22, not watched"
+   },
+   {
+    "title": "Erik Rigtorp: optimizing a ring buffer for throughput",
+    "url": "https://rigtorp.se/ringbuffer/",
+    "status": "unconfirmed",
+    "notebook": "explanations"
+   },
+   {
+    "title": "embeddedsoft.net: lock-free ring buffers",
+    "url": "",
+    "status": "unconfirmed",
+    "note": "unknown author; cross-check with Arm documents"
+   },
+   {
+    "title": "RM0456 section 9.3: data cache serves external memory only",
+    "url": "",
+    "status": "opened",
+    "notebook": "ground truth"
+   }
+  ],
+  "L12": [
+   {
+    "title": "J. O. Smith, Spectral Audio Signal Processing: overlap-add STFT processing",
+    "url": "https://ccrma.stanford.edu/~jos/sasp/Overlap_Add_OLA_STFT_Processing.html",
+    "status": "opened",
+    "notebook": "explanations",
+    "note": "added 2026-12-22"
+   },
+   {
+    "title": "J. O. Smith: COLA examples (windows that add up to a constant at a given hop)",
+    "url": "https://ccrma.stanford.edu/~jos/sasp/COLA_Examples.html",
+    "status": "opened",
+    "notebook": "explanations",
+    "note": "added 2026-12-22"
+   },
+   {
+    "title": "J. O. Smith: choice of WOLA window (window applied twice: root-Hann)",
+    "url": "https://ccrma.stanford.edu/~jos/sasp/Choice_WOLA_Window.html",
+    "status": "opened",
+    "notebook": "explanations",
+    "note": "added 2026-12-22"
+   },
+   {
+    "title": "CMSIS-DSP real FFT scaling: the inverse arm_rfft_fast_f32 divides by N",
+    "url": "",
+    "status": "opened",
+    "notebook": "ground truth",
+    "note": "same text source as L09; checked on a Mac: forward then inverse returned the input to 2.4e-7"
+   }
+  ],
+  "L13": [
+   {
+    "title": "AN5652: how to optimize power consumption on STM32U5 MCUs (Rev 3)",
+    "url": "https://www.st.com/resource/en/application_note/an5652-how-to-optimize-power-consumption-on-stm32u5-mcus-stmicroelectronics.pdf",
+    "status": "opened",
+    "notebook": "ground truth",
+    "note": "uploaded as a file 2026-12-22"
+   },
+   {
+    "title": "AN5645: STM32U5 series power optimization using LPBAM (Rev 1)",
+    "url": "https://www.st.com/resource/en/application_note/an5645-stm32u5-series-power-optimization-using-lpbam-stmicroelectronics.pdf",
+    "status": "opened",
+    "notebook": "ground truth",
+    "note": "added 2026-12-22"
+   },
+   {
+    "title": "AN5816: how to build an LPBAM application on STM32U5 MCUs using STM32CubeMX",
+    "url": "https://www.st.com/resource/en/application_note/an5816-how-to-build-a-lpbam-application-on-stm32u5-mcus-using-stm32cubemx-stmicroelectronics.pdf",
+    "status": "unconfirmed",
+    "notebook": "explanations"
+   },
+   {
+    "title": "ST: STM32CubeMX LPBAM module in practice, 1: introduction and theory",
+    "url": "https://www.youtube.com/watch?v=JchJbXC2Gvc",
+    "status": "unconfirmed",
+    "notebook": "explanations",
+    "note": "title confirmed 2026-12-22, not watched"
+   },
+   {
+    "title": "ST STM32U5 workshop 14: LPBAM in practice, coding and run",
+    "url": "https://www.youtube.com/watch?v=tAOwcGIJKnE",
+    "status": "unconfirmed",
+    "notebook": "explanations",
+    "note": "title confirmed 2026-12-22, not watched"
+   },
+   {
+    "title": "ST wiki: power consumption measurement",
+    "url": "https://wiki.st.com/stm32mcu/wiki/Power_consumption_measurement",
+    "status": "unconfirmed"
+   },
+   {
+    "title": "ST: STM32CubeMonitor-Power in practice",
+    "url": "https://www.youtube.com/watch?v=COOi_BiPE5U",
+    "status": "unconfirmed",
+    "notebook": "explanations",
+    "note": "title confirmed 2026-12-22, not watched"
+   },
+   {
+    "title": "ST community: STM32U5 ADC4, DMA and analog watchdog at the same time",
+    "url": "",
+    "status": "opened",
+    "notebook": "explanations",
+    "note": "read before L13; in the explanations notebook"
+   }
+  ]
+ },
+ "not_placed": [
+  {
+   "title": "ST STM32U5 online training PDFs: DMA overview, ADC-DAC, power management, LPBAM",
+   "url": "",
+   "status": "unconfirmed",
+   "note": "some are in the explanations notebook"
+  },
+  {
+   "title": "ST stm32u5-classic-coremw-apps (USB serial example for this board)",
+   "url": "https://github.com/STMicroelectronics/stm32u5-classic-coremw-apps",
+   "status": "unconfirmed"
+  },
+  {
+   "title": "Ben Saks: constexpr talk",
+   "url": "",
+   "status": "unconfirmed",
+   "note": "no link yet"
+  },
+  {
+   "title": "Tools: PulseView (sigrok)",
+   "url": "https://sigrok.org/wiki/PulseView",
+   "status": "unconfirmed"
+  },
+  {
+   "title": "Tools: Orbuculum (SWO trace)",
+   "url": "https://github.com/orbcode/orbuculum",
+   "status": "unconfirmed"
+  }
+ ]
+}
