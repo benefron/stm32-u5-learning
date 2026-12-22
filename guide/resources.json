@@ -109,6 +109,13 @@
     "status": "opened",
     "notebook": "ground truth",
     "note": "Table 19 read through the ground-truth notebook 2026-12-22"
+   },
+   {
+    "title": "UM2861 Table 16 (CN8): pin 14 = D49 = PF3, pin 7 = 3V3, pins 11 and 13 = GND",
+    "url": "https://www.st.com/resource/en/user_manual/um2861-stm32u5-nucleo144-board-mb1549-stmicroelectronics.pdf",
+    "status": "opened",
+    "notebook": "ground truth",
+    "note": "read through the ground-truth notebook 2026-12-22; in the L02 module"
    }
   ],
   "L03": [

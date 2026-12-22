@@ -202,6 +202,26 @@
     },
     {
       "type": "explain",
+      "title": "Extra: a bare button on a Zio pin",
+      "body": [
+        "The board's own button has an RC filter (UM2861 7.6) that may hide bounce. A button you wire yourself has none, so it may bounce more. I have not measured either: this extra lets you compare. It is **optional**; skip it if you have no button.",
+        "Your board has the Zio sockets (the Arduino-style female headers) but no pins on the morpho headers, so the external button goes on a Zio pin. From UM2861 Table 16 (section 8.1), connector **CN8**: **pin 14 is D49, the chip pin PF3**, listed as a plain I/O pin with no other function; **pin 7 is 3V3**; **pins 11 and 13 are GND**. Use the **3V3** pin for the button, never the 5V pin below it: the pins work at 3.3 V only.",
+        "PF3 is pin 3 of its port, so it uses **EXTI line 3**, a different line from the board button's line 13. Two pins cannot share one interrupt line if their pin numbers are equal, which is why I chose PF3 and not a pin numbered 13 (the board button) or 7 (LD1).",
+        "Wiring: one leg of the button to CN8 pin 7 (3V3), the other leg to CN8 pin 14 (PF3). The pin's internal **pull-down** (a resistor inside the chip that pulls it to ground) keeps it low when the button is open. Pressed, the pin reads high, like the board button."
+      ]
+    },
+    {
+      "type": "step",
+      "do": "OPTIONAL: in CubeMX click PF3 and set it to `GPIO_EXTI3`, give it the user label `B2`; in System Core, GPIO set it to rising edge with `Pull-down`; in the NVIC tab tick the **EXTI line3 interrupt** (names as I remember them). Generate Code. In `HAL_GPIO_EXTI_Rising_Callback` add a second branch for `GPIO_Pin == B2_Pin` with its own `volatile` counter (no lockout on this one). Wire the button as in the box above. Press it 20 times, three runs, and read the new counter.",
+      "expect": "Both buttons work. The new counter reads 20 or more. Write below whether it differs from the board button's raw count in step 9, and by how much.",
+      "if_fails": "If nothing counts, check that the NVIC box for line 3 is ticked and that the button's legs sit on CN8 pins 7 and 14 (pins 12 and 16 are other signals). This step is not needed for anything later: skip it if it fights you.",
+      "answer": {
+        "label": "Raw interrupt counts of the external button in three runs of 20 presses (or 'skipped'), against the board button's",
+        "kind": "text"
+      }
+    },
+    {
+      "type": "explain",
       "title": "Extra: what HAL hides, and a register called BSRR",
       "body": [
         "Each GPIO port has a block of **registers**: cells in the chip's address space that you read and write like variables, but each bit drives hardware. In `stm32u575xx.h` the struct `GPIO_TypeDef` lists them: `IDR` (input data, read it to see the pins), `ODR` (output data), `BSRR` (bit set/reset register), and more.",
