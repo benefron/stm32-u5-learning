@@ -84,4 +84,5 @@ Do not hand-edit between the markers.
 | 2026-12-17 | D-da6b76a | [plan] every lesson README carries a Numbers table: cycles, latency, RAM, flash and current, n/a where not measured | `ceb667f` |
 | 2026-12-17 | D-7134457 | chip and board facts come from the notebook "STM32U575 ground truth (official ST + Arm docs only)", citing the document; the older notebook is for explanations only | `785161c` |
 | 2026-12-21 | D-407dac0 | [plan] the learner records ticks, comments and answers in the learning guide, and Claude writes each lesson README from them; G3 builds this before L00 and L01 continue | `2078a56` |
+| 2026-12-22 | D-d5d05c5 | the learner owns a logic analyser and no current profiler; logic-analyser checks are a second check from L02, and L13 uses a multimeter (plan page D3) | `1a46c25` |
 <!-- DECISIONS_LOG_END -->

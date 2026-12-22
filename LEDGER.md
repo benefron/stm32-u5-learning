@@ -129,6 +129,10 @@ restore a trailer-born one. Mark it `SUPERSEDED` instead.
 <!-- newest first; ledger-sync.sh inserts directly below this marker -->
 <!-- ENTRIES_START -->
 
+## D-d5d05c5 · CLOSED · decision · plan · 2026-12-22
+the learner owns a logic analyser and no current profiler; logic-analyser checks are a second check from L02, and L13 uses a multimeter (plan page D3)
+→ commit 1a46c25
+
 ## F-47c6ab1 · STANDING · finding · - · 2026-12-21
 L00 and L01 run on the board; L01 blink build uses 1664 B RAM and 12024 B flash
 → commit 333bc4a
