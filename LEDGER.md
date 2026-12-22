@@ -129,6 +129,14 @@ restore a trailer-born one. Mark it `SUPERSEDED` instead.
 <!-- newest first; ledger-sync.sh inserts directly below this marker -->
 <!-- ENTRIES_START -->
 
+## F-7f0dbe0 · STANDING · finding · - · 2026-12-22
+forward then inverse arm_rfft_fast_f32 (CMSIS-DSP 1.10.0, STM32Cube_FW_U5 1.9.0) returns the input; the inverse divides by N (Mac run, error 2.4e-7)
+→ commit 1272d86
+
+## F-9aa67d6 · OPEN · finding · - · 2026-12-22
+a 256-point forward arm_rfft_q15 run on a Mac needed 8 bits of upscaling where Arm's format table says 7; L09 checks it on the board
+→ commit 1272d86
+
 ## D-d5d05c5 · CLOSED · decision · plan · 2026-12-22
 the learner owns a logic analyser and no current profiler; logic-analyser checks are a second check from L02, and L13 uses a multimeter (plan page D3)
 → commit 1a46c25
@@ -165,9 +173,10 @@ the STM32U575 has ADC1 (14-bit) and ADC4 (12-bit) and no ADC2 (DS13737 table 15)
 the STM32U575 has a 4-Kbyte data cache for external memory only; internal SRAM bypasses it, so DMA buffers there need no cache handling (RM0456 section 9.3)
 → commit 785161c
 
-## F-d9e898d · OPEN · finding · plan · 2026-12-17
+## F-d9e898d · CLOSED · finding · plan · 2026-12-17
 no notebook source yet on Hann overlap-add, the q15 FFT number formats, or C++ cost on microcontrollers (needed by L12, L09 and L04)
 → commit 785161c
+✓ closed by 1272d86 docs(T00): list every learning source and fill the notebook gaps
 
 ## D-8373db5 · CLOSED · decision · - · 2026-12-17
 [plan] the course is fourteen lessons, L00 (install) to L13 (low power), with DSP on blocks (L09) and STFT pass-through (L12) added and CMake, ring buffer and low power renumbered to L10, L11 and L13
