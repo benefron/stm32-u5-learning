@@ -129,6 +129,10 @@ restore a trailer-born one. Mark it `SUPERSEDED` instead.
 <!-- newest first; ledger-sync.sh inserts directly below this marker -->
 <!-- ENTRIES_START -->
 
+## F-d7bde0d · CLOSED · finding · guide/modules · 2026-12-22
+L02 step 7 named a USER CODE block that CubeMX did not generate; block 0 above main() is used instead
+→ commit ca657f2
+
 ## F-a3c335f · STANDING · finding · guide · 2026-12-22
 Zio CN8 pin 14 is D49 = PF3 (plain I/O), pin 7 is 3V3, pins 11 and 13 are GND (UM2861 Table 16)
 → commit 960656b
