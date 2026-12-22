@@ -87,4 +87,5 @@ Do not hand-edit between the markers.
 | 2026-12-22 | D-d5d05c5 | the learner owns a logic analyser and no current profiler; logic-analyser checks are a second check from L02, and L13 uses a multimeter (plan page D3) | `1a46c25` |
 | 2026-12-22 | D-7c4714f | L02 runs poll, interrupt, bounce count, software time lockout in the main loop, then GPIOC->BSRR; videos are Samek lessons 16, 18 (optional) and 5 | `b3ece0c` |
 | 2026-12-22 | D-3b99691 | Claude reads RAM and flash from its own build for each lesson's Numbers table; guide modules stop asking the learner for them | `b83da9b` |
+| 2026-12-22 | D-58ebe52 | L03 runs two-LED non-blocking blink, DWT cycle count, outside clock check, SysTick, toggle cost HAL against BSRR, then 4 to 160 MHz with the same code | `233de6e` |
 <!-- DECISIONS_LOG_END -->

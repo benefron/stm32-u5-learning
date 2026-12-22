@@ -129,6 +129,14 @@ restore a trailer-born one. Mark it `SUPERSEDED` instead.
 <!-- newest first; ledger-sync.sh inserts directly below this marker -->
 <!-- ENTRIES_START -->
 
+## D-58ebe52 · CLOSED · decision · - · 2026-12-22
+L03 runs two-LED non-blocking blink, DWT cycle count, outside clock check, SysTick, toggle cost HAL against BSRR, then 4 to 160 MHz with the same code
+→ commit 233de6e
+
+## F-b6006c0 · CLOSED · finding · - · 2026-12-22
+L01 and L02 guide modules said SysTick drives HAL_Delay; the generated projects use TIM17 as the HAL tick
+→ commit 233de6e
+
 ## F-973df7e · STANDING · finding · - · 2026-12-22
 tools/build_lessons.sh needs the STM32Cube extension's bundled compiler on PATH; a plain shell does not have it
 → commit 38dc895
