@@ -129,6 +129,10 @@ restore a trailer-born one. Mark it `SUPERSEDED` instead.
 <!-- newest first; ledger-sync.sh inserts directly below this marker -->
 <!-- ENTRIES_START -->
 
+## F-118913c · STANDING · finding · plan/tasks · 2026-12-22
+the NUCLEO-U575ZI-Q user button B1 is PC13, active high, with a 100 kohm pull-down and a 100 nF filter on the board (UM2861 7.6); this HAL has Rising and Falling EXTI callbacks and no single HAL_GPIO_EXTI_Callback
+→ commit 5a9fff7
+
 ## F-7f0dbe0 · STANDING · finding · - · 2026-12-22
 forward then inverse arm_rfft_fast_f32 (CMSIS-DSP 1.10.0, STM32Cube_FW_U5 1.9.0) returns the input; the inverse divides by N (Mac run, error 2.4e-7)
 → commit 1272d86
