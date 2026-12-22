@@ -60,6 +60,8 @@ disagree. ArtifactData collections: `tasks` (`{status}`, id = task id) and `deci
   comments (`db_list`, collection `progress`) and writes the README.
 - **Numbers table:** every lesson README has one: cycles, latency, RAM, flash, current. "to measure"
   until the learner has the figure, "n/a" where the lesson does not measure it.
+  Claude reads RAM and flash from its own build and writes them; modules do not ask the learner for
+  them (learner's request, 2026-12-22).
 - **Language:** L00 to L03 plain C, C++ from L04; see "C++ from L04".
 
 ## Tasks
@@ -72,7 +74,7 @@ disagree. ArtifactData collections: `tasks` (`{status}`, id = task id) and `deci
 | L00 | Install and check the toolchain (learner does it; learner OKs the module) | learner | done |
 | L01 | CubeMX project in VS Code, blink, debug | Sonnet builds, learner does | done |
 | T00 | `guide/resources.json` and the sources still missing from the two notebooks | Opus | done |
-| L02 | Button and external interrupt | Sonnet builds, learner does | built, learner to do |
+| L02 | Button and external interrupt | Sonnet builds, learner does | done |
 | L03 | Clock tree and timing | Sonnet builds, learner does | todo |
 | L04 | UART, and the move to C++ | Sonnet builds, learner does | todo |
 | L05 | Timers | Sonnet builds, learner does | todo |
