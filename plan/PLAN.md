@@ -75,7 +75,7 @@ disagree. ArtifactData collections: `tasks` (`{status}`, id = task id) and `deci
 | L01 | CubeMX project in VS Code, blink, debug | Sonnet builds, learner does | done |
 | T00 | `guide/resources.json` and the sources still missing from the two notebooks | Opus | done |
 | L02 | Button and external interrupt | Sonnet builds, learner does | done |
-| L03 | Clock tree and timing | Sonnet builds, learner does | todo |
+| L03 | Clock tree and timing | Sonnet builds, learner does | brief ready, module to build |
 | L04 | UART, and the move to C++ | Sonnet builds, learner does | todo |
 | L05 | Timers | Sonnet builds, learner does | todo |
 | RV0 | Checkpoint review of the code and the pace | Opus | todo |

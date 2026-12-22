@@ -130,7 +130,7 @@
       "title": "The two HAL functions you need, and fixed-size integers",
       "body": [
         "`HAL_GPIO_TogglePin` flips an output pin: high becomes low, low becomes high. It takes which port and which pin: that is `LD1_GPIO_Port` and `LD1_Pin` from `main.h`.",
-        "`HAL_Delay` waits for a number of milliseconds. It counts ticks of SysTick, a timer in the Arm core that interrupts 1000 times a second. While it waits, the processor does nothing else. That is fine for a first blink and wrong for most real programs, so L03 replaces it.",
+        "`HAL_Delay` waits for a number of milliseconds. It counts ticks of TIM17, a timer in the chip that CubeMX set up here to interrupt 1000 times a second (many tutorials name SysTick, a timer in the Arm core: your generated project uses TIM17 instead). While it waits, the processor does nothing else. That is fine for a first blink and wrong for most real programs, so L03 replaces it.",
         "These are the signatures, as I know them from ST's HAL. Open `Drivers/STM32U5xx_HAL_Driver/Inc/stm32u5xx_hal_gpio.h` and read the real one.",
         "In C the type `int` can be 16, 32 or 64 bits, depending on the machine. The header `stdint.h` gives types whose size is in the name: `uint32_t` is an unsigned (never negative) 32-bit integer, which counts to about 4.29 billion. `HAL_Delay` takes one. You will declare a `uint32_t` counter called `blink_count` and add 1 to it every time round the loop, so the debugger has something to show you."
       ],

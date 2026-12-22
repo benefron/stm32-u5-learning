@@ -186,7 +186,7 @@
       "title": "Debounce in the main loop, not in the interrupt",
       "body": [
         "A mechanical button does not go cleanly from open to closed: for some milliseconds the contact can flicker, and each flicker can be a rising edge. The board's RC filter softens this; UM2861 itself says it may be removed. Your counter and, if you had one, the analyser, show what this board does. I am not telling you a number: your result is the answer.",
-        "A **time lockout** is a simple guard: after you accept a press, ignore every new flag for N milliseconds. `HAL_GetTick()` returns the number of milliseconds since start (the same SysTick count that `HAL_Delay` uses); store the tick of the last accepted press and compare. The check goes in the **main loop**, where the flag is read. The interrupt stays short.",
+        "A **time lockout** is a simple guard: after you accept a press, ignore every new flag for N milliseconds. `HAL_GetTick()` returns the number of milliseconds since start (the same count that `HAL_Delay` uses; in your project the timer TIM17 drives it); store the tick of the last accepted press and compare. The check goes in the **main loop**, where the flag is read. The interrupt stays short.",
         "Choose N from what you measured. Too small and bounce gets through; too large and a quick second press by a person is ignored (a person rarely presses twice within about 100 ms; that figure is my rough guess, not a source)."
       ]
     },
