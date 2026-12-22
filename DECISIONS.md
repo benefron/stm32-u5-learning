@@ -85,4 +85,5 @@ Do not hand-edit between the markers.
 | 2026-12-17 | D-7134457 | chip and board facts come from the notebook "STM32U575 ground truth (official ST + Arm docs only)", citing the document; the older notebook is for explanations only | `785161c` |
 | 2026-12-21 | D-407dac0 | [plan] the learner records ticks, comments and answers in the learning guide, and Claude writes each lesson README from them; G3 builds this before L00 and L01 continue | `2078a56` |
 | 2026-12-22 | D-d5d05c5 | the learner owns a logic analyser and no current profiler; logic-analyser checks are a second check from L02, and L13 uses a multimeter (plan page D3) | `1a46c25` |
+| 2026-12-22 | D-7c4714f | L02 runs poll, interrupt, bounce count, software time lockout in the main loop, then GPIOC->BSRR; videos are Samek lessons 16, 18 (optional) and 5 | `b3ece0c` |
 <!-- DECISIONS_LOG_END -->

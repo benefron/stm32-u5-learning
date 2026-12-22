@@ -129,6 +129,10 @@ restore a trailer-born one. Mark it `SUPERSEDED` instead.
 <!-- newest first; ledger-sync.sh inserts directly below this marker -->
 <!-- ENTRIES_START -->
 
+## D-7c4714f · CLOSED · decision · plan/tasks · 2026-12-22
+L02 runs poll, interrupt, bounce count, software time lockout in the main loop, then GPIOC->BSRR; videos are Samek lessons 16, 18 (optional) and 5
+→ commit b3ece0c
+
 ## F-118913c · STANDING · finding · plan/tasks · 2026-12-22
 the NUCLEO-U575ZI-Q user button B1 is PC13, active high, with a 100 kohm pull-down and a 100 nF filter on the board (UM2861 7.6); this HAL has Rising and Falling EXTI callbacks and no single HAL_GPIO_EXTI_Callback
 → commit 5a9fff7
