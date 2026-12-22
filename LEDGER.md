@@ -129,6 +129,10 @@ restore a trailer-born one. Mark it `SUPERSEDED` instead.
 <!-- newest first; ledger-sync.sh inserts directly below this marker -->
 <!-- ENTRIES_START -->
 
+## F-973df7e · STANDING · finding · - · 2026-12-22
+tools/build_lessons.sh needs the STM32Cube extension's bundled compiler on PATH; a plain shell does not have it
+→ commit 38dc895
+
 ## F-c4495ac · STANDING · finding · - · 2026-12-22
 three runs of 20 presses of the board button gave raw interrupt counts of 20, 20, 20, so no bounce was seen on it
 → commit b83da9b
