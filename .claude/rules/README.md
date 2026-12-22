@@ -1,3 +1,8 @@
+---
+paths:
+  - ".claude/rules/**"
+---
+
 # Path-scoped rules
 
 Files in `.claude/rules/*.md` are delivered to Claude **at the moment a matching file is

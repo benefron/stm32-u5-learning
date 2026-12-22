@@ -30,6 +30,8 @@ A public course repo: embedded C and C++ on the NUCLEO-U575ZI-Q, one lesson at a
 ## Commands
 
 ```bash
+# Outside VS Code, first put the extension's own compiler on PATH (it is not there by default):
+#   ~/Library/Application Support/stm32cube/bundles/gnu-tools-for-stm32/<version>/bin
 tools/build_lessons.sh     # build every lesson project
 pre-commit run -a          # before every commit (includes the guide module check)
 python3 -m unittest discover -s tools   # tests of the guide module check
