@@ -120,10 +120,10 @@
   ],
   "L03": [
    {
-    "title": "ST: STM32Cube tools in practice (playlist; clock chapter)",
-    "url": "https://www.youtube.com/playlist?list=PLnMKNibPkDnE3c_Ja734geXtlifXE5oaN",
-    "status": "unconfirmed",
-    "note": "title confirmed 2026-12-22, not watched"
+    "title": "ST: STM32Cube tools in practice, clock tree",
+    "url": "https://www.youtube.com/watch?v=_ZfUwAzGLWE",
+    "status": "opened",
+    "note": "opened 2026-12-22 (title, 9:12, 2022, chapters), not watched; in the L03 module"
    },
    {
     "title": "ST STM32U5 online training: clock controller (RCC)",
@@ -134,7 +134,8 @@
    {
     "title": "Learn C++ 12.3: lvalue references",
     "url": "https://www.learncpp.com/cpp-tutorial/lvalue-references/",
-    "status": "unconfirmed"
+    "status": "opened",
+    "note": "opened 2026-12-22; in the L03 module, optional"
    },
    {
     "title": "RM0456 section 75.6: DWT cycle counter (TRCENA bit)",
@@ -142,6 +143,24 @@
     "status": "opened",
     "notebook": "ground truth",
     "note": "in the notebook as RM0456 part 9"
+   },
+   {
+    "title": "Learn C++ 12.7: introduction to pointers",
+    "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-pointers/",
+    "status": "opened",
+    "note": "opened 2026-12-22; in the L03 module, optional"
+   },
+   {
+    "title": "Quantum Leaps (Miro Samek) #3 Variables and Pointers",
+    "url": "https://www.youtube.com/watch?v=o9WpXYBqdPU",
+    "status": "opened",
+    "note": "opened 2026-12-22 (title, 12:22, 2013, chapters), not watched; in the L03 module"
+   },
+   {
+    "title": "Quantum Leaps (Miro Samek) #21 Foreground-Background Architecture",
+    "url": "https://www.youtube.com/watch?v=AoLLKbvEY8Q",
+    "status": "opened",
+    "note": "opened 2026-12-22 (title, 18:36, 2017, chapters), not watched; optional in the L03 module, also planned for L11"
    }
   ],
   "L04": [

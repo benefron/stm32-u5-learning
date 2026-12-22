@@ -1,0 +1,409 @@
+{
+  "id": "L03",
+  "title": "Clock tree and timing",
+  "goal": "Blink two LEDs without HAL_Delay, measure the period in processor cycles and against an outside clock, then run the processor at 160 MHz instead of 4 MHz and see that the blink stays the same.",
+  "done_when": [
+    "LD1 and LD2 blink at different rates with no HAL_Delay in the loop.",
+    "You measured the LD1 period in cycles, and against a clock outside the chip.",
+    "Your own SysTick counter keeps pace with HAL_GetTick.",
+    "You know what a pin toggle costs in cycles, through HAL and through BSRR.",
+    "At 160 MHz the blink is unchanged and the cycle count is 40 times higher, with no change to your code."
+  ],
+  "flow": [
+    {
+      "type": "explain",
+      "title": "How this lesson works",
+      "body": [
+        "Same as before: do the **numbered steps** in order. **Explain** boxes come right before the step that needs them. **Extra** boxes are a video or a reading, marked \"needed\" or \"optional\".",
+        "The order has a reason. First you blink two LEDs without `HAL_Delay`. Then you measure the blink with a counter inside the chip, and with a clock outside it. Only then do you make the processor 40 times faster. If your code is right, the blink does not change at all.",
+        "Where a step says \"you write\", ask me for a hint and I will give one, not the answer. I compiled a solution of my own, so the exercises can be done as written; I have not run it on a board, so where I give a measured value to expect, it is calculated."
+      ]
+    },
+    {
+      "type": "explain",
+      "title": "What a clock is, and the clock tree",
+      "body": [
+        "A **clock** is a signal that goes up and down at a steady rate. On each beat the processor takes one small step, called a **cycle**. At 4 MHz there are 4 million cycles in a second, so one lasts 0.25 microseconds.",
+        "The **clock tree** is the path from the source of that signal to every part of the chip. It has three kinds of parts. A **source** makes the beat. A **PLL** (phase-locked loop) multiplies it to a higher rate. A **divider**, also called a prescaler, lowers it again for a part that needs a slower beat.",
+        "Your projects so far use the source **MSIS**, an oscillator inside the chip, at 4 MHz, with no PLL. The chip starts this way after a reset (RM0456, the chip's reference manual, section 11.4). An oscillator inside the chip needs no extra parts but is less exact than a crystal.",
+        "Two names you will meet: **SYSCLK** is the main clock after the source is chosen. **HCLK** is the clock the processor and memory run on. In this lesson the two are equal."
+      ]
+    },
+    {
+      "type": "video",
+      "required": true,
+      "when": "Needed, before step 1. Watch the first four chapters; the marked ones cover the tree and the tool. The last two can wait.",
+      "id": "_ZfUwAzGLWE",
+      "title": "STM32Cube tools in practice - STM32CubeMX, STM32CubeIDE - clock tree",
+      "channel": "STMicroelectronics",
+      "published": "2022-06-20",
+      "length_s": 552,
+      "why": "ST's own tour of the Clock Configuration tab you open in step 2. It may show another chip, so the boxes can sit in other places. I opened the page and read the title, length and chapters; I have not watched it myself.",
+      "chapters": [
+        {
+          "t": 0,
+          "label": "Introduction to RCC",
+          "watch": true
+        },
+        {
+          "t": 84,
+          "label": "Clock tree architecture",
+          "watch": true
+        },
+        {
+          "t": 135,
+          "label": "External clock sources",
+          "watch": true
+        },
+        {
+          "t": 227,
+          "label": "Multiplexers and PLL",
+          "watch": true
+        },
+        {
+          "t": 316,
+          "label": "Tool features and usage",
+          "watch": true
+        },
+        {
+          "t": 442,
+          "label": "Clock output and peripherals",
+          "watch": false
+        },
+        {
+          "t": 469,
+          "label": "Advanced configurations",
+          "watch": false
+        }
+      ]
+    },
+    {
+      "type": "step",
+      "do": "Create the project as in L01, steps 2 to 5: board `NUCLEO-U575ZI-Q`, **without** TrustZone, Generate demonstration code unticked, every board item unticked. Set three pins to `GPIO_Output` and give each a user label: PC7 is `LD1`, PB7 is `LD2`, PF3 is `PROBE`. In Project Manager the name is `L03_clocks`, the location is the `lessons` folder and the toolchain is **CMake**. Do not press Generate Code yet.",
+      "expect": "The Pinout view shows the three labels. LD1 is the green LED and LD2 the blue one (UM2861, the board manual, section 7.5). PROBE is a bare pin on connector CN8, used in step 7.",
+      "if_fails": "The folder `lessons/L03_clocks` already exists and holds a README. That is fine: use exactly that name and the README stays."
+    },
+    {
+      "type": "step",
+      "do": "Open the **Clock Configuration** tab in CubeMX and change nothing. Follow the line from the left to the box HCLK. Then press Generate Code. Open the folder in VS Code (accept the STM32Cube pop-up, choose **Debug**), build, and commit the untouched project: `chore(L03): generated clock project, untouched`, with the ledger line `Ledger: none — generated code, nothing decided`.",
+      "expect": "The source is MSIS at 4 MHz and HCLK also shows 4 MHz. The build ends without errors and the commit succeeds.",
+      "if_fails": "If HCLK shows another number, a board item or a demonstration option was left on: start again. If the build shows no result, use the fixes from L01 step 6.",
+      "answer": {
+        "label": "Which source feeds SYSCLK, and what HCLK shows",
+        "kind": "text"
+      }
+    },
+    {
+      "type": "explain",
+      "title": "The millisecond tick, and who makes it",
+      "body": [
+        "`HAL_GetTick()` returns how many milliseconds have passed since the start. A hardware timer interrupts the processor once per millisecond, and the interrupt adds 1 to a counter. One such beat is called a **tick**.",
+        "In your project that timer is **TIM17**, one of the chip's general timers. You can see it in `Core/Src/stm32u5xx_hal_timebase_tim.c`. Many tutorials say the tick comes from SysTick, a timer inside the Arm core. That is common in other projects, but not here: your `SysTick_Handler` is empty. You use it yourself in step 8.",
+        "`HAL_Delay(n)` waits until the tick has moved by n + 1, so that you get **at least** n milliseconds. That may explain your L01 stopwatch result. Ten blinks from the first flash to the last change is 19 waits, and 19 x 1.001 s = 19.02 s; you measured 18.96 s. It fits, but it is an explanation, not a proof."
+      ]
+    },
+    {
+      "type": "explain",
+      "title": "Doing two things without waiting",
+      "body": [
+        "`HAL_Delay` is **blocking**: nothing else in the loop happens until it returns. One LED hides the problem. Two LEDs at different rates show it.",
+        "The other way is the idea from your L02 lockout. Remember **when** you last did something. On every pass of the loop, ask whether enough time has gone by. If not, move on at once.",
+        "For each LED you need a `uint32_t` with the tick of its last toggle. Compare with a subtraction, `now - last`. That stays correct even when the 32-bit tick count wraps back to 0 after about 49 days."
+      ]
+    },
+    {
+      "type": "video",
+      "required": false,
+      "when": "Optional, before or after step 3. It shows the same two styles side by side: code that waits, and code that checks.",
+      "id": "AoLLKbvEY8Q",
+      "title": "#21 Foreground-Background Architecture (\"Superloop\")",
+      "channel": "Quantum Leaps, LLC",
+      "published": "2017-12-30",
+      "length_s": 1116,
+      "why": "Miro Samek's course; his board is a Texas Instruments one, so watch for the ideas, not the clicks. I opened the page and read the title, length, date and chapters; I have not watched it myself.",
+      "chapters": [
+        {
+          "t": 467,
+          "label": "Architecture overview",
+          "watch": true
+        },
+        {
+          "t": 558,
+          "label": "Foreground/background examples",
+          "watch": true
+        },
+        {
+          "t": 821,
+          "label": "Sequential blocking code",
+          "watch": true
+        },
+        {
+          "t": 910,
+          "label": "Event-driven programming",
+          "watch": true
+        }
+      ]
+    },
+    {
+      "type": "step",
+      "do": "You write: LD1 toggles every 500 ms and LD2 every 300 ms, with no `HAL_Delay` anywhere. Declare the two \"last toggle\" variables in `USER CODE BEGIN 2` (just before the loop) and write the checks in `USER CODE BEGIN 3` (inside the loop). Read `HAL_GetTick()` once per pass into a variable called `now`. Name the two periods as constants. After a toggle, update with `last += period`, not with `last = now`; step 4 shows why. Build and run.",
+      "expect": "Both LEDs blink, each at its own rate. They toggle together only every 1500 ms.",
+      "if_fails": "If one LED never blinks, check that each has its own \"last\" variable. If an LED looks half lit all the time, its \"last\" is never updated, so it toggles on every pass. Ask me for a hint if you are stuck."
+    },
+    {
+      "type": "step",
+      "do": "Now make the loop late on purpose. Add `HAL_Delay(70);` as the last line of the loop. With a phone stopwatch, time 20 full blinks of LD1 (from one \"on\" to the 20th \"on\" after it). Then change LD1's update to `last = now` and time 20 blinks again. Afterwards **undo both changes**: back to `last += period`, and no delay.",
+      "expect": "Calculated: about 20.0 s with `last += period`, and about 22.7 s with `last = now`. Each pass takes 71 ms, so the check comes late. `last = now` keeps every delay and adds them up: 568 ms instead of 500. With `last += period` the next toggle is planned from when this one **should** have happened, so lateness does not build up.",
+      "if_fails": "If both times are the same, check that you changed LD1's update and not LD2's, and that the delay is inside the loop.",
+      "answer": {
+        "label": "The two times for 20 blinks, and in your own words why one drifts",
+        "kind": "text"
+      }
+    },
+    {
+      "type": "explain",
+      "title": "Pointers, and why a register looks like DWT->CYCCNT",
+      "body": [
+        "Every variable lives at an **address**, a number that says where in memory it is. A **pointer** is a variable that holds an address. If `p` points to a `uint32_t`, then `*p` is the value stored there: you can read it and write it.",
+        "A **struct** is a group of named fields. If `s` points to a struct, `s->field` means \"go to that address and take this field\".",
+        "The chip's registers sit at fixed addresses. ST's and Arm's header files describe each group as a struct and place a pointer at the right address. So `GPIOC->BSRR` in L02 already used a pointer: `GPIOC` holds the address of port C, and `BSRR` is one field there. `DWT->CYCCNT` works the same way."
+      ]
+    },
+    {
+      "type": "video",
+      "required": true,
+      "when": "Needed, before step 5. Three chapters are enough: variables in memory, how the machine reaches them, and the introduction to pointers.",
+      "id": "o9WpXYBqdPU",
+      "title": "#3 Variables and Pointers",
+      "channel": "Quantum Leaps, LLC",
+      "published": "2013-01-20",
+      "length_s": 742,
+      "why": "Miro Samek's course; his board is a Texas Instruments one, so watch for the ideas, not the clicks. I opened the page and read the title, length, date and chapters; I have not watched it myself.",
+      "chapters": [
+        {
+          "t": 0,
+          "label": "Setting up the project",
+          "watch": false
+        },
+        {
+          "t": 63,
+          "label": "Variables in RAM",
+          "watch": true
+        },
+        {
+          "t": 171,
+          "label": "Machine level memory access",
+          "watch": true
+        },
+        {
+          "t": 312,
+          "label": "Introduction to pointers",
+          "watch": true
+        },
+        {
+          "t": 423,
+          "label": "Pointer code efficiency",
+          "watch": false
+        },
+        {
+          "t": 480,
+          "label": "Advanced pointer techniques",
+          "watch": false
+        }
+      ]
+    },
+    {
+      "type": "read",
+      "required": false,
+      "title": "Learn C++ 12.7: introduction to pointers",
+      "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-pointers/",
+      "source": "learncpp.com",
+      "note": "Optional, before step 5, if you prefer reading to the video. The page is about C++, but the parts on `&` (address of) and `*` (value at) are the same in C. Skip anything about references."
+    },
+    {
+      "type": "explain",
+      "title": "The cycle counter",
+      "body": [
+        "The Arm core has a counter named **CYCCNT** that goes up by 1 on every processor cycle. It belongs to the **DWT** (data watchpoint and trace unit), a block meant for debugging. It works without a debugger too (RM0456 section 75.6).",
+        "It is off after a reset. The three lines in the box below switch it on. They are given, because there is nothing to work out in them. Put them in `USER CODE BEGIN 2`.",
+        "The first line turns the trace blocks on, the second sets the counter to zero, the third starts it. `|=` sets the named bit and leaves the others alone.",
+        "To time something, read `DWT->CYCCNT` before and after, and subtract. It has 32 bits, so it wraps to 0 after 1074 s at 4 MHz and after 26.8 s at 160 MHz (2^32 divided by the clock). The subtraction is still right if it wraps once.",
+        "`SystemCoreClock` is a variable in ST's code that holds the present HCLK in Hz. Cycles divided by `SystemCoreClock` gives seconds."
+      ],
+      "code": "DCB->DEMCR |= DCB_DEMCR_TRCENA_Msk;\nDWT->CYCCNT = 0;\nDWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;"
+    },
+    {
+      "type": "step",
+      "do": "You write: measure the cycles between two toggles of LD1. Add the three lines above. At each LD1 toggle, read `DWT->CYCCNT`, subtract the reading from the toggle before, and store the result in a `volatile uint32_t` declared in `USER CODE BEGIN PV`. Run in the debugger, let it blink for a few seconds, press **Pause**, and read your variable and `SystemCoreClock`.",
+      "expect": "Calculated: about 2,000,000 cycles, since 0.5 s x 4,000,000 per second = 2,000,000. `SystemCoreClock` reads 4000000. Small differences are normal: the loop does not look at the tick at the exact moment it changes.",
+      "if_fails": "If the value is 0, the counter is not running: check the three lines and that they come before the loop. If the value is very large, it may be the first interval, or one you paused in the middle: press Continue, wait a few seconds and pause again. If a variable is missing in the Variables view, add its name under Watch.",
+      "answer": {
+        "label": "Cycles between two LD1 toggles, and the period in ms you calculate from SystemCoreClock",
+        "kind": "text"
+      }
+    },
+    {
+      "type": "explain",
+      "title": "Why step 5 does not prove the clock is right",
+      "body": [
+        "The tick (TIM17) and the cycle counter are both driven by the same 4 MHz oscillator. If it ran 1 % fast, both would run 1 % fast. You would still count 2,000,000 cycles per 500 ticks, and you would notice nothing.",
+        "It is like checking a watch against itself. To check a clock you need **another** clock: the logic analyser, or your phone.",
+        "How far off may it be? The datasheet (DS13737, table 82) gives 3.98 to 4.06 MHz for this oscillator at 3 V and 30 C: from 0.5 % slow to 1.5 % fast. A **fast** oscillator makes the measured time **shorter**. So a blink of 1.000 s may really last between 0.985 s and 1.005 s."
+      ]
+    },
+    {
+      "type": "step",
+      "do": "You write one line: toggle `PROBE` right where you toggle LD1. Build and run. This prepares the next step.",
+      "expect": "LD1 and LD2 still blink as before. PF3 now goes up and down together with LD1.",
+      "if_fails": "If the names `PROBE_Pin` and `PROBE_GPIO_Port` are unknown, the user label is missing in CubeMX: add it and generate again."
+    },
+    {
+      "type": "step",
+      "do": "Measure against an outside clock. **With the logic analyser:** connect one channel to **CN8 pin 14** (PF3) and the analyser's ground to **CN8 pin 11** (GND); both are in UM2861 table 16, and no soldering is needed. Record at least 10 s in PulseView and measure from one rising edge to a later one, across several blinks, then divide. **Without it:** time 120 full blinks of LD1 with a phone stopwatch. Start at an \"on\" and count that one as zero.",
+      "expect": "One full blink (two toggles) takes 1.000 s give or take: between 0.985 s and 1.005 s if the oscillator is inside its datasheet limits. For 120 blinks that is 118.2 s to 120.6 s. Your thumb adds a few tenths of a second, which is why you time 120 blinks and not 10.",
+      "if_fails": "If the analyser shows nothing, check the ground lead first, then the channel. If the time is off by far more than 2 %, check that you removed the `HAL_Delay(70)` from step 4. Pins take 3.3 V only: never connect 5 V.",
+      "answer": {
+        "label": "Method used, the time of one full blink in s, and the difference from 1.000 s in %",
+        "kind": "text"
+      }
+    },
+    {
+      "type": "explain",
+      "title": "SysTick: a second tick, made by you",
+      "body": [
+        "**SysTick** is a small timer inside the Arm core. It counts down from a start value to 0, causes an interrupt, and starts again. The counter has 24 bits, so its start value can be at most 16,777,215 (RM0456 section 22).",
+        "Arm supplies the function `SysTick_Config(n)`: it sets SysTick to interrupt every n cycles and switches it on. For one millisecond, n is the number of cycles in a millisecond. Work it out from `SystemCoreClock` and do not write 4000: step 11 changes the clock.",
+        "The interrupt runs `SysTick_Handler` in `Core/Src/stm32u5xx_it.c`. That file has USER CODE blocks too.",
+        "Your counter is declared in `main.c` but used in `stm32u5xx_it.c`. A variable made in one file is made known to another with `extern`: `extern volatile uint32_t name;` means \"this exists in another file, do not make a new one\". In `stm32u5xx_it.c` that line goes in `USER CODE BEGIN EV` (external variables)."
+      ]
+    },
+    {
+      "type": "step",
+      "do": "You write: a millisecond counter of your own. Declare it `volatile` in `main.c`, start SysTick in `USER CODE BEGIN 2`, and add 1 in `SysTick_Handler`. At each LD1 toggle, store the difference `HAL_GetTick() - your counter` in another `volatile` variable. Run, pause after a few seconds and write the difference down. Continue for about a minute, pause again and compare.",
+      "expect": "The difference is a small number that stays the same, give or take 1. It is not 0, because the HAL tick started a little earlier, in `HAL_Init`. Both ticks come from the same oscillator, so they should not drift apart.",
+      "if_fails": "If your counter stays 0, `SysTick_Config` was not called, or the line is not inside `SysTick_Handler`. If the difference keeps growing, the number you gave `SysTick_Config` is wrong. If it jumped once by about 1, the pause may be the cause: TIM17 keeps counting while the processor is stopped (RM0456 section 75.12.3).",
+      "answer": {
+        "label": "The difference after a few seconds, and after a minute",
+        "kind": "text"
+      }
+    },
+    {
+      "type": "explain",
+      "title": "What does one line of code cost?",
+      "body": [
+        "In L02 you saw what `HAL_GPIO_TogglePin` does: it reads `ODR` (the present output levels) and writes `BSRR` (the set/reset register). Calling a function also costs time: jump there, pass the values, jump back. Now you can measure it.",
+        "Three things to know. **Reading the counter costs cycles too**, so first measure two readings with nothing in between, and subtract that from the others. **An interrupt can land in the middle** and make one result larger, so watch a few results and take the smallest. **This is a Debug build**, where the compiler does not try to be fast; a Release build gives lower numbers.",
+        "A reminder for the register line: a 1 in the low 16 bits of `BSRR` sets a pin high, and a 1 in the high 16 bits sets it low. This is the line you left unwritten in L02. For LD2 (PB7) the register is `GPIOB->BSRR`."
+      ]
+    },
+    {
+      "type": "step",
+      "do": "You write, at the place where LD2 toggles, three measurements, each stored in its own `volatile` variable: (a) two readings of `DWT->CYCCNT` with nothing between them; (b) the same around `HAL_GPIO_TogglePin` for LD2; (c) the same around **your own toggle** of LD2, which reads `GPIOB->ODR` and writes `GPIOB->BSRR`, with no HAL call. LD2 now toggles twice each time and so looks still. Once you have the numbers, remove (b) so that your own toggle blinks LD2.",
+      "expect": "(b) and (c) are both larger than (a), and I expect (c) to be smaller than (b). I have not measured them, so your numbers are the answer. After you remove (b), LD2 blinks again, now from your own line.",
+      "if_fails": "If LD2 goes on and never off, your line only ever writes the low half of `BSRR`. If the numbers jump around, take the smallest of several. Ask me for a hint.",
+      "answer": {
+        "label": "Cycles at 4 MHz: (a) nothing, (b) HAL_GPIO_TogglePin, (c) your own toggle",
+        "kind": "text"
+      }
+    },
+    {
+      "type": "step",
+      "do": "Commit your work before the clock changes: `feat(L03): non-blocking blink, cycle counter and own tick`, with a ledger line: `Finding:` and what you measured in step 7, or `Ledger: none — lesson exercise code`.",
+      "expect": "The commit succeeds, and `git status` is clean. In the next step `git diff` will then show only what CubeMX changed.",
+      "if_fails": "If the commit is refused, the ledger line must be in the last paragraph of the message, after an empty line."
+    },
+    {
+      "type": "explain",
+      "title": "What 160 MHz needs",
+      "body": [
+        "160 MHz is the fastest this chip may run. Four things must change together, and CubeMX writes all four:",
+        "**The PLL** makes the higher rate. From 4 MHz it multiplies by 80 (`PLLN`) to get 320 MHz, then divides by 2 (`PLLR`) to get 160 MHz.",
+        "**A higher core voltage.** Transistors switch faster with more voltage. The chip has four voltage ranges: range 4, which you use now, allows up to 25 MHz, and range 1 allows 160 MHz (RM0456 section 10.5.4). It costs more current, which returns in L13.",
+        "**The EPOD booster**, an extra power stage that must be on above 55 MHz (RM0456 section 10.5.4). The code line with `PLLMBOOST` sets the clock that feeds it.",
+        "**Flash wait states.** The flash memory that holds your program cannot answer within one cycle at 160 MHz, so the processor must wait extra cycles for it. At 160 MHz in range 1 that is **4** wait states (RM0456 table 54). ST's note AN5652 shows 3 in a figure; the reference manual, ST's driver and CubeMX all say 4."
+      ]
+    },
+    {
+      "type": "step",
+      "do": "Open `L03_clocks.ioc` in CubeMX, tab **Clock Configuration**. Type `160` in the HCLK box and press Enter. If CubeMX asks whether it may look for a solution, accept. Check that the PLL source is **MSIS**: if CubeMX picked another source, choose MSIS and check that HCLK still shows 160. Press Generate Code. **Do not touch your own code.** Then run `git diff` on `main.c` and read `SystemClock_Config`.",
+      "expect": "The diff shows four changes and nothing else: `PWR_REGULATOR_VOLTAGE_SCALE4` became `SCALE1`; a block of `PLL` lines appeared, with `PLLM = 1`, `PLLN = 80`, `PLLR = 2` and `PLLMBOOST`; the source `RCC_SYSCLKSOURCE_MSI` became `RCC_SYSCLKSOURCE_PLLCLK`; `FLASH_LATENCY_0` became `FLASH_LATENCY_4`. I made both versions with your CubeMX (6.19.0) and this is what it wrote. I did it without its window, so the exact wording of its questions is not checked.",
+      "if_fails": "If a box turns red, hover over it to see the limit it breaks. If your PLL numbers differ but HCLK is 160, that works too: 4 / PLLM x PLLN / PLLR must give 160. If you get lost, close CubeMX without saving and open the file again.",
+      "answer": {
+        "label": "The four changes, each with a few words on why it is needed",
+        "kind": "text"
+      }
+    },
+    {
+      "type": "step",
+      "do": "Build, run, and read your numbers again as in steps 5 and 9. Look at the LEDs too.",
+      "expect": "The LEDs blink exactly as before. The cycles between two LD1 toggles are now about 80,000,000 (0.5 s x 160,000,000), 40 times more, and `SystemCoreClock` reads 160000000. Your code did not change: the tick is set up again from the new clock, and your SysTick line works it out from `SystemCoreClock`. The cycles for one toggle may differ a little from step 9, because the memory now answers after more cycles; but each cycle is 40 times shorter.",
+      "if_fails": "If the blink became 40 times faster or slower, a number such as 4000 is written somewhere in place of `SystemCoreClock`. If nothing runs, pause: if the program sits in `Error_Handler`, the clock setup failed, so tell me what `git diff` shows.",
+      "answer": {
+        "label": "At 160 MHz: cycles between two LD1 toggles, and cycles for (a) nothing and (c) your own toggle",
+        "kind": "text"
+      }
+    },
+    {
+      "type": "explain",
+      "title": "Optional: see the clock itself, or make it more exact",
+      "body": [
+        "Two extras. Do one, both or none; nothing later depends on them.",
+        "**See the clock.** The chip can put one of its clocks on pin PA8. This output is called **MCO** (microcontroller clock output), and it has its own divider. PA8 is on **CN10 pin 31** (UM2861 table 18). MSIS divided by 16 is 4 MHz / 16 = 250 kHz, slow enough for a logic analyser. MSIS stays at 4 MHz even now, because the PLL multiplies it afterwards.",
+        "**Make it more exact.** The board has a 32.768 kHz crystal (X2; UM2861 section 7.7), the same kind as in a wristwatch. The chip can keep correcting MSIS against it. The error is then below 0.25 % (DS13737 section 3.11)."
+      ]
+    },
+    {
+      "type": "step",
+      "do": "OPTIONAL. In CubeMX, System Core, RCC. **For the clock output:** tick `Master Clock Output`. In Clock Configuration set the MCO source to MSIS and its divider to 16. Generate, run, and measure PA8 with the analyser at 2 MHz sampling or more. **For the crystal:** set `Low Speed Clock (LSE)` to `Crystal/Ceramic Resonator`, then find `MSIS/MSIK Auto Calibration` in the RCC parameters and choose the MSIS option. Generate, run, and repeat step 7. (I read these names in CubeMX's own files, not on its screen.)",
+      "expect": "Clock output: about 250 kHz, off by the same percentage as in step 7. Crystal: the difference from 1.000 s falls below 0.25 %. By stopwatch that is hard to see: over 120 s it is 0.3 s, about the error of your thumb.",
+      "if_fails": "If PA8 shows nothing, check that the pin turned green in the Pinout view and that ground is connected. If the program stops in `Error_Handler` after you switch on the crystal, undo the change and tell me.",
+      "answer": {
+        "label": "Which extra you did and what you measured, or 'skipped'",
+        "kind": "text"
+      }
+    },
+    {
+      "type": "read",
+      "required": false,
+      "title": "Learn C++ 12.3: lvalue references",
+      "url": "https://www.learncpp.com/cpp-tutorial/lvalue-references/",
+      "source": "learncpp.com",
+      "note": "Optional, any time before L04. Reading only. A reference is C++'s second name for an existing variable: like a pointer that always points at something and needs no `*`. From L04 the code is C++, so you will meet it."
+    },
+    {
+      "type": "step",
+      "do": "Last: write what you learned below, then commit: `feat(L03): run at 160 MHz`, with a ledger line as in step 10. Then ask the notebook the questions at the end. I write the README from your fields.",
+      "expect": "Three or four sentences in your own words, and a clean `git status`.",
+      "answer": {
+        "label": "What you learned: blinking without waiting, why a clock cannot check itself, what 160 MHz needs",
+        "kind": "text"
+      }
+    }
+  ],
+  "files_to_fill": [
+    {
+      "path": "lessons/L03_clocks/Core/Src/main.c",
+      "kind": "edit",
+      "what": "Only inside USER CODE blocks: the two non-blocking blinks, the cycle counter readings, the SysTick start and your own BSRR toggle.",
+      "check": "git diff shows changes of yours only between markers; the blink is the same at 4 and at 160 MHz."
+    },
+    {
+      "path": "lessons/L03_clocks/Core/Src/stm32u5xx_it.c",
+      "kind": "edit",
+      "what": "Only inside USER CODE blocks: the extern line for your counter, and one line in SysTick_Handler.",
+      "check": "Your counter keeps a constant difference from HAL_GetTick()."
+    },
+    {
+      "path": "lessons/L03_clocks/README.md",
+      "kind": "generated",
+      "what": "Written by Claude from the fields you filled in on this page. You do not edit it.",
+      "check": "The answer fields of the steps are filled in."
+    }
+  ],
+  "ask_notebook": [
+    "What are the clock sources of the STM32U575, and when would you choose each one?",
+    "Why does the flash memory need wait states at a high clock, and how many are needed in each voltage range?",
+    "What is the difference between SysTick, TIM17 as the HAL time base, and the DWT cycle counter?",
+    "How does the MSI oscillator correct itself against the 32.768 kHz crystal?"
+  ]
+}
