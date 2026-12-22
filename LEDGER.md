@@ -129,9 +129,14 @@ restore a trailer-born one. Mark it `SUPERSEDED` instead.
 <!-- newest first; ledger-sync.sh inserts directly below this marker -->
 <!-- ENTRIES_START -->
 
+## F-7895faf · STANDING · finding · - · 2026-12-22
+at 160 MHz in voltage range 1 the STM32U575 needs 4 flash wait states (RM0456 table 54; CubeMX writes FLASH_LATENCY_4); the 3 in AN5652 figure 4 is wrong
+→ commit 8bd2e26
+
 ## D-58ebe52 · CLOSED · decision · - · 2026-12-22
 L03 runs two-LED non-blocking blink, DWT cycle count, outside clock check, SysTick, toggle cost HAL against BSRR, then 4 to 160 MHz with the same code
 → commit 233de6e
+↔ 8bd2e26 feat(guide): add the L03 module, clock tree and timing
 
 ## F-b6006c0 · CLOSED · finding · - · 2026-12-22
 L01 and L02 guide modules said SysTick drives HAL_Delay; the generated projects use TIM17 as the HAL tick
